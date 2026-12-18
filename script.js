@@ -94,10 +94,11 @@ $('mute-music').onclick=()=>{if(!player||!player.mute)return;sonidoActivo=!sonid
 $('volumen').oninput=e=>{if(player&&player.setVolume){player.setVolume(+e.target.value);if(+e.target.value===0)player.mute();else if(sonidoActivo)player.unMute()}};
 /* Apertura del regalo */
 let bombillasMapa=false;
-$('abrir').onclick=()=>{const b=document.body;if(b.classList.contains('abriendo'))return;iniciarMusica();b.classList.add('abriendo');
-setTimeout(()=>{b.classList.remove('cerrado','abriendo');b.classList.add('abierto');nav();
-if(!bombillasMapa){bombillasMapa=true;document.querySelectorAll('#c4 svg[data-g]').forEach(bombillas)}
+$('abrir').onclick=()=>{const b=document.body;if(b.classList.contains('abriendo'))return;try{iniciarMusica()}catch(e){console.warn('Música',e)}b.classList.add('abriendo');
+setTimeout(()=>{b.classList.remove('cerrado','abriendo');b.classList.add('abierto');try{nav()}catch(e){console.warn('Índice',e)}
+try{if(!bombillasMapa){bombillasMapa=true;document.querySelectorAll('#c4 svg[data-g]').forEach(bombillas)}}catch(e){console.warn('Bombillas',e)}
 const t=$('c2');t.scrollIntoView({behavior:'auto'});t.querySelector('h2').focus({preventScroll:true})},rm?0:2600)};
+window.regaloListo=true;
 $('reabrir').onclick=()=>{document.body.classList.remove('abierto');document.body.classList.add('cerrado');scrollTo(0,0);$('abrir').focus()};
 /* Capítulo 5: archivo de mensajes (textos tal cual, sin corregir) */
 const T=(f,t,s)=>`<div class="tarj"><time>${f}</time>${s?`<small>${s}</small>`:''}${[].concat(t).map(x=>`<p>«${x}»</p>`).join('')}</div>`;
