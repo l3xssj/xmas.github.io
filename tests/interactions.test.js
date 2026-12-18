@@ -359,7 +359,7 @@ test('every photograph in fotos.js is shown and loads in each photo experience',
     assert.equal(total, 35, 'fotos.js should list 31 captures plus 4 imagined polaroids');
     const ids = await page.evaluate(() => window.FOTOS.map((f) => f.mini));
     assert.equal(new Set(ids).size, total, 'no photo is repeated');
-    for (const sel of ['#album .foto-album img', '#pared-museo .cuadro img', '#constelacion .estrella-recuerdo', '#final-foto .final-tile img']) {
+    for (const sel of ['#album .foto-album img', '#pared-museo .cuadro img', '#final-foto .final-tile img']) {
       assert.equal(await page.locator(sel).count(), total, `${sel} should contain every photo`);
     }
     // Force every lazy image to load, then check one by one.

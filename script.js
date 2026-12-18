@@ -63,7 +63,7 @@ $('borrar-deseo').onclick=()=>{deseoInput.value='';try{localStorage.removeItem(d
 let navHecha=false;
 function nav(){if(navHecha)return;navHecha=true;const n=$('nav'),S=document.querySelectorAll('main>section[data-t]');n.innerHTML='';
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)n.querySelectorAll('a').forEach(a=>{const on=a.hash==='#'+x.target.id;a.classList.toggle('act',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px',threshold:0});
-S.forEach((s,i)=>{const a=document.createElement('a');a.href='#'+s.id;a.title=s.dataset.t;a.setAttribute('aria-label',s.dataset.t);a.innerHTML=`<span aria-hidden="true">${i===0?'✦':String(i).padStart(2,'0')}</span><span aria-hidden="true">${s.dataset.t}</span>`;n.appendChild(a);io.observe(s)})}
+S.forEach((s,i)=>{const ac=s.previousElementSibling;if(ac&&ac.classList.contains('acto')){const h=document.createElement('p');h.className='nav-acto';h.textContent=ac.querySelector('.acto-titulo').textContent.replace(/^Acto ([IVX]+)/,'Acto $1 · ');n.appendChild(h)}const a=document.createElement('a');a.href='#'+s.id;a.title=s.dataset.t;a.setAttribute('aria-label',s.dataset.t);a.innerHTML=`<span aria-hidden="true">${i===0?'✦':String(i).padStart(2,'0')}</span><span aria-hidden="true">${s.dataset.t}</span>`;n.appendChild(a);io.observe(s)})}
 /* Música de fondo: reproductor oficial de YouTube; el audio no empieza antes del primer toque. */
 const VIDEO_ID='YTRupZm8Zjg';let player=null,apiCargando=false,quiereMusica=false,sonidoActivo=true,musicaSonando=false,avisoMusica=null;
 function pedirToque(){/* Plan B: si el navegador no deja sonar sin tocar el propio vídeo, lo enseño pequeñito para que se pueda tocar. */

@@ -732,7 +732,7 @@ body:not(.cerrado) .intro{display:none}
 .maquina-wrapper{display:flex;flex-direction:column;align-items:center;gap:1.2rem;max-width:30rem;padding:1.8rem;border:1px solid var(--borde2);border-radius:28px;background:linear-gradient(160deg,#25204a,#121028);box-shadow:0 40px 80px -40px #000,inset 0 1px 0 rgba(255,255,255,.08)}
 .maquina-rodillos{display:flex;gap:.9rem;justify-content:center}
 .rodillo{position:relative;overflow:hidden;width:5.2rem;height:5.2rem;border-radius:16px;background:#f6f1e7;box-shadow:inset 0 10px 14px -8px rgba(0,0,0,.6),inset 0 -10px 14px -8px rgba(0,0,0,.6),0 0 0 3px rgba(217,195,255,.4)}
-.simbolo-rodillo{display:flex;align-items:center;justify-content:center;height:5.2rem;font-size:2.5rem}
+.simbolo-rodillo{color:#3a2b75;display:flex;align-items:center;justify-content:center;height:5.2rem;font-size:2.5rem}
 .maquina-wrapper .btn{align-self:center}
 .resultado-maquina{min-height:3.5rem;max-width:36rem;color:var(--marfil);font:italic 500 1.3rem/1.45 var(--serif)}
 
@@ -913,7 +913,9 @@ body:not(.cerrado) .intro{display:none}
   .abrazo-escena::before{top:calc(34% + 2.1rem)}
 }
 @media (max-width:420px){
-  .cartas-chimenea,.flip-grid,.promesas-grid,.cajas-grid{grid-template-columns:1fr}
+  .cartas-chimenea{grid-template-columns:1fr}
+  .flip-card,.flip-card-inner{min-height:10.5rem}.flip-card-back{padding:.9rem}.flip-card-back p{font-size:.98rem}
+  .post-it{min-height:8rem;padding:1rem .8rem}.promesa-texto{font-size:1rem}
   .carta-interior{padding-left:0}.carta-sello{position:absolute;left:auto;right:0;top:0;opacity:.5}
   .acciones-deseo .btn{width:100%}
   .rodillo{width:4rem;height:4rem}.simbolo-rodillo{height:4rem;font-size:2rem}
@@ -940,3 +942,45 @@ body:not(.cerrado) .intro{display:none}
   .bokeh{display:none}
 }
 @media print{#cielo,.bokeh,.musica,.widget-logros,.btn-indice,.progreso,body::after{display:none!important}.cerrado main>section{display:flex!important}}
+
+/* ═══ Actos: pantallas de transición entre partes del regalo ═══ */
+.cerrado main>.acto{display:none}
+.acto{position:relative;z-index:1;min-height:78svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:6rem 1.5rem;text-align:center;overflow:hidden;isolation:isolate}
+.acto::before{content:"";position:absolute;inset:18% 10%;z-index:-1;background:radial-gradient(ellipse at center,rgba(185,168,230,.2),transparent 65%);filter:blur(20px)}
+.acto::after{content:"";position:absolute;left:50%;top:0;width:1px;height:28%;background:linear-gradient(transparent,rgba(227,197,138,.6));transform:translateX(-50%)}
+.acto-num{position:absolute;top:50%;left:50%;z-index:-1;transform:translate(-50%,-55%);font:600 clamp(11rem,40vw,22rem)/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(217,195,255,.16);letter-spacing:-.02em;user-select:none}
+.acto-titulo{display:flex;flex-direction:column;align-items:center;gap:.7rem;max-width:none;font:500 clamp(2.4rem,8vw,4.6rem)/1.02 var(--serif);color:var(--marfil);text-shadow:0 0 50px rgba(217,195,255,.3)}
+.acto-titulo span{font:600 .74rem/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--oro);display:flex;align-items:center;gap:.9rem}
+.acto-titulo span::before,.acto-titulo span::after{content:"";width:2.4rem;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
+.acto-titulo span::after{transform:scaleX(-1)}
+.acto-lema{max-width:30rem;font-size:clamp(1.35rem,3.6vw,1.75rem);line-height:1.25;color:var(--lila)}
+.js .acto:not(.en-vista)>*{opacity:0}
+.js .acto>*{transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1),letter-spacing 1.8s cubic-bezier(.2,.7,.2,1)}
+.js .acto:not(.en-vista) .acto-titulo{transform:translateY(24px) scale(.97);letter-spacing:.06em}
+.js .acto:not(.en-vista) .acto-num{transform:translate(-50%,-48%) scale(.9)}
+.js .acto .acto-lema{transition-delay:.5s}
+.nav-acto{margin:1rem .7rem .3rem;font:600 .68rem/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--oro)}
+.nav-acto:first-child{margin-top:.2rem}
+
+/* Cuenta atrás a Navidad en la portada */
+.portada-navidad{display:inline-flex;align-items:center;gap:.55rem;max-width:none;padding:.45rem 1.1rem;border:1px solid rgba(227,197,138,.45);border-radius:999px;background:rgba(227,197,138,.08);color:var(--oro);font:600 .88rem/1.3 var(--sans);letter-spacing:.02em}
+.portada-navidad:empty{display:none}
+
+/* Destellos al tocar */
+.destello{position:fixed;left:0;top:0;z-index:95;width:var(--t,7px);height:var(--t,7px);pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,var(--c,#d9c3ff) 60%,transparent 70%);box-shadow:0 0 8px 1px var(--c,#d9c3ff);animation:destello .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes destello{from{transform:translate(var(--x0),var(--y0)) scale(1);opacity:1}to{transform:translate(var(--x1),var(--y1)) scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.js .acto>*{opacity:1!important}.js .acto .acto-titulo{transform:none!important}.destello{display:none}}
+
+/* Álbum: recortes uniformes y, en móvil, un carrete que se desliza */
+.album-grid{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.8rem 1.4rem;align-items:start}
+.foto-album{margin:0}
+.foto-album .foto-boton img{aspect-ratio:3/4;object-fit:cover;object-position:top}
+@media (max-width:760px){
+  .album-grid{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:1.1rem;padding:1rem clamp(1.25rem,5vw,2.5rem) 1.6rem;margin:0 calc(clamp(1.25rem,5vw,2.5rem)*-1);scroll-padding-inline:clamp(1.25rem,5vw,2.5rem);scrollbar-width:none}
+  .album-grid::-webkit-scrollbar{display:none}
+  .foto-album{flex:0 0 64vw;scroll-snap-align:center}
+  .foto-album:hover,.foto-album:focus-within{transform:rotate(var(--r))}
+  .album-cabecera span::after{content:" · desliza →"}
+  .final-centro small{display:none}
+}
+.album{grid-template-columns:minmax(0,1fr)}.album-anio{min-width:0}

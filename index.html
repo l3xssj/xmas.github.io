@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z' fill='%23d9c3ff'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261218">
+<link rel="stylesheet" href="styles.css?v=2026121802">
 <noscript><style>.cerrado main>section:not(#c1){display:flex!important}#abrir{display:none}</style></noscript>
 </head><body class="cerrado">
 <canvas id="cielo" aria-hidden="true"></canvas><div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="flash" aria-hidden="true"></div>
@@ -48,6 +48,7 @@
 <p class="antetitulo">Un regalo de Lex para Ale · Navidad 2026</p>
 <p class="titulo-portada">Seis inviernos,<br><em>una amistad</em></p>
 <p class="sub">Un pequeño regalo de Navidad de tu bestie a más de 800 kilómetros.</p>
+<p id="portada-navidad" class="portada-navidad" aria-live="polite"></p>
 <div class="cifras-portada" aria-label="Nuestra amistad en cifras">
 <div><strong>2020</strong><span>el año en que empezó</span></div>
 <div><strong id="portada-dias">+2.170</strong><span>días, como mínimo</span></div>
@@ -57,6 +58,7 @@
 <div class="acciones-portada"><a class="btn" href="#c2">Empezar el recorrido</a><button id="reabrir" class="btn btn-secundario" type="button">Abrir el regalo otra vez</button></div>
 </div>
 </section>
+<div class="acto" data-acto="I"><span class="acto-num" aria-hidden="true">I</span><p class="acto-titulo"><span>Acto I</span>Cómo empezó todo</p><p class="acto-lema mano">Un amigo tuyo, un mensaje, y seis inviernos después aquí estamos.</p></div>
 <section id="c2" data-t="Todo empezó en 2020">
 <h2 tabindex="-1">Todo empezó en 2020</h2>
 <p>Ya son seis años de amistad. He marcado cada uno con una luz, porque me hace ilusión ver todo lo que hemos compartido.</p>
@@ -80,24 +82,61 @@
 <div id="tiempo-panel" class="tiempo-panel" role="tabpanel" aria-live="polite"></div>
 </div>
 </section>
-<section id="c10" data-t="Doce sorpresas para ti">
-<h2>Doce cositas que quería dejarte</h2>
-<p>Las puedes abrir en el orden que quieras. Algunas son pequeñas, pero todas las he preparado pensando en ti.</p>
-<p class="contador-sorpresas" aria-live="polite">Has descubierto <strong id="contador-sorpresas">0</strong> de 12 sorpresas.</p>
-<div id="calendario" class="calendario" aria-label="Doce sorpresas de Navidad"></div>
-<div id="sorpresa-abierta" class="sorpresa-abierta" role="status" aria-live="polite" hidden><button id="cerrar-sorpresa" class="cerrar-sorpresa" type="button" aria-label="Cerrar sorpresa">×</button><span id="sorpresa-numero" class="sorpresa-numero"></span><h3 id="sorpresa-titulo"></h3><p id="sorpresa-texto"></p></div>
-</section>
 <section id="c3" data-t="Nuestro pequeño universo">
 <h2>Nuestro pequeño universo</h2>
 <p>He reunido algunas de las cosas que forman parte de nosotros.</p>
 <div id="cons" class="cons"></div>
 <p id="nota" class="nota" aria-live="polite">Elige una estrella y te cuento por qué la he puesto aquí.</p>
 <aside class="nota-adhesiva" aria-hidden="true">Me has caído un poquito bien ✦</aside></section>
-<section id="c41" data-t="Constelación de recuerdos">
-<h2>Una constelación de recuerdos</h2>
-<p>Cada estrella es uno de los mensajes que hemos guardado. Están unidas por orden, del más antiguo al más reciente. Toca una y te enseño qué hay dentro.</p>
-<div id="constelacion" class="constelacion"></div>
-<p id="constelacion-nota" class="nota" aria-live="polite">Hay <span id="constelacion-total">35</span> estrellas. Ninguna está de relleno.</p>
+<section id="c4" data-t="Más de 800 kilómetros">
+<h2>Más de 800 kilómetros</h2>
+<svg id="mapa" class="mapa guirnalda" data-g="12" data-r="4.5" viewBox="0 0 400 320" role="img" aria-label="Mapa estilizado de España con una línea de luces entre Cáceres y Cataluña">
+<path class="pais" d="M40 40L150 32 250 48 330 58 352 78 338 112 318 160 296 204 258 250 226 292 168 306 96 284 66 214 52 130Z"/>
+<path data-p class="arco" d="M88 190Q200 30 336 86"/>
+<circle class="n" cx="88" cy="190" r="6"/><circle class="n" cx="336" cy="86" r="6"/>
+<text x="88" y="214">Cáceres</text><text x="336" y="66">Cataluña</text><text class="km" x="205" y="60">más de 800 km</text>
+</svg>
+<p>Nunca nos hemos visto en persona y hemos construido algo precioso. Y aun así, mira cuántas luces caben en medio.</p>
+<p>Puedes escribirme cuando quieras. No necesitas estar bien para hablar conmigo, y no molestas nunca.</p>
+<p>Seis años de historia con alguien a quien todavía no he podido abrazar. Cuando llegue ese día no necesitaré decir mucho, porque ese abrazo ya tendrá detrás seis años.</p>
+<button class="pista-tesoro" data-pista="2" type="button" aria-label="Pista del tesoro encontrada">✦</button></section>
+<figure class="luces"><img src="assets/images/luces.jpg" width="1400" height="735" loading="lazy" alt="Luces cálidas colgadas tras una valla, de noche. Frase en la imagen: La lealtad es una decisión del alma."></figure>
+<section id="c20" data-t="800 km no son suficientes">
+<h2>800 kilómetros no son suficientes para separarnos</h2>
+<p class="sub-seccion">Cáceres y Cataluña están lejos en el mapa, pero nosotros estamos a un solo latido.</p>
+<div class="estrellas-unidas" aria-label="Dos estrellas unidas por un hilo dorado">
+<svg viewBox="0 0 400 130" class="svg-hilo hilo-estrellas" aria-hidden="true">
+<defs>
+<linearGradient id="hilo-oro" x1="0" y1="0" x2="1" y2="0">
+<stop stop-color="#b98439"/><stop offset=".5" stop-color="#ffe2a0"/><stop offset="1" stop-color="#c28a3d"/>
+</linearGradient>
+<filter id="brillo-hilo"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path id="hilo-grafico" class="hilo-luminoso hilo-path" d="M60 65 Q200 15 340 65" fill="none" stroke="url(#hilo-oro)" stroke-width="3" filter="url(#brillo-hilo)"/>
+<g class="estrella-izq estrella-punto" fill="#ffe2a0" filter="url(#brillo-hilo)"><polygon points="60,45 64,57 76,57 66,65 70,77 60,69 50,77 54,65 44,57 56,57"/></g>
+<g class="estrella-der estrella-punto" fill="#ffe2a0" filter="url(#brillo-hilo)"><polygon points="340,45 344,57 356,57 346,65 350,77 340,69 330,77 334,65 324,57 336,57"/></g>
+<text x="60" y="105" text-anchor="middle" fill="#e6c27a" font-size="12" font-weight="600">Cáceres (Ale)</text>
+<text x="340" y="105" text-anchor="middle" fill="#e6c27a" font-size="12" font-weight="600">Cataluña (Lex)</text>
+<text x="200" y="24" text-anchor="middle" fill="#ffe2a0" font-size="11" font-style="italic">Conexión de amistad: 100%</text>
+</svg>
+</div>
+<div class="parrafos-distancia distancia-textos">
+<p>No sé exactamente cuándo dejaste de ser una amiga de internet para convertirte en familia, pero pasó y me alegro de que pasara.</p>
+<p>A veces me olvido de que no te he visto nunca en persona, porque contigo todo se siente tan natural que los kilómetros no cuentan.</p>
+<p>Hay días que me pillas en un momento raro y tu mensaje es justo lo que necesitaba. Ni siquiera tienes que esforzarte, neni. Te sale solo.</p>
+<p>Ojalá pudiera explicarle a la gente lo que es tener una mejor amiga a 800 kilómetros y que todo funcione igual o mejor que con quien tienes al lado.</p>
+<p>No me importa cuánto tardemos en vernos. Lo que tenemos ya es real, y cuando llegue ese abrazo va a ser el más bonito del mundo.</p>
+</div>
+<button id="btn-pulso-distancia" class="btn btn-secundario" type="button">Hacer brillar la conexión ✦</button>
+<p id="estado-pulso-distancia" class="estado-deseo" aria-live="polite"></p>
+</section>
+<div class="acto" data-acto="II"><span class="acto-num" aria-hidden="true">II</span><p class="acto-titulo"><span>Acto II</span>Lo que hemos guardado</p><p class="acto-lema mano">Capturas con estrella, palabras sueltas y cosas que no quiero olvidar.</p></div>
+<section id="c42" data-t="El álbum de los seis inviernos" class="ancha">
+<h2>El álbum de los seis inviernos</h2>
+<p>Aquí están todas, sin dejarme ninguna: cada captura de esos mensajes que los dos hemos ido guardando con estrella, y al final cuatro polaroids imaginadas de cómo habría sido conocernos de pequeños. Pulsa cualquiera para verla en grande y pasar de una a otra.</p>
+<div id="album-filtros" class="album-filtros" role="group" aria-label="Filtrar el álbum por año"></div>
+<div id="album" class="album" aria-live="polite"></div>
+<p id="album-control" class="album-control"></p>
 </section>
 <section id="c15" data-t="El museo de lo nuestro">
 <h2>El museo de las cosas que no quiero olvidar</h2>
@@ -108,13 +147,6 @@
 <p>Y en esta sala cuelgan todos los mensajes que hemos guardado con estrella. Desliza por la pared y pulsa cualquier cuadro para verlo de cerca.</p>
 <div id="pared-museo" class="pared-museo" tabindex="0" aria-label="Pared del museo con todas las capturas guardadas"></div>
 <aside class="nota-adhesiva" aria-hidden="true">Sigo por aquí, peque ✦</aside></section>
-<section id="c42" data-t="El álbum de los seis inviernos" class="ancha">
-<h2>El álbum de los seis inviernos</h2>
-<p>Aquí están todas, sin dejarme ninguna: cada captura de esos mensajes que los dos hemos ido guardando con estrella, y al final cuatro polaroids imaginadas de cómo habría sido conocernos de pequeños. Pulsa cualquiera para verla en grande y pasar de una a otra.</p>
-<div id="album-filtros" class="album-filtros" role="group" aria-label="Filtrar el álbum por año"></div>
-<div id="album" class="album" aria-live="polite"></div>
-<p id="album-control" class="album-control"></p>
-</section>
 <section id="c43" data-t="Recuerdos a pantalla completa" class="ancha">
 <h2>La sala de proyección</h2>
 <p>Algunos recuerdos merecen la pantalla entera. Apaga un poco la luz, si puedes, y dale al play.</p>
@@ -132,38 +164,25 @@
 <p id="azar-progreso" class="estado-deseo" aria-live="polite"></p>
 </div>
 </section>
+<section id="c5" data-t="Las palabras que hemos guardado">
+<h2>Las palabras que los dos hemos querido guardar</h2>
+<p>Me hace muchísima ilusión pensar que los dos hemos terminado guardando palabras del otro. Tú has conservado algunas cosas que te he dicho y yo tengo guardados mensajes tuyos, y uno de ellos significa muchísimo para mí. Puede que para otras personas sean conversaciones antiguas, pero para mí son pequeños recuerdos de lo que somos y de lo que hemos construido durante estos años.</p>
+<h3 class="sub3">Los mensajes míos que guardaste</h3>
+<div class="arch"><figure><img src="assets/images/mensajes-lex.jpg" loading="lazy" alt="Captura de cinco mensajes de Lex que Ale ha destacado, con sus fechas"></figure><div id="deLex" class="arch"></div></div>
+<h3 class="sub3">Los mensajes tuyos que guardé</h3>
+<div class="arch"><figure><img src="assets/images/mensaje-ale.jpg" loading="lazy" alt="Captura del mensaje de Ale del 13/10/2026"></figure>
+<div class="tarj grande"><time>13/10/2026</time><p>ya sabes que no hace falta que hagas nada… sé perfectamente lo que significo para ti al igual que tu significas para mí. Puede llegar a ser frustrante el parecer que es “poco” lo que hacemos el uno por el otro por la distancia, pero en términos de realidad es más de lo que piensas.</p><p>Estás siempre para mí y es algo que te voy a estar agradecida toda la vida… no hace falta que estemos en persona para decirme cuánto me quieres porque lo sé perfectamente. Lo transmites así.</p><p>Yo también te quiero un montón</p></div>
+<p>A veces le doy vueltas a la distancia y pienso que me gustaría hacer más. Este mensaje me recuerda que no todo se mide en kilómetros, ni en horas de llamada, ni en las veces que podamos vernos.</p>
+<h3 class="sub3">Y otros que también guardé</h3>
+<div id="deAle" class="arch"></div></div>
+<aside class="nota-adhesiva" aria-hidden="true">Aquí también hay cariño escondido</aside></section>
 <section id="c11" data-t="Un árbol lleno de recuerdos">
 <h2>Un árbol lleno de recuerdos</h2>
 <p>He dejado unas cuantas luces por aquí. Toca los adornos y te cuento qué me recuerdan.</p>
 <div class="arbol-wrap"><div class="arbol" aria-label="Árbol de Navidad interactivo"><span class="estrella-arbol" aria-hidden="true">✦</span><div class="rama rama1"></div><div class="rama rama2"></div><div class="rama rama3"></div><div class="tronco"></div><button class="adorno" style="--x:50%;--y:31%" type="button" aria-label="Adorno 1">✦</button><button class="adorno" style="--x:36%;--y:48%" type="button" aria-label="Adorno 2">●</button><button class="adorno" style="--x:64%;--y:48%" type="button" aria-label="Adorno 3">❄</button><button class="adorno" style="--x:27%;--y:67%" type="button" aria-label="Adorno 4">●</button><button class="adorno" style="--x:50%;--y:63%" type="button" aria-label="Adorno 5">✧</button><button class="adorno" style="--x:73%;--y:67%" type="button" aria-label="Adorno 6">●</button></div></div>
 <p id="mensaje-arbol" class="nota" aria-live="polite">Pulsa un adorno, miniña.</p>
 <button class="pista-tesoro" data-pista="4" type="button" aria-label="Pista del tesoro encontrada">✦</button></section>
-<section id="c16" data-t="Cartas junto a la chimenea">
-<h2>Una carta para el momento que toque</h2>
-<p>He dejado unas cuantas por aquí. Elige la que te venga bien ahora, o abre una porque sí. Puedes guardar tus favoritas en este dispositivo.</p>
-<div class="hogar" aria-hidden="true"><div class="repisa"></div><div class="hogar-fuego"><i></i><i></i><i></i><span></span></div><div class="leños"></div></div>
-<div id="cartas-chimenea" class="cartas-chimenea" aria-label="Cartas para distintos momentos"></div>
-<article id="carta-chimenea" class="carta-chimenea" aria-live="polite"><p>Elige una carta y te la dejo abierta por aquí.</p></article>
-<aside class="nota-adhesiva" aria-hidden="true">Esto también va por ti</aside></section>
-<section id="c12" data-t="Por si necesitas un mensajito">
-<h2>Por si algún día necesitas leer algo bonito</h2>
-<p>No hace falta que tengas un motivo para abrir una. A veces viene bien que alguien te recuerde que está al otro lado.</p>
-<div id="tarjeta-mensaje" class="tarj mensaje-aleatorio" aria-live="polite">Cuando quieras, te dejo un mensajito por aquí.</div>
-<button id="otro-mensaje" class="btn" type="button">Dame un mensajito</button>
-<aside class="nota-adhesiva" aria-hidden="true">Un saludo de tu bestie a 800 km</aside></section>
-<figure class="luces"><img src="assets/images/luces.jpg" width="1400" height="735" loading="lazy" alt="Luces cálidas colgadas tras una valla, de noche. Frase en la imagen: La lealtad es una decisión del alma."></figure>
-<section id="c4" data-t="Más de 800 kilómetros">
-<h2>Más de 800 kilómetros</h2>
-<svg id="mapa" class="mapa guirnalda" data-g="12" data-r="4.5" viewBox="0 0 400 320" role="img" aria-label="Mapa estilizado de España con una línea de luces entre Cáceres y Cataluña">
-<path class="pais" d="M40 40L150 32 250 48 330 58 352 78 338 112 318 160 296 204 258 250 226 292 168 306 96 284 66 214 52 130Z"/>
-<path data-p class="arco" d="M88 190Q200 30 336 86"/>
-<circle class="n" cx="88" cy="190" r="6"/><circle class="n" cx="336" cy="86" r="6"/>
-<text x="88" y="214">Cáceres</text><text x="336" y="66">Cataluña</text><text class="km" x="205" y="60">más de 800 km</text>
-</svg>
-<p>Nunca nos hemos visto en persona y hemos construido algo precioso. Y aun así, mira cuántas luces caben en medio.</p>
-<p>Puedes escribirme cuando quieras. No necesitas estar bien para hablar conmigo, y no molestas nunca.</p>
-<p>Seis años de historia con alguien a quien todavía no he podido abrazar. Cuando llegue ese día no necesitaré decir mucho, porque ese abrazo ya tendrá detrás seis años.</p>
-<button class="pista-tesoro" data-pista="2" type="button" aria-label="Pista del tesoro encontrada">✦</button></section>
+<div class="acto" data-acto="III"><span class="acto-num" aria-hidden="true">III</span><p class="acto-titulo"><span>Acto III</span>Nuestra banda sonora</p><p class="acto-lema mano">Tú con Quevedo, yo con YSY A.</p></div>
 <section id="c13" data-t="Las canciones que compartimos">
 <p class="antetitulo">Nuestro universo musical · 1</p>
 <h2>Nuestra música</h2>
@@ -230,60 +249,13 @@
 <button class="cancion-item" type="button" data-cancion="7"><span class="cancion-icono">✦</span><div class="cancion-info"><strong>La que todavía no hemos descubierto</strong><span class="cancion-artista">El futuro · La que cantaremos juntos</span></div><div class="cancion-nota" hidden><p>Esta canción todavía no la hemos puesto en bucle. Será la que suene de fondo el día que nos abracemos por primera vez.</p></div></button>
 </div>
 </section>
-<section id="c17" data-t="Un deseo para guardar">
-<h2>Un deseo para cuando nos veamos</h2>
-<p>Si te apetece, puedes dejar aquí algo que te gustaría que hiciéramos algún día. Se queda guardado únicamente en este navegador; no me llega ni se envía a ningún sitio. Y si prefieres no escribir nada, también está perfecto.</p>
-<form id="form-deseo" class="form-deseo">
-<label for="deseo-ale">¿Qué te gustaría que viviéramos algún día?</label>
-<textarea id="deseo-ale" rows="3" maxlength="240" placeholder="Un lugar, un plan o lo primero que se te ocurra…"></textarea>
-<div class="acciones-deseo"><button class="btn" type="submit">Guardar en este dispositivo</button><button id="borrar-deseo" class="btn btn-secundario" type="button">Borrar mi deseo</button></div>
-<p id="estado-deseo" class="estado-deseo" aria-live="polite">Solo tú puedes verlo desde este navegador.</p>
-</form>
-</section>
-<section id="c14" data-t="Cosas que nos quedan por vivir">
-<h2>Todo lo que todavía nos queda</h2>
-<p>No sé cuándo podremos tachar estas cosas de la lista, pero me hace ilusión pensar que algún día sí.</p>
-<div class="pendientes"><article><span>01</span><h3>Ese primer abrazo</h3><p>Después de tantos años hablando, poder darte uno en persona.</p></article><article><span>02</span><h3>Un viaje juntos</h3><p>Berlín estaría genial, pero también me vale cualquier sitio que te haga ilusión.</p></article><article><span>03</span><h3>Una Navidad cerca</h3><p>Compartir una de estas fechas sin una pantalla de por medio.</p></article><article><span>04</span><h3>Planes sin guion</h3><p>Pasar el día juntos, hacer alguna tontería y crear recuerdos nuevos.</p></article></div>
-<div class="encuentro"><span class="estrellas-juntas" aria-hidden="true">✦　　✦</span><p>Todavía no sabemos cuándo será, pero ese día merece la pena esperarlo.</p></div>
-<aside class="nota-adhesiva" aria-hidden="true">No pensabas que iba a haber más, ¿eh?</aside></section>
-<section id="c5" data-t="Las palabras que hemos guardado">
-<h2>Las palabras que los dos hemos querido guardar</h2>
-<p>Me hace muchísima ilusión pensar que los dos hemos terminado guardando palabras del otro. Tú has conservado algunas cosas que te he dicho y yo tengo guardados mensajes tuyos, y uno de ellos significa muchísimo para mí. Puede que para otras personas sean conversaciones antiguas, pero para mí son pequeños recuerdos de lo que somos y de lo que hemos construido durante estos años.</p>
-<h3 class="sub3">Los mensajes míos que guardaste</h3>
-<div class="arch"><figure><img src="assets/images/mensajes-lex.jpg" loading="lazy" alt="Captura de cinco mensajes de Lex que Ale ha destacado, con sus fechas"></figure><div id="deLex" class="arch"></div></div>
-<h3 class="sub3">Los mensajes tuyos que guardé</h3>
-<div class="arch"><figure><img src="assets/images/mensaje-ale.jpg" loading="lazy" alt="Captura del mensaje de Ale del 13/10/2026"></figure>
-<div class="tarj grande"><time>13/10/2026</time><p>ya sabes que no hace falta que hagas nada… sé perfectamente lo que significo para ti al igual que tu significas para mí. Puede llegar a ser frustrante el parecer que es “poco” lo que hacemos el uno por el otro por la distancia, pero en términos de realidad es más de lo que piensas.</p><p>Estás siempre para mí y es algo que te voy a estar agradecida toda la vida… no hace falta que estemos en persona para decirme cuánto me quieres porque lo sé perfectamente. Lo transmites así.</p><p>Yo también te quiero un montón</p></div>
-<p>A veces le doy vueltas a la distancia y pienso que me gustaría hacer más. Este mensaje me recuerda que no todo se mide en kilómetros, ni en horas de llamada, ni en las veces que podamos vernos.</p>
-<h3 class="sub3">Y otros que también guardé</h3>
-<div id="deAle" class="arch"></div></div>
-<aside class="nota-adhesiva" aria-hidden="true">Aquí también hay cariño escondido</aside></section>
-<section id="c8" data-t="Una carta para ti">
-<h2>Una carta para ti</h2>
-<div id="carta" class="carta">
-<button id="sobre" class="sobre" type="button" aria-expanded="false">Abrir la carta</button>
-<article id="papel" class="papel" tabindex="-1">
-<p>Hola, miniña:</p>
-<p>Para tu cumpleaños te hice un quiz y, con las Navidades por delante, me apetecía hacerte algo distinto. Algo que no tuvieras que contestar, que pudieras recorrer a tu ritmo y volver a abrir dentro de unos meses o de unos años. A mí me sale demostrar el cariño con detalles, y esta vez quería uno que pudieras guardar.</p>
-<p>Así que me he puesto a escribirte esta carta, y llevo un buen rato pensando por dónde empezar. Creo que lo más sincero es empezar por lo más sencillo: gracias. Estoy muy agradecido de que aparecieras en mi vida en 2020, cuando ninguno de los dos tenía ni idea de lo que acababa de empezar.</p>
-<p>Porque empezó de la forma más normal del mundo. Primero un amigo tuyo, luego nos seguimos en Instagram y, de repente, estábamos hablando. Éramos unos críos. Con el tiempo nos pasamos a Discord, empezamos a jugar juntos a Fortnite, a Rocket League y a lo que se nos ocurriera, y sin darnos cuenta dejamos de ser dos personas que juegan juntas para ser dos personas que se lo cuentan todo. No sabría decirte el día exacto en que pasó. Fue poco a poco.</p>
-<p>Y cuando lo pienso me parece una locura. Una amistad que nace por internet entre dos personas que viven a más de 800 kilómetros y que seis años después sigue aquí, de la manita. No sigue por inercia, sigue porque los dos queremos que siga. Contigo puedo hablar de prácticamente cualquier cosa, y eso, que suena sencillo, no se encuentra todos los días.</p>
-<p>En todo este tiempo ha habido de todo. Llamadas, partidas, risas, tonterías, consejos, momentos muy buenos y otros bastante más complicados. Hemos crecido cada uno en su casa, pero sabiendo que teníamos a alguien al otro lado. Me has hecho reír cuando lo necesitaba y me has escuchado cuando necesitaba soltarlo todo, y yo he intentado estar ahí para ti igual. Hablamos casi todos los días, y los días que no, retomamos la conversación donde la dejamos.</p>
-<p>Para mí eres la hermana que nunca tuve. Lo que empezó siendo una amistad por internet es ya familia, mi hermana elegida, y no sé cómo explicarte lo importante que es para mí que sigas formando parte de mi vida. Me hace feliz tenerte en ella, así de simple.</p>
-<p>Hay una cosa que me ha hecho muchísima ilusión: descubrir que tú también guardas mensajes míos. Uno de ellos, del 19 de noviembre de 2024, dice que siempre estará esa miniale conmigo. Los otros seguramente también los escribí en unos segundos, sin darles más vueltas, como se escriben estas cosas entre amigos. Y tú decidiste quedártelos. Unas palabras que se escriben en nada y que acaban siendo un recuerdo importante. Eso es lo que más me gusta de ellas.</p>
-<p>Y yo hago lo mismo contigo. Tengo guardados bastantes mensajes tuyos. En uno, del 1 de septiembre, me dices que soy de lo mejor que tienes en tu vida. En otro, del 24 de junio, me llamas tu cable a tierra. Y hay uno del 13 de octubre de este año que guardé por una razón concreta. A veces le doy vueltas a la distancia. Pienso que me gustaría hacer más, estar más presente, compartir más cosas contigo o poder ayudarte de maneras que ahora mismo no puedo. Y entonces me acuerdo de lo que me escribiste ese día. Que sabes perfectamente lo que significas para mí, igual que yo para ti. Que puede ser frustrante que parezca poco lo que hacemos el uno por el otro por la distancia, pero que en realidad es más de lo que yo pienso. Que no hace falta que estemos en persona para decirte cuánto te quiero, porque lo sabes de sobra. Y luego añadiste «Lo transmites así». Son tres palabras y me las sé de memoria.</p>
-<p>Por eso lo guardé. Cuando me pongo a pensar en eso, tus palabras me recuerdan que no todo se mide en kilómetros, ni en horas de llamada, ni en las veces que podamos vernos. Y aunque a veces me siga pareciendo poco, me quedo con lo que tú dices, porque si lo dices tú me lo creo.</p>
-<p>Que los dos hayamos guardado palabras del otro me parece de lo más bonito que tenemos. Para cualquiera serán conversaciones antiguas sin más. Para mí son pequeños recuerdos de lo que somos y de todo lo que hemos construido en estos años.</p>
-<p>Más de 800 kilómetros entre tu Cáceres y mi Cataluña. Nunca nos hemos visto en persona y, aun así, tengo claro que nos conocemos mejor que mucha gente que se ve todos los días. Hay quien no entiende una amistad como la nuestra y me da igual, porque nosotros sí la entendemos. No quiero que esto suene a drama, porque no lo es. Estoy orgulloso de lo que hemos conseguido, sobre todo porque a distancia todo cuesta más y aquí seguimos.</p>
-<p>Quiero que tengas clarísimas unas cuantas cosas, y me apetecía dejarlas por escrito para que las tengas siempre a mano. Puedes escribirme cuando quieras. No necesitas estar bien para hablar conmigo ni tener un motivo. Puedes contarme lo bueno y lo malo, lo importante y lo que no lo es tanto. No tienes que preocuparte nunca por molestarme, porque no molestas. Y yo quiero seguir estando en tu vida y seguir compartiendo momentos contigo, los grandes y los pequeños.</p>
-<p>Y ahora algo más ligero, que tampoco quiero ponerme intenso todo el rato. La música. Tú con Marina Reche y Alba Reche, yo con YSY A y el hardcore, y de vez en cuando lo urbano y lo que se cuele. Sobre el papel son dos mundos distintos y aun así nuestra fusión de Spotify tiene un montón de canciones en las que coincidimos. En las que no, tampoco me importa, porque contigo nunca ha hecho falta coincidir en todo para entendernos.</p>
-<p>Hay algo que me parece curioso: tener seis años de historia con alguien a quien todavía no has podido abrazar. Hemos compartido muchísimo y nos falta lo más básico. Pero creo que por eso mismo va a ser tan especial. Cuando por fin llegue ese día, creo que no voy a necesitar decirte demasiado. Ese abrazo ya va a llevar detrás seis años de conversaciones, de llamadas y de risas. Llegará con seis años de retraso, sí, pero con todo incluido.</p>
-<p>Y no me da pena lo que nos falta, peque. Me da ilusión. Hemos hablado de viajar juntos algún día y Berlín es uno de los sitios que hemos mencionado, pero la verdad es que me da igual el destino. Lo que quiero es vivir cosas contigo. Partidas sentados uno al lado del otro, tonterías en directo con tu acento extremeño y sin pantalla de por medio, canciones nuevas que descubrir y recuerdos que todavía no existen. Y que algún día miremos atrás y nos riamos de todas las Navidades que pasamos separados antes de ese primer abrazo.</p>
-<p>Ojalá tengas unas Navidades tranquilas, con gente que te quiera, con motivos para reírte y con tiempo para descansar. Y si estas fechas te pillan regular, ya sabes dónde estoy.</p>
-<p>Perdona si me he alargado, neni. Es que tenía seis años de cosas que decirte. Aunque esta Navidad vuelva a tocarnos estar separados por más de 800 kilómetros, quiero que sepas que siempre tienes a tu bestie a un mensaje de distancia. No importa dónde estés, cómo te encuentres ni qué esté pasando. Siempre puedes contar conmigo.</p>
-<p>Mientras tanto te mando un abrazo desde aquí, que ya sé que no cuenta como el primero, pero algo es. Feliz Navidad, miniña. Y sí, yo también te quiero un montón.</p>
-<p class="firma">Con muchísimo cariño,<br>Lex, tu bestie a distancia. :)</p>
-</article></div>
+<div class="acto" data-acto="IV"><span class="acto-num" aria-hidden="true">IV</span><p class="acto-titulo"><span>Acto IV</span>Un invierno para jugar</p><p class="acto-lema mano">Juegos, sorpresas escondidas y una habitación que no existe.</p></div>
+<section id="c10" data-t="Doce sorpresas para ti">
+<h2>Doce cositas que quería dejarte</h2>
+<p>Las puedes abrir en el orden que quieras. Algunas son pequeñas, pero todas las he preparado pensando en ti.</p>
+<p class="contador-sorpresas" aria-live="polite">Has descubierto <strong id="contador-sorpresas">0</strong> de 12 sorpresas.</p>
+<div id="calendario" class="calendario" aria-label="Doce sorpresas de Navidad"></div>
+<div id="sorpresa-abierta" class="sorpresa-abierta" role="status" aria-live="polite" hidden><button id="cerrar-sorpresa" class="cerrar-sorpresa" type="button" aria-label="Cerrar sorpresa">×</button><span id="sorpresa-numero" class="sorpresa-numero"></span><h3 id="sorpresa-titulo"></h3><p id="sorpresa-texto"></p></div>
 </section>
 <section id="c46" data-t="Nuestra habitación">
 <h2>Nuestra habitación virtual</h2>
@@ -327,88 +299,6 @@
   </article>
 </div>
 <button class="pista-tesoro" data-pista="5" type="button" aria-label="Pista del tesoro encontrada">✦</button></section>
-<section id="c20" data-t="800 km no son suficientes">
-<h2>800 kilómetros no son suficientes para separarnos</h2>
-<p class="sub-seccion">Cáceres y Cataluña están lejos en el mapa, pero nosotros estamos a un solo latido.</p>
-<div class="estrellas-unidas" aria-label="Dos estrellas unidas por un hilo dorado">
-<svg viewBox="0 0 400 130" class="svg-hilo hilo-estrellas" aria-hidden="true">
-<defs>
-<linearGradient id="hilo-oro" x1="0" y1="0" x2="1" y2="0">
-<stop stop-color="#b98439"/><stop offset=".5" stop-color="#ffe2a0"/><stop offset="1" stop-color="#c28a3d"/>
-</linearGradient>
-<filter id="brillo-hilo"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<path id="hilo-grafico" class="hilo-luminoso hilo-path" d="M60 65 Q200 15 340 65" fill="none" stroke="url(#hilo-oro)" stroke-width="3" filter="url(#brillo-hilo)"/>
-<g class="estrella-izq estrella-punto" fill="#ffe2a0" filter="url(#brillo-hilo)"><polygon points="60,45 64,57 76,57 66,65 70,77 60,69 50,77 54,65 44,57 56,57"/></g>
-<g class="estrella-der estrella-punto" fill="#ffe2a0" filter="url(#brillo-hilo)"><polygon points="340,45 344,57 356,57 346,65 350,77 340,69 330,77 334,65 324,57 336,57"/></g>
-<text x="60" y="105" text-anchor="middle" fill="#e6c27a" font-size="12" font-weight="600">Cáceres (Ale)</text>
-<text x="340" y="105" text-anchor="middle" fill="#e6c27a" font-size="12" font-weight="600">Cataluña (Lex)</text>
-<text x="200" y="45" text-anchor="middle" fill="#ffe2a0" font-size="11" font-style="italic">Conexión de amistad: 100%</text>
-</svg>
-</div>
-<div class="parrafos-distancia distancia-textos">
-<p>No sé exactamente cuándo dejaste de ser una amiga de internet para convertirte en familia, pero pasó y me alegro de que pasara.</p>
-<p>A veces me olvido de que no te he visto nunca en persona, porque contigo todo se siente tan natural que los kilómetros no cuentan.</p>
-<p>Hay días que me pillas en un momento raro y tu mensaje es justo lo que necesitaba. Ni siquiera tienes que esforzarte, neni. Te sale solo.</p>
-<p>Ojalá pudiera explicarle a la gente lo que es tener una mejor amiga a 800 kilómetros y que todo funcione igual o mejor que con quien tienes al lado.</p>
-<p>No me importa cuánto tardemos en vernos. Lo que tenemos ya es real, y cuando llegue ese abrazo va a ser el más bonito del mundo.</p>
-</div>
-<button id="btn-pulso-distancia" class="btn btn-secundario" type="button">Hacer brillar la conexión ✦</button>
-<p id="estado-pulso-distancia" class="estado-deseo" aria-live="polite"></p>
-</section>
-<section id="c21" data-t="Cosas que nunca te dije">
-<h2>Cosas que nunca te he dicho</h2>
-<p>Pulsa cada tarjeta para descubrir lo que hay detrás. Son cosas que pienso y que a veces me cuesta soltar en una llamada.</p>
-<div class="flip-grid">
-<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 1 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>01</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>A veces pienso en lo distinto que sería mi día a día si no te hubiera conocido en 2020. Y no me gusta nada esa versión.</p></div></div></div>
-<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 2 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>02</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Cuando me cuentas algo bueno que te ha pasado me alegro tanto como si me hubiera pasado a mí. No sé si eso es normal, pero me da igual.</p></div></div></div>
-<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 3 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>03</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Me acuerdo de más cosas de las que te crees. Detalles pequeños, fechas, conversaciones que tuvimos hace años. Los guardo sin querer.</p></div></div></div>
-<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 4 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>04</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Me da rabia no poder estar ahí cuando lo necesitas de verdad. Hago lo que puedo desde aquí, pero a veces siento que no es suficiente.</p></div></div></div>
-<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 5 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>05</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Estoy orgulloso de ti más veces de las que te digo. De cómo manejas las cosas, de lo fuerte que eres aunque no lo veas.</p></div></div></div>
-<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 6 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>06</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Nunca me he planteado que nuestra amistad tenga fecha de caducidad. Para mí esto es para siempre, y lo digo en serio.</p></div></div></div>
-</div>
-</section>
-<section id="c22" data-t="Cápsula del tiempo 2027">
-<h2>Cápsula del tiempo</h2>
-<p>He dejado algo aquí dentro que está pensado para la Navidad de 2027. Pero si la curiosidad te puede, puedes romper el sello.</p>
-<div id="capsula-container" class="capsula capsula-sobre">
-<div class="capsula-exterior">
-<div id="sello-capsula" class="sello-capsula" role="button" tabindex="0" aria-label="Sello de lacre. Pulsa para abrir la cápsula">✦</div>
-<p class="capsula-aviso">No abrir hasta diciembre de 2027</p>
-<button id="abrir-capsula" class="btn" type="button">Romper el sello y abrir</button>
-</div>
-<div id="capsula-contenido" class="capsula-contenido" hidden>
-<div class="carta-capsula">
-<p>Hola, miniña. Si estás leyendo esto es diciembre de 2027 y ha pasado un año entero desde que preparé este regalo.</p>
-<p>Espero que sigamos igual de unidos, o más. Espero que hayas tenido un año con momentos de paz, risas que te duelan en la tripa y personas que te cuiden como te mereces. Espero que sigas siendo tan tú como siempre, porque eso es lo más bonito que tienes.</p>
-<p>Ojalá para cuando leas esto nos hayamos visto por fin y ese abrazo ya no sea una promesa en una pantalla, sino un recuerdo de verdad. Y si todavía no se ha dado el momento, no pasa nada: seguimos esperando con la misma ilusión.</p>
-<p>Espero que seas feliz, peque. Y que nunca se te olvide que tu bestie sigue aquí, exactamente al otro lado del teléfono, para lo que haga falta.</p>
-<p class="firma">Lex, Navidad 2026 ✦ Guardado para siempre</p>
-</div>
-<div class="deseo-capsula-usuario">
-<label for="nota-capsula-ale">¿Quieres dejar una nota para tu "yo" de 2027?</label>
-<textarea id="nota-capsula-ale" rows="2" maxlength="250" placeholder="Escribe un mensaje para leer el año que viene…"></textarea>
-<div class="acciones-deseo"><button id="guardar-nota-capsula" class="btn btn-secundario" type="button">Guardar en la cápsula</button></div>
-<p id="estado-nota-capsula" class="estado-deseo" aria-live="polite"></p>
-</div>
-</div>
-</div>
-</section>
-<section id="c23" data-t="Promesas de amistad">
-<h2>Promesas de amistad</h2>
-<p>Estas son cosas que te prometo de verdad. Pulsa cada una para atesorarla y guardarla en tu dispositivo.</p>
-<p class="contador-promesas" aria-live="polite">Has atesorado <strong id="contador-promesas">0</strong> de 8 promesas.</p>
-<div class="promesas-grid">
-<button class="post-it promesa-postit" data-promesa="0" type="button"><span class="promesa-icono">📱</span><span class="promesa-texto">Seguir estando al otro lado del teléfono, pase lo que pase</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="1" type="button"><span class="promesa-icono">👂</span><span class="promesa-texto">Escucharte siempre, incluso cuando no sepa qué decir</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="2" type="button"><span class="promesa-icono">🤗</span><span class="promesa-texto">Encontrar la forma de verte en persona algún día</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="3" type="button"><span class="promesa-icono">😂</span><span class="promesa-texto">Hacerte reír cuando menos te lo esperes</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="4" type="button"><span class="promesa-icono">🎮</span><span class="promesa-texto">Seguir jugando contigo aunque me ganes siempre</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="5" type="button"><span class="promesa-icono">💪</span><span class="promesa-texto">Recordarte lo fuerte que eres cuando tú no lo veas</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="6" type="button"><span class="promesa-icono">🌙</span><span class="promesa-texto">Contestar tus mensajes de madrugada sin quejarme jamás</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="7" type="button"><span class="promesa-icono">✦</span><span class="promesa-texto">No dejar que la distancia nos pueda nunca</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-</div>
-</section>
 <section id="c24" data-t="¿Cuánto nos conocemos?">
 <h2>¿Cuánto nos conocemos?</h2>
 <p>A ver qué tal se te da el test oficial de nuestra amistad. Ocho preguntas sobre lo nuestro, sin trampas, neni.</p>
@@ -616,6 +506,77 @@
 <button id="agitar-bola" class="btn" type="button">¡Agitar con fuerza! ❄</button>
 </div>
 </section>
+<section id="c16" data-t="Cartas junto a la chimenea">
+<h2>Una carta para el momento que toque</h2>
+<p>He dejado unas cuantas por aquí. Elige la que te venga bien ahora, o abre una porque sí. Puedes guardar tus favoritas en este dispositivo.</p>
+<div class="hogar" aria-hidden="true"><div class="repisa"></div><div class="hogar-fuego"><i></i><i></i><i></i><span></span></div><div class="leños"></div></div>
+<div id="cartas-chimenea" class="cartas-chimenea" aria-label="Cartas para distintos momentos"></div>
+<article id="carta-chimenea" class="carta-chimenea" aria-live="polite"><p>Elige una carta y te la dejo abierta por aquí.</p></article>
+<aside class="nota-adhesiva" aria-hidden="true">Esto también va por ti</aside></section>
+<section id="c12" data-t="Por si necesitas un mensajito">
+<h2>Por si algún día necesitas leer algo bonito</h2>
+<p>No hace falta que tengas un motivo para abrir una. A veces viene bien que alguien te recuerde que está al otro lado.</p>
+<div id="tarjeta-mensaje" class="tarj mensaje-aleatorio" aria-live="polite">Cuando quieras, te dejo un mensajito por aquí.</div>
+<button id="otro-mensaje" class="btn" type="button">Dame un mensajito</button>
+<aside class="nota-adhesiva" aria-hidden="true">Un saludo de tu bestie a 800 km</aside></section>
+<div class="acto" data-acto="V"><span class="acto-num" aria-hidden="true">V</span><p class="acto-titulo"><span>Acto V</span>Lo que nos queda por vivir</p><p class="acto-lema mano">Lo mejor todavía no ha pasado.</p></div>
+<section id="c14" data-t="Cosas que nos quedan por vivir">
+<h2>Todo lo que todavía nos queda</h2>
+<p>No sé cuándo podremos tachar estas cosas de la lista, pero me hace ilusión pensar que algún día sí.</p>
+<div class="pendientes"><article><span>01</span><h3>Ese primer abrazo</h3><p>Después de tantos años hablando, poder darte uno en persona.</p></article><article><span>02</span><h3>Un viaje juntos</h3><p>Berlín estaría genial, pero también me vale cualquier sitio que te haga ilusión.</p></article><article><span>03</span><h3>Una Navidad cerca</h3><p>Compartir una de estas fechas sin una pantalla de por medio.</p></article><article><span>04</span><h3>Planes sin guion</h3><p>Pasar el día juntos, hacer alguna tontería y crear recuerdos nuevos.</p></article></div>
+<div class="encuentro"><span class="estrellas-juntas" aria-hidden="true">✦　　✦</span><p>Todavía no sabemos cuándo será, pero ese día merece la pena esperarlo.</p></div>
+<aside class="nota-adhesiva" aria-hidden="true">No pensabas que iba a haber más, ¿eh?</aside></section>
+<section id="c17" data-t="Un deseo para guardar">
+<h2>Un deseo para cuando nos veamos</h2>
+<p>Si te apetece, puedes dejar aquí algo que te gustaría que hiciéramos algún día. Se queda guardado únicamente en este navegador; no me llega ni se envía a ningún sitio. Y si prefieres no escribir nada, también está perfecto.</p>
+<form id="form-deseo" class="form-deseo">
+<label for="deseo-ale">¿Qué te gustaría que viviéramos algún día?</label>
+<textarea id="deseo-ale" rows="3" maxlength="240" placeholder="Un lugar, un plan o lo primero que se te ocurra…"></textarea>
+<div class="acciones-deseo"><button class="btn" type="submit">Guardar en este dispositivo</button><button id="borrar-deseo" class="btn btn-secundario" type="button">Borrar mi deseo</button></div>
+<p id="estado-deseo" class="estado-deseo" aria-live="polite">Solo tú puedes verlo desde este navegador.</p>
+</form>
+</section>
+<section id="c22" data-t="Cápsula del tiempo 2027">
+<h2>Cápsula del tiempo</h2>
+<p>He dejado algo aquí dentro que está pensado para la Navidad de 2027. Pero si la curiosidad te puede, puedes romper el sello.</p>
+<div id="capsula-container" class="capsula capsula-sobre">
+<div class="capsula-exterior">
+<div id="sello-capsula" class="sello-capsula" role="button" tabindex="0" aria-label="Sello de lacre. Pulsa para abrir la cápsula">✦</div>
+<p class="capsula-aviso">No abrir hasta diciembre de 2027</p>
+<button id="abrir-capsula" class="btn" type="button">Romper el sello y abrir</button>
+</div>
+<div id="capsula-contenido" class="capsula-contenido" hidden>
+<div class="carta-capsula">
+<p>Hola, miniña. Si estás leyendo esto es diciembre de 2027 y ha pasado un año entero desde que preparé este regalo.</p>
+<p>Espero que sigamos igual de unidos, o más. Espero que hayas tenido un año con momentos de paz, risas que te duelan en la tripa y personas que te cuiden como te mereces. Espero que sigas siendo tan tú como siempre, porque eso es lo más bonito que tienes.</p>
+<p>Ojalá para cuando leas esto nos hayamos visto por fin y ese abrazo ya no sea una promesa en una pantalla, sino un recuerdo de verdad. Y si todavía no se ha dado el momento, no pasa nada: seguimos esperando con la misma ilusión.</p>
+<p>Espero que seas feliz, peque. Y que nunca se te olvide que tu bestie sigue aquí, exactamente al otro lado del teléfono, para lo que haga falta.</p>
+<p class="firma">Lex, Navidad 2026 ✦ Guardado para siempre</p>
+</div>
+<div class="deseo-capsula-usuario">
+<label for="nota-capsula-ale">¿Quieres dejar una nota para tu "yo" de 2027?</label>
+<textarea id="nota-capsula-ale" rows="2" maxlength="250" placeholder="Escribe un mensaje para leer el año que viene…"></textarea>
+<div class="acciones-deseo"><button id="guardar-nota-capsula" class="btn btn-secundario" type="button">Guardar en la cápsula</button></div>
+<p id="estado-nota-capsula" class="estado-deseo" aria-live="polite"></p>
+</div>
+</div>
+</div>
+</section>
+<section id="c23" data-t="Promesas de amistad">
+<h2>Promesas de amistad</h2>
+<p>Estas son cosas que te prometo de verdad. Pulsa cada una para atesorarla y guardarla en tu dispositivo.</p>
+<p class="contador-promesas" aria-live="polite">Has atesorado <strong id="contador-promesas">0</strong> de 8 promesas.</p>
+<div class="promesas-grid">
+<button class="post-it promesa-postit" data-promesa="0" type="button"><span class="promesa-icono">📱</span><span class="promesa-texto">Seguir estando al otro lado del teléfono, pase lo que pase</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
+<button class="post-it promesa-postit" data-promesa="1" type="button"><span class="promesa-icono">👂</span><span class="promesa-texto">Escucharte siempre, incluso cuando no sepa qué decir</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
+<button class="post-it promesa-postit" data-promesa="2" type="button"><span class="promesa-icono">🤗</span><span class="promesa-texto">Encontrar la forma de verte en persona algún día</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
+<button class="post-it promesa-postit" data-promesa="3" type="button"><span class="promesa-icono">😂</span><span class="promesa-texto">Hacerte reír cuando menos te lo esperes</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
+<button class="post-it promesa-postit" data-promesa="4" type="button"><span class="promesa-icono">🎮</span><span class="promesa-texto">Seguir jugando contigo aunque me ganes siempre</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
+<button class="post-it promesa-postit" data-promesa="5" type="button"><span class="promesa-icono">💪</span><span class="promesa-texto">Recordarte lo fuerte que eres cuando tú no lo veas</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
+<button class="post-it promesa-postit" data-promesa="6" type="button"><span class="promesa-icono">🌙</span><span class="promesa-texto">Contestar tus mensajes de madrugada sin quejarme jamás</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
+<button class="post-it promesa-postit" data-promesa="7" type="button"><span class="promesa-icono">✦</span><span class="promesa-texto">No dejar que la distancia nos pueda nunca</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
+</div>
+</section>
 <section id="c32" data-t="Buzón de deseos para 2027">
 <h2>Buzón de deseos para 2027</h2>
 <p>Escribe hasta tres deseos que quieras que se cumplan el próximo año. Se quedarán guardados en secreto en este navegador.</p>
@@ -626,6 +587,18 @@
 <div class="acciones-deseo"><button class="btn" type="submit">Guardar mis tres deseos</button><button class="btn btn-secundario" type="button" id="borrar-deseos-2027">Borrar deseos</button></div>
 <p class="estado-deseo" id="estado-deseos-2027" aria-live="polite">Tus deseos son 100% privados y solo se guardan en este dispositivo.</p>
 </form>
+</section>
+<section id="c21" data-t="Cosas que nunca te dije">
+<h2>Cosas que nunca te he dicho</h2>
+<p>Pulsa cada tarjeta para descubrir lo que hay detrás. Son cosas que pienso y que a veces me cuesta soltar en una llamada.</p>
+<div class="flip-grid">
+<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 1 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>01</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>A veces pienso en lo distinto que sería mi día a día si no te hubiera conocido en 2020. Y no me gusta nada esa versión.</p></div></div></div>
+<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 2 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>02</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Cuando me cuentas algo bueno que te ha pasado me alegro tanto como si me hubiera pasado a mí. No sé si eso es normal, pero me da igual.</p></div></div></div>
+<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 3 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>03</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Me acuerdo de más cosas de las que te crees. Detalles pequeños, fechas, conversaciones que tuvimos hace años. Los guardo sin querer.</p></div></div></div>
+<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 4 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>04</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Me da rabia no poder estar ahí cuando lo necesitas de verdad. Hago lo que puedo desde aquí, pero a veces siento que no es suficiente.</p></div></div></div>
+<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 5 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>05</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Estoy orgulloso de ti más veces de las que te digo. De cómo manejas las cosas, de lo fuerte que eres aunque no lo veas.</p></div></div></div>
+<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 6 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>06</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Nunca me he planteado que nuestra amistad tenga fecha de caducidad. Para mí esto es para siempre, y lo digo en serio.</p></div></div></div>
+</div>
 </section>
 <section id="c33" data-t="Para cuando me eches de menos">
 <h2>Para cuando me eches de menos</h2>
@@ -661,6 +634,34 @@
 <div class="motivo-item"><span class="motivo-num motivo-numero">11</span><div class="motivo-texto"><p>Porque guardas mis palabras como yo guardo las tuyas, como pequeños tesoros de vida.</p></div></div>
 <div class="motivo-item"><span class="motivo-num motivo-numero">12</span><div class="motivo-texto"><p>Porque eres tú, Ale. Y con eso ya lo eres absolutamente todo.</p></div></div>
 </div>
+</section>
+<div class="acto" data-acto="VI"><span class="acto-num" aria-hidden="true">VI</span><p class="acto-titulo"><span>Acto VI</span>Para terminar</p><p class="acto-lema mano">Lo he dejado para el final a propósito.</p></div>
+<section id="c8" data-t="Una carta para ti">
+<h2>Una carta para ti</h2>
+<div id="carta" class="carta">
+<button id="sobre" class="sobre" type="button" aria-expanded="false">Abrir la carta</button>
+<article id="papel" class="papel" tabindex="-1">
+<p>Hola, miniña:</p>
+<p>Para tu cumpleaños te hice un quiz y, con las Navidades por delante, me apetecía hacerte algo distinto. Algo que no tuvieras que contestar, que pudieras recorrer a tu ritmo y volver a abrir dentro de unos meses o de unos años. A mí me sale demostrar el cariño con detalles, y esta vez quería uno que pudieras guardar.</p>
+<p>Así que me he puesto a escribirte esta carta, y llevo un buen rato pensando por dónde empezar. Creo que lo más sincero es empezar por lo más sencillo: gracias. Estoy muy agradecido de que aparecieras en mi vida en 2020, cuando ninguno de los dos tenía ni idea de lo que acababa de empezar.</p>
+<p>Porque empezó de la forma más normal del mundo. Primero un amigo tuyo, luego nos seguimos en Instagram y, de repente, estábamos hablando. Éramos unos críos. Con el tiempo nos pasamos a Discord, empezamos a jugar juntos a Fortnite, a Rocket League y a lo que se nos ocurriera, y sin darnos cuenta dejamos de ser dos personas que juegan juntas para ser dos personas que se lo cuentan todo. No sabría decirte el día exacto en que pasó. Fue poco a poco.</p>
+<p>Y cuando lo pienso me parece una locura. Una amistad que nace por internet entre dos personas que viven a más de 800 kilómetros y que seis años después sigue aquí, de la manita. No sigue por inercia, sigue porque los dos queremos que siga. Contigo puedo hablar de prácticamente cualquier cosa, y eso, que suena sencillo, no se encuentra todos los días.</p>
+<p>En todo este tiempo ha habido de todo. Llamadas, partidas, risas, tonterías, consejos, momentos muy buenos y otros bastante más complicados. Hemos crecido cada uno en su casa, pero sabiendo que teníamos a alguien al otro lado. Me has hecho reír cuando lo necesitaba y me has escuchado cuando necesitaba soltarlo todo, y yo he intentado estar ahí para ti igual. Hablamos casi todos los días, y los días que no, retomamos la conversación donde la dejamos.</p>
+<p>Para mí eres la hermana que nunca tuve. Lo que empezó siendo una amistad por internet es ya familia, mi hermana elegida, y no sé cómo explicarte lo importante que es para mí que sigas formando parte de mi vida. Me hace feliz tenerte en ella, así de simple.</p>
+<p>Hay una cosa que me ha hecho muchísima ilusión: descubrir que tú también guardas mensajes míos. Uno de ellos, del 19 de noviembre de 2024, dice que siempre estará esa miniale conmigo. Los otros seguramente también los escribí en unos segundos, sin darles más vueltas, como se escriben estas cosas entre amigos. Y tú decidiste quedártelos. Unas palabras que se escriben en nada y que acaban siendo un recuerdo importante. Eso es lo que más me gusta de ellas.</p>
+<p>Y yo hago lo mismo contigo. Tengo guardados bastantes mensajes tuyos. En uno, del 1 de septiembre, me dices que soy de lo mejor que tienes en tu vida. En otro, del 24 de junio, me llamas tu cable a tierra. Y hay uno del 13 de octubre de este año que guardé por una razón concreta. A veces le doy vueltas a la distancia. Pienso que me gustaría hacer más, estar más presente, compartir más cosas contigo o poder ayudarte de maneras que ahora mismo no puedo. Y entonces me acuerdo de lo que me escribiste ese día. Que sabes perfectamente lo que significas para mí, igual que yo para ti. Que puede ser frustrante que parezca poco lo que hacemos el uno por el otro por la distancia, pero que en realidad es más de lo que yo pienso. Que no hace falta que estemos en persona para decirte cuánto te quiero, porque lo sabes de sobra. Y luego añadiste «Lo transmites así». Son tres palabras y me las sé de memoria.</p>
+<p>Por eso lo guardé. Cuando me pongo a pensar en eso, tus palabras me recuerdan que no todo se mide en kilómetros, ni en horas de llamada, ni en las veces que podamos vernos. Y aunque a veces me siga pareciendo poco, me quedo con lo que tú dices, porque si lo dices tú me lo creo.</p>
+<p>Que los dos hayamos guardado palabras del otro me parece de lo más bonito que tenemos. Para cualquiera serán conversaciones antiguas sin más. Para mí son pequeños recuerdos de lo que somos y de todo lo que hemos construido en estos años.</p>
+<p>Más de 800 kilómetros entre tu Cáceres y mi Cataluña. Nunca nos hemos visto en persona y, aun así, tengo claro que nos conocemos mejor que mucha gente que se ve todos los días. Hay quien no entiende una amistad como la nuestra y me da igual, porque nosotros sí la entendemos. No quiero que esto suene a drama, porque no lo es. Estoy orgulloso de lo que hemos conseguido, sobre todo porque a distancia todo cuesta más y aquí seguimos.</p>
+<p>Quiero que tengas clarísimas unas cuantas cosas, y me apetecía dejarlas por escrito para que las tengas siempre a mano. Puedes escribirme cuando quieras. No necesitas estar bien para hablar conmigo ni tener un motivo. Puedes contarme lo bueno y lo malo, lo importante y lo que no lo es tanto. No tienes que preocuparte nunca por molestarme, porque no molestas. Y yo quiero seguir estando en tu vida y seguir compartiendo momentos contigo, los grandes y los pequeños.</p>
+<p>Y ahora algo más ligero, que tampoco quiero ponerme intenso todo el rato. La música. Tú con Marina Reche y Alba Reche, yo con YSY A y el hardcore, y de vez en cuando lo urbano y lo que se cuele. Sobre el papel son dos mundos distintos y aun así nuestra fusión de Spotify tiene un montón de canciones en las que coincidimos. En las que no, tampoco me importa, porque contigo nunca ha hecho falta coincidir en todo para entendernos.</p>
+<p>Hay algo que me parece curioso: tener seis años de historia con alguien a quien todavía no has podido abrazar. Hemos compartido muchísimo y nos falta lo más básico. Pero creo que por eso mismo va a ser tan especial. Cuando por fin llegue ese día, creo que no voy a necesitar decirte demasiado. Ese abrazo ya va a llevar detrás seis años de conversaciones, de llamadas y de risas. Llegará con seis años de retraso, sí, pero con todo incluido.</p>
+<p>Y no me da pena lo que nos falta, peque. Me da ilusión. Hemos hablado de viajar juntos algún día y Berlín es uno de los sitios que hemos mencionado, pero la verdad es que me da igual el destino. Lo que quiero es vivir cosas contigo. Partidas sentados uno al lado del otro, tonterías en directo con tu acento extremeño y sin pantalla de por medio, canciones nuevas que descubrir y recuerdos que todavía no existen. Y que algún día miremos atrás y nos riamos de todas las Navidades que pasamos separados antes de ese primer abrazo.</p>
+<p>Ojalá tengas unas Navidades tranquilas, con gente que te quiera, con motivos para reírte y con tiempo para descansar. Y si estas fechas te pillan regular, ya sabes dónde estoy.</p>
+<p>Perdona si me he alargado, neni. Es que tenía seis años de cosas que decirte. Aunque esta Navidad vuelva a tocarnos estar separados por más de 800 kilómetros, quiero que sepas que siempre tienes a tu bestie a un mensaje de distancia. No importa dónde estés, cómo te encuentres ni qué esté pasando. Siempre puedes contar conmigo.</p>
+<p>Mientras tanto te mando un abrazo desde aquí, que ya sé que no cuenta como el primero, pero algo es. Feliz Navidad, miniña. Y sí, yo también te quiero un montón.</p>
+<p class="firma">Con muchísimo cariño,<br>Lex, tu bestie a distancia. :)</p>
+</article></div>
 </section>
 <section id="c35" data-t="La última sorpresa">
 <h2>La última sorpresa</h2>
@@ -751,10 +752,11 @@
 <button id="abrazo-cerrar" class="btn btn-secundario" type="button">Volver</button>
 </div>
 
-<script src="assets/fotos/fotos.js?v=20261218" defer></script>
-<script src="script.js?v=20261218" defer></script>
-<script src="js/recuerdos.js?v=20261218" defer></script>
-<script src="js/extras.js?v=20261218" defer></script>
+<script src="assets/fotos/fotos.js?v=2026121802" defer></script>
+<script src="script.js?v=2026121802" defer></script>
+<script src="js/recuerdos.js?v=2026121802" defer></script>
+<script src="js/extras.js?v=2026121802" defer></script>
+<script src="js/magia.js?v=2026121802" defer></script>
 <script>/* Red de seguridad: si algún script no llega a cargar (p. ej. una versión vieja en caché), el regalo se abre igualmente. */
 document.addEventListener('DOMContentLoaded',function(){if(window.regaloListo)return;var a=document.getElementById('abrir');if(!a)return;a.addEventListener('click',function(){var b=document.body;b.classList.remove('cerrado','abriendo');b.classList.add('abierto');var c=document.getElementById('c2');if(c)c.scrollIntoView();})});</script>
 </body></html>
