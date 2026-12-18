@@ -93,7 +93,7 @@ async function openGiftWithKey(page, key) {
 }
 
 async function openGift(page) {
-  await page.getByRole('button', { name: 'Abrir regalo', exact: true }).click();
+  await page.getByRole('button', { name: 'Abrir mi regalo', exact: true }).click();
   await page.waitForFunction(() => !document.body.classList.contains('cerrado'));
 }
 
@@ -138,6 +138,7 @@ test('opening the gift reveals chapters and generates working navigation', async
     );
     assert.deepEqual(navigation, chapters);
 
+    await page.locator('#btn-indice').click();
     await page.locator('#nav a[href="#c4"]').click();
     await page.waitForFunction(() => location.hash === '#c4');
     await page.waitForFunction(() =>
@@ -333,6 +334,125 @@ test('constellation points are keyboard-operable with visible focus and selectio
       'Ahí empezamos a hablar cada vez más.',
     );
     await assertVisibleKeyboardFocus(discord);
+  } finally {
+    await context.close();
+  }
+});
+
+async function scrollAll(page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
+      scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 25));
+    }
+  });
+}
+
+test('every photograph in fotos.js is shown and loads in each photo experience', async () => {
+  const { context, page } = await createPage();
+  const failed = [];
+  page.on('requestfailed', (r) => failed.push(r.url()));
+  page.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(baseUrl)) failed.push(`${r.status()} ${r.url()}`); });
+  try {
+    await openGift(page);
+    const total = await page.evaluate(() => window.FOTOS.length);
+    assert.equal(total, 35, 'fotos.js should list 31 captures plus 4 imagined polaroids');
+    const ids = await page.evaluate(() => window.FOTOS.map((f) => f.mini));
+    assert.equal(new Set(ids).size, total, 'no photo is repeated');
+    for (const sel of ['#album .foto-album img', '#pared-museo .cuadro img', '#constelacion .estrella-recuerdo', '#final-foto .final-tile img']) {
+      assert.equal(await page.locator(sel).count(), total, `${sel} should contain every photo`);
+    }
+    // Force every lazy image to load, then check one by one.
+    await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; }));
+    await scrollAll(page);
+    await page.waitForFunction(() => [...document.querySelectorAll('#album img, #pared-museo img, #final-foto img')].every((i) => i.complete), null, { timeout: 20000 });
+    const broken = await page.evaluate(() => [...document.querySelectorAll('#album img, #pared-museo img, #final-foto img')].filter((i) => !i.naturalWidth).map((i) => i.src));
+    assert.deepEqual(broken, []);
+    const albumSrcs = await page.evaluate(() => [...document.querySelectorAll('#album img')].map((i) => new URL(i.src).pathname.replace(/^\//, '')));
+    assert.deepEqual(new Set(albumSrcs), new Set(ids), 'the album shows exactly the photos in fotos.js');
+    assert.equal(await page.locator('#album-control').textContent().then((t) => t.includes('35 de 35')), true);
+    // Originals and web versions are reachable too.
+    const statuses = await page.evaluate(async () => Promise.all(window.FOTOS.flatMap((f) => [f.original, f.web]).map((u) => fetch(u, { method: 'HEAD' }).then((r) => r.status))));
+    assert.ok(statuses.every((s) => s === 200), 'every original and optimized file answers 200');
+    assert.deepEqual(failed.filter((u) => u.startsWith(baseUrl) || u.includes(baseUrl)), []);
+  } finally {
+    await context.close();
+  }
+});
+
+test('the lightbox opens a photo, navigates and closes', async () => {
+  const { context, page } = await createPage();
+  try {
+    await openGift(page);
+    await page.locator('#album .foto-boton').first().click();
+    await page.waitForFunction(() => document.querySelector('#visor').open);
+    const first = await page.locator('#visor img').getAttribute('src');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction((f) => document.querySelector('#visor img').getAttribute('src') !== f, first);
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('#visor').open);
+  } finally {
+    await context.close();
+  }
+});
+
+test('the random memory does not repeat until all have been seen', async () => {
+  const { context, page } = await createPage();
+  try {
+    await openGift(page);
+    const total = await page.evaluate(() => window.FOTOS.length);
+    const seen = [];
+    for (let k = 0; k < total; k++) {
+      await page.locator('#azar-boton').click();
+      seen.push(await page.locator('#azar-img').getAttribute('src'));
+    }
+    assert.equal(new Set(seen).size, total);
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('regaloAle.recuerdosVistos')).length);
+    assert.equal(stored, total);
+  } finally {
+    await context.close();
+  }
+});
+
+test('the Wrapped section shows the exact data for both of us', async () => {
+  const { context, page } = await createPage();
+  try {
+    await openGift(page);
+    const text = await page.locator('#c45').innerText();
+    for (const t of ['DOS MUNDOS, UNA MISMA BANDA SONORA', 'YSY A', 'Boards of Canada', '883', 'Duki', 'Xina Mora', 'MISS UUU', 'POLIPROPILENO', 'Spijt Komt Later', 'Goodbye, Goodbye', 'IDM', 'Quevedo', 'Lucho RK', 'mvrk', 'Chiara Oliver', 'D.Valentino', 'puzzle', 'Uh Ma BB', 'ALGO VA A PASAR', 'iloveitiloveitiloveit', 'Reggaetón', '180']) {
+      assert.ok(text.toUpperCase().includes(t.toUpperCase()), `Wrapped should mention ${t}`);
+    }
+    await page.locator('#c45').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => /14\.704/.test(document.querySelector('#c45').innerText) && /14\.884/.test(document.querySelector('#c45').innerText), null, { timeout: 8000 });
+    const order = await page.locator('#c45 .wrapped-card').evaluateAll((c) => c.map((x) => x.dataset.persona));
+    assert.deepEqual(order, ['lex', 'ale'], 'Lex goes first (also on mobile)');
+    assert.equal(await page.locator('#proxima-cancion-texto').isVisible(), false);
+    await page.getByRole('button', { name: 'Nuestra próxima canción juntos' }).click();
+    assert.match(await page.locator('#proxima-cancion-texto').innerText(), /La escucharemos juntos/);
+  } finally {
+    await context.close();
+  }
+});
+
+test('the page loads without console errors or broken local assets', async () => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const errors = [];
+  const bad = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error' && !/youtube|google|doubleclick|ytimg|spotify/i.test(m.text() + (m.location().url || ''))) errors.push(m.text()); });
+  page.on('response', (r) => { if (r.url().startsWith(baseUrl) && r.status() >= 400) bad.push(`${r.status()} ${r.url()}`); });
+  try {
+    await page.goto(baseUrl, { waitUntil: 'load' });
+    await openGift(page);
+    await scrollAll(page);
+    const locals = await page.evaluate(() => [...document.querySelectorAll('[src],[href]')].map((e) => e.getAttribute('src') || e.getAttribute('href')).filter((u) => u && !/^(https?:|#|mailto:|data:|javascript:)/.test(u)));
+    const statuses = await page.evaluate(async (us) => Promise.all(us.map((u) => fetch(u, { method: 'HEAD' }).then((r) => [u, r.status]))), [...new Set(locals)]);
+    assert.deepEqual(statuses.filter(([, s]) => s !== 200), []);
+    const anchors = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href')).filter((h) => h.length > 1 && !document.querySelector(h)));
+    assert.deepEqual(anchors, [], 'internal links point to existing ids');
+    assert.deepEqual(bad, []);
+    assert.deepEqual(errors, []);
   } finally {
     await context.close();
   }

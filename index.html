@@ -1,42 +1,61 @@
 <!doctype html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0A0F1C">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#07080f">
 <title>Seis inviernos, una amistad</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='4' fill='%23E6C27A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
+<meta name="description" content="Un regalo de Navidad de Lex para Ale.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z' fill='%23d9c3ff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <noscript><style>.cerrado main>section:not(#c1){display:flex!important}#abrir{display:none}</style></noscript>
 </head><body class="cerrado">
-<canvas id="cielo" aria-hidden="true"></canvas><div class="flash" aria-hidden="true"></div>
+<canvas id="cielo" aria-hidden="true"></canvas><div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="flash" aria-hidden="true"></div>
+<div id="progreso" class="progreso" aria-hidden="true"><i></i></div>
+<button id="btn-indice" class="btn-indice" type="button" aria-expanded="false" aria-controls="indice"><span aria-hidden="true">☰</span> Capítulos</button>
+<div id="indice" class="indice" hidden><div class="indice-cabecera"><p class="antetitulo">Índice del regalo</p><button id="cerrar-indice" class="cerrar-logros" type="button" aria-label="Cerrar índice">×</button></div><nav id="nav" aria-label="Capítulos"></nav></div>
 <aside id="musica" class="musica" aria-label="Música de fondo" hidden>
-<div id="yt-player" class="yt-player" aria-label="Reproductor oficial de YouTube"></div>
+<div id="yt-wrap" class="yt-wrap"><div id="yt-player" class="yt-player" aria-label="Reproductor de YouTube"></div></div>
 <div class="musica-controles">
+<span class="disco" aria-hidden="true"></span>
 <button id="play-music" type="button" aria-label="Pausar música" title="Pausar o reanudar">Ⅱ</button>
 <button id="mute-music" type="button" aria-label="Silenciar música" title="Silenciar o activar sonido">♫</button>
 <span id="music-status" class="sr-only" aria-live="polite"></span>
 <label class="sr-only" for="volumen">Volumen de la música</label><input id="volumen" type="range" min="0" max="100" value="35" aria-label="Volumen de la música">
 </div>
+<p id="musica-aviso" class="musica-aviso" hidden>Toca el vídeo una vez para que empiece a sonar.</p>
 </aside>
-<nav id="nav" aria-label="Capítulos"></nav>
 <main>
 <section id="c1" class="hero" data-t="La invitación">
-<svg class="guirnalda top" data-g="14" viewBox="0 0 400 60" aria-hidden="true"><path data-p d="M-10 6Q100 64 200 30T410 6"/></svg>
-<div class="regalo" aria-hidden="true">
-<svg viewBox="0 0 240 220" role="presentation">
-<defs><linearGradient id="caja" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b2638"/><stop offset="1" stop-color="#4b101d"/></linearGradient><linearGradient id="oro" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b98439"/><stop offset=".5" stop-color="#ffe2a0"/><stop offset="1" stop-color="#c28a3d"/></linearGradient><filter id="brillo"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<ellipse class="gift-halo" cx="120" cy="120" rx="112" ry="108" fill="#e6c27a" opacity=".035"/>
-<g class="gift-snow" fill="none" stroke="#f2e9d8" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"><path d="M36 88v16m-6-8h12m-10-4 8 8m0-8-8 8M202 57v18m-7-9h14m-12-5 10 10m0-10-10 10M57 37v10m-5-5h10m-8-3 6 6m0-6-6 6M212 156v12m-6-6h12m-9-4 6 8m0-8-6 8"/></g>
-<ellipse cx="120" cy="198" rx="76" ry="12" fill="#000" opacity=".38"/>
-<g class="gift-box"><path d="M52 93h136v90a9 9 0 0 1-9 9H61a9 9 0 0 1-9-9z" fill="url(#caja)" stroke="#d7a65b" stroke-opacity=".55"/><path d="M105 93h30v99h-30z" fill="url(#oro)"/><path d="M52 111h136" stroke="#ffffff" stroke-opacity=".14"/><path d="M62 124l4 4 4-4m100 0 4 4 4-4M65 171l3 3 3-3m97 0 3 3 3-3" fill="none" stroke="#e6c27a" stroke-opacity=".55" stroke-width="1.4"/><circle cx="78" cy="145" r="1.5" fill="#ffe2a0" opacity=".65"/><circle cx="162" cy="145" r="1.5" fill="#ffe2a0" opacity=".65"/><path d="M59 102h21m80 0h21" stroke="#ffffff" stroke-opacity=".12"/></g>
-<g class="gift-lid"><path d="M43 77h154v23H43z" rx="5" fill="url(#caja)" stroke="#e6c27a" stroke-opacity=".8"/><path d="M48 81h144" stroke="#ffffff" stroke-opacity=".13"/><path d="M105 77h30v23h-30z" fill="url(#oro)"/><g class="gift-holly" fill="#31533b" stroke="#9b7a43" stroke-width=".7"><path d="M63 77c-13-11-8-20-2-18l4 4 1-7c8 2 10 11 4 20zM67 72c-2-15 6-18 9-12l1 5 5-4c4 7-1 14-11 16zM177 77c13-11 8-20 2-18l-4 4-1-7c-8 2-10 11-4 20zM173 72c2-15-6-18-9-12l-1 5-5-4c-4 7 1 14 11 16z"/><circle cx="69" cy="73" r="2.6" fill="#a92f3e" stroke="#f0bc75"/><circle cx="171" cy="73" r="2.6" fill="#a92f3e" stroke="#f0bc75"/></g><path d="M120 77C82 73 74 43 94 41c14-1 24 18 26 36 2-18 13-37 27-35 19 3 10 32-27 35" fill="none" stroke="url(#oro)" stroke-width="8" stroke-linecap="round" filter="url(#brillo)"/><path d="M192 91q12 8 14 20" fill="none" stroke="#e6c27a" stroke-width="1.5"/><g class="gift-tag"><path d="M197 107h24v27l-12 7-12-7z" fill="#e6c27a" stroke="#ffe2a0"/><circle cx="209" cy="112" r="1.5" fill="#5e1624"/><text x="209" y="128" text-anchor="middle" fill="#5e1624" font-family="Georgia,serif" font-size="8" font-weight="bold">Ale</text></g></g>
-<g class="gift-sparkles" fill="#ffe3a0" filter="url(#brillo)"><path d="M32 52v14m-7-7h14M205 43v12m-6-6h12M202 139v11m-5-5h10M37 145v10m-5-5h10"/><circle cx="58" cy="57" r="2"/><circle cx="184" cy="126" r="2"/><circle cx="77" cy="166" r="1.7"/><circle cx="42" cy="121" r="1.2"/><circle cx="195" cy="177" r="1.5"/></g>
-</svg>
+<div class="intro">
+<div class="regalo3d" aria-hidden="true">
+<div class="halo-regalo"></div>
+<div class="escena3d"><div class="caja">
+<div class="cara frente"></div><div class="cara atras"></div><div class="cara izq"></div><div class="cara der"></div><div class="cara base"></div><div class="cara fondo-interior"></div>
+<div class="tapa"><div class="tc tapa-arriba"></div><div class="tc tapa-frente"></div><div class="tc tapa-atras"></div><div class="tc tapa-izq"></div><div class="tc tapa-der"></div>
+<div class="lazo"><span class="ala ala-izq"></span><span class="ala ala-der"></span><span class="cola cola-izq"></span><span class="cola cola-der"></span><span class="nudo"></span></div></div>
+</div><div class="sombra-regalo"></div></div>
+<div class="haz-luz"></div>
+<div class="chispas-regalo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
-<h1>He preparado algo para ti, miniña</h1>
+<p class="etiqueta-regalo">Para Ale · de Lex · Navidad 2026</p>
+<h1><span>He preparado algo</span> <span>para ti, miniña.</span></h1>
+<p class="sub">Seis años de nosotros, un montón de recuerdos y muchísimas cosas que todavía nos quedan por vivir.</p>
+<button id="abrir" class="btn btn-regalo" type="button">Abrir mi regalo</button>
+<p class="pista-intro">Mejor con el sonido activado ♫</p>
+</div>
+<div class="portada">
+<p class="antetitulo">Un regalo de Lex para Ale · Navidad 2026</p>
+<p class="titulo-portada">Seis inviernos,<br><em>una amistad</em></p>
 <p class="sub">Un pequeño regalo de Navidad de tu bestie a más de 800 kilómetros.</p>
-<button id="abrir" class="btn" type="button">Abrir regalo</button>
+<div class="cifras-portada" aria-label="Nuestra amistad en cifras">
+<div><strong>2020</strong><span>el año en que empezó</span></div>
+<div><strong id="portada-dias">+2.170</strong><span>días, como mínimo</span></div>
+<div><strong>+800</strong><span>kilómetros</span></div>
+<div><strong id="portada-fotos">35</strong><span>recuerdos guardados</span></div>
+</div>
+<div class="acciones-portada"><a class="btn" href="#c2">Empezar el recorrido</a><button id="reabrir" class="btn btn-secundario" type="button">Abrir el regalo otra vez</button></div>
+</div>
 </section>
 <section id="c2" data-t="Todo empezó en 2020">
 <h2 tabindex="-1">Todo empezó en 2020</h2>
@@ -52,6 +71,15 @@
 <button id="foco" class="foco" type="button" aria-label="Bombilla apagada. Activar sorpresa" aria-pressed="false"></button>
 <p id="secreto" class="sec" aria-live="polite"></p>
 </div><button class="pista-tesoro" data-pista="1" type="button" aria-label="Pista del tesoro encontrada">✦</button></section>
+<section id="c40" data-t="La máquina del tiempo">
+<h2>La máquina del tiempo</h2>
+<p>Elige un año y te llevo hasta allí. Las fechas de los recuerdos son las que se ven en cada captura; de los primeros años no guardé ninguna, así que esos te los cuento con palabras.</p>
+<div class="tiempo">
+<div class="tiempo-pantalla" aria-hidden="true"><span id="tiempo-display">2020</span></div>
+<div id="tiempo-anios" class="tiempo-anios" role="tablist" aria-label="Años de nuestra amistad"></div>
+<div id="tiempo-panel" class="tiempo-panel" role="tabpanel" aria-live="polite"></div>
+</div>
+</section>
 <section id="c10" data-t="Doce sorpresas para ti">
 <h2>Doce cositas que quería dejarte</h2>
 <p>Las puedes abrir en el orden que quieras. Algunas son pequeñas, pero todas las he preparado pensando en ti.</p>
@@ -65,12 +93,45 @@
 <div id="cons" class="cons"></div>
 <p id="nota" class="nota" aria-live="polite">Elige una estrella y te cuento por qué la he puesto aquí.</p>
 <aside class="nota-adhesiva" aria-hidden="true">Me has caído un poquito bien ✦</aside></section>
+<section id="c41" data-t="Constelación de recuerdos">
+<h2>Una constelación de recuerdos</h2>
+<p>Cada estrella es uno de los mensajes que hemos guardado. Están unidas por orden, del más antiguo al más reciente. Toca una y te enseño qué hay dentro.</p>
+<div id="constelacion" class="constelacion"></div>
+<p id="constelacion-nota" class="nota" aria-live="polite">Hay <span id="constelacion-total">35</span> estrellas. Ninguna está de relleno.</p>
+</section>
 <section id="c15" data-t="El museo de lo nuestro">
 <h2>El museo de las cosas que no quiero olvidar</h2>
 <p>He montado este pequeño museo con cosas que forman parte de nuestra historia. Pulsa cada objeto y te cuento por qué lo he puesto aquí.</p>
 <div id="museo" class="museo" aria-label="Objetos del museo de nuestra amistad"></div>
 <div id="ficha-museo" class="ficha-museo" role="status" aria-live="polite">Elige un objeto para abrir su ficha.</div>
+<h3 class="sub3">La sala de las capturas</h3>
+<p>Y en esta sala cuelgan todos los mensajes que hemos guardado con estrella. Desliza por la pared y pulsa cualquier cuadro para verlo de cerca.</p>
+<div id="pared-museo" class="pared-museo" tabindex="0" aria-label="Pared del museo con todas las capturas guardadas"></div>
 <aside class="nota-adhesiva" aria-hidden="true">Sigo por aquí, peque ✦</aside></section>
+<section id="c42" data-t="El álbum de los seis inviernos" class="ancha">
+<h2>El álbum de los seis inviernos</h2>
+<p>Aquí están todas, sin dejarme ninguna: cada captura de esos mensajes que los dos hemos ido guardando con estrella, y al final cuatro polaroids imaginadas de cómo habría sido conocernos de pequeños. Pulsa cualquiera para verla en grande y pasar de una a otra.</p>
+<div id="album-filtros" class="album-filtros" role="group" aria-label="Filtrar el álbum por año"></div>
+<div id="album" class="album" aria-live="polite"></div>
+<p id="album-control" class="album-control"></p>
+</section>
+<section id="c43" data-t="Recuerdos a pantalla completa" class="ancha">
+<h2>La sala de proyección</h2>
+<p>Algunos recuerdos merecen la pantalla entera. Apaga un poco la luz, si puedes, y dale al play.</p>
+<button id="proyector-portada" class="proyector-portada" type="button" aria-label="Ver los recuerdos a pantalla completa">
+<span class="proyector-fondo" aria-hidden="true"></span><span class="proyector-img" aria-hidden="true"></span>
+<span class="proyector-texto"><span class="antetitulo">Sesión especial · 9 recuerdos</span><span class="proyector-titulo">Lo que me dijiste,<br>en grande</span><span class="proyector-play" aria-hidden="true">▶</span></span>
+</button>
+</section>
+<section id="c44" data-t="Un recuerdo al azar">
+<h2>Un recuerdo al azar</h2>
+<p>Pulsa y te saco uno de la caja. No se repite ninguno hasta que hayas visto todos.</p>
+<div class="azar">
+<button id="azar-boton" class="btn" type="button">Sacar un recuerdo</button>
+<figure id="azar-tarjeta" class="azar-tarjeta" hidden><button id="azar-ver" class="azar-foto" type="button" aria-label="Ver este recuerdo en grande"><img id="azar-img" alt=""></button><figcaption><span id="azar-mensaje" class="mano"></span><span id="azar-dato" class="azar-dato"></span></figcaption></figure>
+<p id="azar-progreso" class="estado-deseo" aria-live="polite"></p>
+</div>
+</section>
 <section id="c11" data-t="Un árbol lleno de recuerdos">
 <h2>Un árbol lleno de recuerdos</h2>
 <p>He dejado unas cuantas luces por aquí. Toca los adornos y te cuento qué me recuerdan.</p>
@@ -104,11 +165,71 @@
 <p>Seis años de historia con alguien a quien todavía no he podido abrazar. Cuando llegue ese día no necesitaré decir mucho, porque ese abrazo ya tendrá detrás seis años.</p>
 <button class="pista-tesoro" data-pista="2" type="button" aria-label="Pista del tesoro encontrada">✦</button></section>
 <section id="c13" data-t="Las canciones que compartimos">
+<p class="antetitulo">Nuestro universo musical · 1</p>
 <h2>Nuestra música</h2>
 <p>Tú con Marina y Alba Reche, yo con YSY A y Duki… y por medio, una playlist que hemos ido compartiendo. Me gusta que también haya un sitio para eso aquí.</p>
 <div class="spotify-card"><div class="spotify-portada" aria-hidden="true"><span>♫</span><span>tú + yo</span></div><div><h3>Nuestra playlist</h3><p>Para escucharla cuando te apetezca, estés donde estés.</p><a class="btn enlace-spotify" href="https://open.spotify.com/playlist/2tiBGuddUG7QdufzGYtGxS" target="_blank" rel="noopener noreferrer">Abrir en Spotify</a></div></div>
 <iframe class="spotify-embed" title="Playlist compartida de Spotify" src="https://open.spotify.com/embed/playlist/2tiBGuddUG7QdufzGYtGxS?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
 <button class="pista-tesoro" data-pista="3" type="button" aria-label="Pista del tesoro encontrada">✦</button></section>
+<section id="c45" data-t="Dos mundos, una misma banda sonora" class="ancha wrapped-seccion">
+<div class="aurora" aria-hidden="true"></div>
+<p class="antetitulo">Nuestro universo musical · 2</p>
+<h2>Dos mundos, una misma banda sonora</h2>
+<p class="wrapped-sub">«Puede que no escuchemos lo mismo, pero hay cosas que siempre nos unen».</p>
+<div class="wrapped-grid">
+<article class="wrapped-card" data-persona="lex" aria-labelledby="wr-lex">
+<header><span class="wrapped-quien">Lex</span><h3 id="wr-lex">Mi universo musical</h3></header>
+<div class="wrapped-cuerpo">
+<button class="wrapped-img" type="button" data-wrapped="0" aria-label="Ver el Spotify Wrapped de Lex en grande"><img src="assets/wrapped/lex-wrapped-ysy-a.webp" width="720" height="1280" loading="lazy" alt="Spotify Wrapped de Lex con YSY A en la portada: top de artistas YSY A, Boards of Canada, 883, Duki y Xina Mora; 14.704 minutos de escucha; género top IDM."></button>
+<div class="wrapped-datos">
+<div><h4>Top de artistas</h4><ol><li>YSY A</li><li>Boards of Canada</li><li>883</li><li>Duki</li><li>Xina Mora</li></ol></div>
+<div><h4>Top de canciones</h4><ol><li>L’amour…</li><li>MISS UUU</li><li>POLIPROPILENO</li><li>Spijt Komt Later</li><li>Goodbye, Goodbye</li></ol></div>
+<div class="wrapped-cifra"><h4>Minutos de escucha</h4><strong class="cuenta" data-hasta="14704">14.704</strong></div>
+<div class="wrapped-cifra"><h4>Género top</h4><strong>IDM</strong></div>
+</div></div>
+</article>
+<article class="wrapped-card" data-persona="ale" aria-labelledby="wr-ale">
+<header><span class="wrapped-quien">Ale</span><h3 id="wr-ale">Su universo musical</h3></header>
+<div class="wrapped-cuerpo">
+<button class="wrapped-img" type="button" data-wrapped="1" aria-label="Ver el Spotify Wrapped de Ale en grande"><img src="assets/wrapped/ale-wrapped-quevedo.webp" width="720" height="1280" loading="lazy" alt="Spotify Wrapped de Ale con Quevedo en la portada: top de artistas Quevedo, Lucho RK, mvrk, Chiara Oliver y D.Valentino; 14.884 minutos de escucha; género top Reggaetón."></button>
+<div class="wrapped-datos">
+<div><h4>Top de artistas</h4><ol><li>Quevedo</li><li>Lucho RK</li><li>mvrk</li><li>Chiara Oliver</li><li>D.Valentino</li></ol></div>
+<div><h4>Top de canciones</h4><ol><li>puzzle</li><li>Uh Ma BB</li><li>ALGO VA A PASAR</li><li>ya no hablamos el…</li><li>iloveitiloveitiloveit</li></ol></div>
+<div class="wrapped-cifra"><h4>Minutos de escucha</h4><strong class="cuenta" data-hasta="14884">14.884</strong></div>
+<div class="wrapped-cifra"><h4>Género top</h4><strong>Reggaetón</strong></div>
+</div></div>
+</article>
+</div>
+<div class="comparativa" aria-labelledby="comp-titulo">
+<h3 id="comp-titulo">Minutos escuchados este año</h3>
+<div class="barra-fila"><span class="barra-nombre">Lex</span><div class="barra"><i style="--pct:98.79%"></i></div><span class="barra-num"><span class="cuenta" data-hasta="14704">14.704</span> min</span></div>
+<div class="barra-fila ale"><span class="barra-nombre">Ale</span><div class="barra"><i style="--pct:100%"></i></div><span class="barra-num"><span class="cuenta" data-hasta="14884">14.884</span> min</span></div>
+<p class="diferencia">Diferencia: <strong><span class="cuenta" data-hasta="180">180</span> minutos</strong> a tu favor. Has escuchado 180 minutos más que yo: tres horas justas, más o menos lo que dura una de esas llamadas que empiezan con un «solo cinco minutos». No es una competición, es solo que tu banda sonora ha sonado un poquito más.</p>
+</div>
+<div class="wrapped-mensaje">
+<p>Tú con Quevedo, yo con YSY A. Tú con tus canciones y yo con las mías. A veces parece que vivimos en dos mundos musicales completamente diferentes, pero al final siempre encontramos la manera de compartirlos.</p>
+<p>Y eso también me gusta de nosotros. No necesitamos tener los mismos gustos, escuchar las mismas canciones ni hacer exactamente las mismas cosas para disfrutar de nuestra amistad.</p>
+<p>Quizá algún día podamos escuchar todas estas canciones juntos, sin una pantalla de por medio y sin tener que conformarnos con estar a más de 800 kilómetros.</p>
+<p>De momento, me quedo con nuestras dos bandas sonoras y con todas las canciones que todavía nos quedan por compartir.</p>
+<p>Porque, aunque cada uno tenga su propia playlist, hay una parte de mi vida en la que siempre vas a estar tú.</p>
+</div>
+<button id="proxima-cancion" class="btn btn-wrapped" type="button" aria-expanded="false" aria-controls="proxima-cancion-texto">Nuestra próxima canción juntos</button>
+<p id="proxima-cancion-texto" class="proxima-cancion-texto" hidden>La próxima no la escucharemos cada uno desde su casa. La escucharemos juntos.</p>
+</section>
+<section id="c29" data-t="Nuestra banda sonora">
+<p class="antetitulo">Nuestro universo musical · 3</p>
+<h2>La banda sonora de lo nuestro</h2>
+<p>Tus artistas favoritas y mis mundos urbanos. Pulsa cada canción para leer por qué forma parte de nuestra historia.</p>
+<div class="canciones-grid canciones-lista">
+<button class="cancion-item" type="button" data-cancion="0"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Marina Reche — Por si quieres volver</strong><span class="cancion-artista">Tus favoritas · El deseo de ese abrazo</span></div><div class="cancion-nota" hidden><p>Sé lo mucho que te gusta Marina Reche. Cada vez que suena este tema me acuerdo de nosotros y de las ganas enormes que tengo de que llegue ese día en que nos veamos en persona.</p></div></button>
+<button class="cancion-item" type="button" data-cancion="1"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Alba Reche — Medusa</strong><span class="cancion-artista">Tu recomendación · Voz y sentimiento</span></div><div class="cancion-nota" hidden><p>Me hiciste escucharla tú y me encanta cómo te emocionas cuando me hablas de su música. Me gusta que me acerques a lo que a ti te llena el alma.</p></div></button>
+<button class="cancion-item" type="button" data-cancion="2"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Emilia — Exclusive.mp3</strong><span class="cancion-artista">Energía compartida · Ritmo y sonrisas</span></div><div class="cancion-nota" hidden><p>Cuando suena Emilia es imposible no acordarme de tus momentos de risas y de la alegría que desprendes. Coincidir en temas como este nos saca siempre una sonrisa.</p></div></button>
+<button class="cancion-item" type="button" data-cancion="3"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Duki — Goteo</strong><span class="cancion-artista">El toque de Lex · Partidas nocturnas</span></div><div class="cancion-nota" hidden><p>De mi lado más urbano. Me hace gracia recordarte cómo me aguantas hablando de trap mientras jugamos o charlamos de madrugada.</p></div></button>
+<button class="cancion-item" type="button" data-cancion="4"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>YSY A — Vuelta a la Luna</strong><span class="cancion-artista">Madrugadas en llamada · Pura vibra</span></div><div class="cancion-nota" hidden><p>Otro imprescindible de mi lista. Aunque no sea tu estilo de cabecera, ya es parte de la atmósfera de nuestras noches en Discord.</p></div></button>
+<button class="cancion-item" type="button" data-cancion="6"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Nuestra Fusión de Spotify</strong><span class="cancion-artista">Blend Ale + Lex · Dos mundos unidos</span></div><div class="cancion-nota" hidden><p>Tú en Cáceres y yo en Cataluña, pero nuestra lista compartida demuestra que los mejores amigos no necesitan escuchar lo mismo para sonar en perfecta armonía.</p></div></button>
+<button class="cancion-item" type="button" data-cancion="7"><span class="cancion-icono">✦</span><div class="cancion-info"><strong>La que todavía no hemos descubierto</strong><span class="cancion-artista">El futuro · La que cantaremos juntos</span></div><div class="cancion-nota" hidden><p>Esta canción todavía no la hemos puesto en bucle. Será la que suene de fondo el día que nos abracemos por primera vez.</p></div></button>
+</div>
+</section>
 <section id="c17" data-t="Un deseo para guardar">
 <h2>Un deseo para cuando nos veamos</h2>
 <p>Si te apetece, puedes dejar aquí algo que te gustaría que hiciéramos algún día. Se queda guardado únicamente en este navegador; no me llega ni se envía a ningún sitio. Y si prefieres no escribir nada, también está perfecto.</p>
@@ -137,7 +258,6 @@
 <h3 class="sub3">Y otros que también guardé</h3>
 <div id="deAle" class="arch"></div></div>
 <aside class="nota-adhesiva" aria-hidden="true">Aquí también hay cariño escondido</aside></section>
-<!--c6-c7-->
 <section id="c8" data-t="Una carta para ti">
 <h2>Una carta para ti</h2>
 <div id="carta" class="carta">
@@ -164,6 +284,18 @@
 <p>Mientras tanto te mando un abrazo desde aquí, que ya sé que no cuenta como el primero, pero algo es. Feliz Navidad, miniña. Y sí, yo también te quiero un montón.</p>
 <p class="firma">Con muchísimo cariño,<br>Lex, tu bestie a distancia. :)</p>
 </article></div>
+</section>
+<section id="c46" data-t="Nuestra habitación">
+<h2>Nuestra habitación virtual</h2>
+<p>Esta habitación no existe, pero me apetecía tener un sitio donde juntar nuestras cosas. Toca los objetos.</p>
+<div id="habitacion" class="habitacion">
+<div class="hab-pared" aria-hidden="true"></div><div class="hab-suelo" aria-hidden="true"></div>
+<div class="hab-ventana" aria-hidden="true"><i class="hab-luna"></i><i class="hab-nieve"></i></div>
+<div class="hab-guirnalda" aria-hidden="true"></div>
+<div class="hab-estante" aria-hidden="true"></div><div class="hab-mesa" aria-hidden="true"></div>
+<p class="hab-secreto mano" aria-hidden="true">Aunque se apague la luz, aquí sigo.</p>
+</div>
+<div id="hab-nota" class="ficha-museo" role="status" aria-live="polite">Elige un objeto de la habitación.</div>
 </section>
 <section id="c18" data-t="El cine y el taller de invierno">
 <h2>Un pequeño cine y taller de invierno</h2>
@@ -215,16 +347,15 @@
 </svg>
 </div>
 <div class="parrafos-distancia distancia-textos">
-<p>No sé exactamente cuándo dejaste de ser una  de internet para convertirte en familia, pero pasó y me alegro de que pasara.</p>
+<p>No sé exactamente cuándo dejaste de ser una amiga de internet para convertirte en familia, pero pasó y me alegro de que pasara.</p>
 <p>A veces me olvido de que no te he visto nunca en persona, porque contigo todo se siente tan natural que los kilómetros no cuentan.</p>
 <p>Hay días que me pillas en un momento raro y tu mensaje es justo lo que necesitaba. Ni siquiera tienes que esforzarte, neni. Te sale solo.</p>
-<p>Ojalá pudiera explicarle a la gente lo que es tener una mejor  a 800 kilómetros y que todo funcione igual o mejor que con quien tienes al lado.</p>
+<p>Ojalá pudiera explicarle a la gente lo que es tener una mejor amiga a 800 kilómetros y que todo funcione igual o mejor que con quien tienes al lado.</p>
 <p>No me importa cuánto tardemos en vernos. Lo que tenemos ya es real, y cuando llegue ese abrazo va a ser el más bonito del mundo.</p>
 </div>
 <button id="btn-pulso-distancia" class="btn btn-secundario" type="button">Hacer brillar la conexión ✦</button>
 <p id="estado-pulso-distancia" class="estado-deseo" aria-live="polite"></p>
 </section>
-
 <section id="c21" data-t="Cosas que nunca te dije">
 <h2>Cosas que nunca te he dicho</h2>
 <p>Pulsa cada tarjeta para descubrir lo que hay detrás. Son cosas que pienso y que a veces me cuesta soltar en una llamada.</p>
@@ -237,7 +368,6 @@
 <div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 6 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>06</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Nunca me he planteado que nuestra amistad tenga fecha de caducidad. Para mí esto es para siempre, y lo digo en serio.</p></div></div></div>
 </div>
 </section>
-
 <section id="c22" data-t="Cápsula del tiempo 2027">
 <h2>Cápsula del tiempo</h2>
 <p>He dejado algo aquí dentro que está pensado para la Navidad de 2027. Pero si la curiosidad te puede, puedes romper el sello.</p>
@@ -264,7 +394,6 @@
 </div>
 </div>
 </section>
-
 <section id="c23" data-t="Promesas de amistad">
 <h2>Promesas de amistad</h2>
 <p>Estas son cosas que te prometo de verdad. Pulsa cada una para atesorarla y guardarla en tu dispositivo.</p>
@@ -280,7 +409,6 @@
 <button class="post-it promesa-postit" data-promesa="7" type="button"><span class="promesa-icono">✦</span><span class="promesa-texto">No dejar que la distancia nos pueda nunca</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
 </div>
 </section>
-
 <section id="c24" data-t="¿Cuánto nos conocemos?">
 <h2>¿Cuánto nos conocemos?</h2>
 <p>A ver qué tal se te da el test oficial de nuestra amistad. Ocho preguntas sobre lo nuestro, sin trampas, neni.</p>
@@ -361,7 +489,6 @@
 </div>
 <div id="quiz-resultado" class="quiz-resultado" aria-live="polite" hidden></div>
 </section>
-
 <section id="c25" data-t="Ruleta de sorpresas">
 <h2>Ruleta de sorpresas</h2>
 <p>Haz girar la ruleta cuando no sepas qué necesitas hoy. Cada casilla guarda un mimo diferente.</p>
@@ -382,7 +509,6 @@
 </div>
 <div id="resultado-ruleta" class="resultado-ruleta" aria-live="polite" hidden></div>
 </section>
-
 <section id="c26" data-t="Búsqueda del tesoro">
 <h2>Búsqueda del tesoro</h2>
 <p>He escondido 5 estrellas doradas (✦) por otras partes del regalo (en la cronología, el mapa, la música, el árbol y el cine). Al encontrarlas y pulsarlas se iluminarán aquí para desbloquear el cofre final.</p>
@@ -398,7 +524,6 @@
 <p>No sé si alguien más se habría tomado el tiempo de buscar cada estrella, pero tú lo has hecho. Eso demuestra por qué eres una persona tan única y por qué te quiero tanto. Tu verdadero premio no es digital: es saber que en Cataluña hay alguien que te apoya, te admira y está inmensamente agradecido de tenerte en su vida.</p>
 </div>
 </section>
-
 <section id="c27" data-t="Máquina de recuerdos">
 <h2>Máquina de recuerdos</h2>
 <p>Tira de la palanca para mezclar momentos de estos seis años. Si consigues tres iguales, ¡te llevas el premio gordo!</p>
@@ -412,7 +537,6 @@
 </div>
 <div id="resultado-maquina" class="resultado-maquina" aria-live="polite"></div>
 </section>
-
 <section id="c28" data-t="Caja de regalos digitales">
 <h2>Caja de regalos digitales</h2>
 <p>Seis cupones canjeables 100% reales para ti. Pulsa cada caja para desatar el lazo y descubrir tu vale.</p>
@@ -449,21 +573,6 @@
 </button>
 </div>
 </section>
-
-<section id="c29" data-t="Nuestra banda sonora">
-<h2>La banda sonora de lo nuestro</h2>
-<p>Tus artistas favoritas y mis mundos urbanos. Pulsa cada canción para leer por qué forma parte de nuestra historia.</p>
-<div class="canciones-grid canciones-lista">
-<button class="cancion-item" type="button" data-cancion="0"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Marina Reche — Por si quieres volver</strong><span class="cancion-artista">Tus favoritas · El deseo de ese abrazo</span></div><div class="cancion-nota" hidden><p>Sé lo mucho que te gusta Marina Reche. Cada vez que suena este tema me acuerdo de nosotros y de las ganas enormes que tengo de que llegue ese día en que nos veamos en persona.</p></div></button>
-<button class="cancion-item" type="button" data-cancion="1"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Alba Reche — Medusa</strong><span class="cancion-artista">Tu recomendación · Voz y sentimiento</span></div><div class="cancion-nota" hidden><p>Me hiciste escucharla tú y me encanta cómo te emocionas cuando me hablas de su música. Me gusta que me acerques a lo que a ti te llena el alma.</p></div></button>
-<button class="cancion-item" type="button" data-cancion="2"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Emilia — Exclusive.mp3</strong><span class="cancion-artista">Energía compartida · Ritmo y sonrisas</span></div><div class="cancion-nota" hidden><p>Cuando suena Emilia es imposible no acordarme de tus momentos de risas y de la alegría que desprendes. Coincidir en temas como este nos saca siempre una sonrisa.</p></div></button>
-<button class="cancion-item" type="button" data-cancion="3"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Duki — Goteo</strong><span class="cancion-artista">El toque de Lex · Partidas nocturnas</span></div><div class="cancion-nota" hidden><p>De mi lado más urbano. Me hace gracia recordarte cómo me aguantas hablando de trap mientras jugamos o charlamos de madrugada.</p></div></button>
-<button class="cancion-item" type="button" data-cancion="4"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>YSY A — Vuelta a la Luna</strong><span class="cancion-artista">Madrugadas en llamada · Pura vibra</span></div><div class="cancion-nota" hidden><p>Otro imprescindible de mi lista. Aunque no sea tu estilo de cabecera, ya es parte de la atmósfera de nuestras noches en Discord.</p></div></button>
-<button class="cancion-item" type="button" data-cancion="6"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Nuestra Fusión de Spotify</strong><span class="cancion-artista">Blend Ale + Lex · Dos mundos unidos</span></div><div class="cancion-nota" hidden><p>Tú en Cáceres y yo en Cataluña, pero nuestra lista compartida demuestra que los mejores amigos no necesitan escuchar lo mismo para sonar en perfecta armonía.</p></div></button>
-<button class="cancion-item" type="button" data-cancion="7"><span class="cancion-icono">✦</span><div class="cancion-info"><strong>La que todavía no hemos descubierto</strong><span class="cancion-artista">El futuro · La que cantaremos juntos</span></div><div class="cancion-nota" hidden><p>Esta canción todavía no la hemos puesto en bucle. Será la que suene de fondo el día que nos abracemos por primera vez.</p></div></button>
-</div>
-</section>
-
 <section id="c30" data-t="Un pueblo navideño">
 <h2>Un pequeño pueblo navideño</h2>
 <p>He construido un pueblecito de invierno para ti bajo las estrellas. Toca cada rincón para asomarte a su interior.</p>
@@ -486,7 +595,6 @@
 </div>
 <div id="ventana-pueblo" class="ventana-pueblo" role="status" aria-live="polite">Toca cualquier edificio para entrar.</div>
 </section>
-
 <section id="c31" data-t="Bola de nieve mágica">
 <h2>La bola de nieve de los recuerdos</h2>
 <p>Agítala tantas veces como quieras para arremolinar la nieve y descubrir un recuerdo o pensamiento para hoy.</p>
@@ -508,7 +616,6 @@
 <button id="agitar-bola" class="btn" type="button">¡Agitar con fuerza! ❄</button>
 </div>
 </section>
-
 <section id="c32" data-t="Buzón de deseos para 2027">
 <h2>Buzón de deseos para 2027</h2>
 <p>Escribe hasta tres deseos que quieras que se cumplan el próximo año. Se quedarán guardados en secreto en este navegador.</p>
@@ -520,7 +627,6 @@
 <p class="estado-deseo" id="estado-deseos-2027" aria-live="polite">Tus deseos son 100% privados y solo se guardan en este dispositivo.</p>
 </form>
 </section>
-
 <section id="c33" data-t="Para cuando me eches de menos">
 <h2>Para cuando me eches de menos</h2>
 <p>No puedo abrazarte de golpe cruzando España en un segundo, pero este botón acumula abrazos reales que te mando con todo el cariño.</p>
@@ -532,13 +638,12 @@
 <path d="M105 75C115 60 100 50 90 60" fill="none" stroke="#e6c27a" stroke-width="2" stroke-linecap="round"/>
 <circle cx="60" cy="35" r="6" fill="#ffe2a0"/>
 </svg>
-<button id="enviar-abrazo" class="btn" type="button">¡Recibir un abrazo largo! 🤗</button>
+<div class="acciones-abrazo"><button id="enviar-abrazo" class="btn" type="button">¡Recibir un abrazo largo! 🤗</button><button id="abrazo-cruzado" class="btn btn-secundario" type="button">Mandar el primer abrazo a Cáceres</button></div>
 <div id="corazones-flotantes" class="corazones-flotantes" aria-hidden="true"></div>
 </div>
 <p class="contador-abrazos-texto" aria-live="polite">Has recibido <strong id="contador-abrazos-num">0</strong> abrazos de Lex.</p>
 <p class="texto-abrazo">Aunque estemos a 800 kilómetros, no estás sola. Acuérdate siempre de que aquí tienes a alguien que te quiere un montón.</p>
 </section>
-
 <section id="c34" data-t="12 razones imprescindibles">
 <h2>Doce razones por las que eres imprescindible en mi vida</h2>
 <p>He reunido doce motivos de verdad. Podría haber puesto cientos, pero estos resumen por qué eres mi hermana elegida.</p>
@@ -557,7 +662,6 @@
 <div class="motivo-item"><span class="motivo-num motivo-numero">12</span><div class="motivo-texto"><p>Porque eres tú, Ale. Y con eso ya lo eres absolutamente todo.</p></div></div>
 </div>
 </section>
-
 <section id="c35" data-t="La última sorpresa">
 <h2>La última sorpresa</h2>
 <canvas id="fuegos" class="fuegos-canvas" aria-label="Espectáculo de fuegos artificiales de estrellas doradas" role="img"></canvas>
@@ -569,15 +673,22 @@
 <p class="final-despedida">Te quiero un montón, peque. Feliz Navidad de tu bestie a distancia. ✦</p>
 </div>
 <div class="contador-final">
-<p>Llevamos siendo mejores amigos exactamente:</p>
-<div id="contador-tiempo-amistad" class="contador-tiempo-amistad" aria-live="polite">Calculando tiempo de amistad…</div>
+<p>No sé el día exacto en que empezó (fue poco a poco, en algún momento de 2020), así que cuento lo seguro: desde que terminó 2020 llevamos, como mínimo:</p>
+<div id="contador-tiempo-amistad" class="contador-tiempo-amistad" aria-live="polite">Contando…</div>
 </div>
 <div class="acciones-finales">
 <button id="guardar-final-fecha" class="btn" type="button">Guardar este momento en el corazón ✦</button>
 <p id="estado-final-guardado" class="estado-deseo" aria-live="polite"></p>
 </div>
 </section>
-
+<section id="c47" data-t="El final fotográfico" class="ancha">
+<h2>Todos nuestros recuerdos, juntos</h2>
+<p>Para terminar, quería ver todos nuestros recuerdos a la vez. Uno a uno, hasta que no falte ninguno.</p>
+<div id="final-foto" class="final-foto" aria-label="Composición final con todos los recuerdos">
+<div class="final-centro"><span class="mano">Ale &amp; Lex</span><strong>2020 — siempre</strong><small id="final-cuenta">0 de 35</small></div>
+</div>
+<button id="final-repetir" class="btn btn-secundario" type="button">Volver a verlo</button>
+</section>
 <section id="c9" data-t="Hasta siempre, miniña" class="final">
 <h2>Y esto no es el final de lo nuestro</h2>
 <p>Gracias por estos seis años, Ale. Me hace muy feliz tenerte en mi vida y saber que, aunque estemos lejos, siempre nos tenemos.</p>
@@ -587,19 +698,20 @@
 </main>
 
 <footer class="footer-regalo">
-<p>Hecho con todo el cariño del mundo desde Cataluña para Cáceres ✦ Navidad 2026</p>
+<p>Hecho con todo el cariño del mundo desde Cataluña para Cáceres <button id="copo-secreto" class="copo-secreto" type="button" aria-label="Copo decorativo">✦</button> Navidad 2026</p>
 <p class="contador-footer">Amigos desde 2020 · Más de 800 kilómetros · Un lazo para siempre</p>
 <small class="secreto-footer">Si estás leyendo esto es que has llegado hasta el final de verdad. Eres de las buenas, Ale. Gracias por ser mi persona favorita. :)</small>
+<p id="secreto-encontrado" class="secreto-encontrado mano" aria-live="polite" hidden>Lo has encontrado. Este copo no estaba de adorno: estaba esperando a que lo tocaras tres veces para decirte que, de todas las personas que podía haberme encontrado en internet, me alegro muchísimo de que fueras tú.</p>
 </footer>
 
 <aside id="widget-logros" class="widget-logros" aria-label="Tus logros en este regalo">
-<button id="btn-abrir-logros" class="btn-abrir-logros" type="button" aria-expanded="false" aria-label="Ver logros y trofeos desbloqueados">🏅 <span id="contador-logros-num">0/8</span></button>
+<button id="btn-abrir-logros" class="btn-abrir-logros" type="button" aria-expanded="false" aria-label="Ver logros y trofeos desbloqueados">🏅 <span id="contador-logros-num">0/11</span></button>
 <div id="modal-logros" class="modal-logros" hidden>
 <div class="cabecera-logros">
 <h3>Tus logros de Navidad</h3>
 <button id="btn-cerrar-logros" class="cerrar-logros" type="button" aria-label="Cerrar ventana de logros">×</button>
 </div>
-<p class="desc-logros">Descubre secretos por la web para desbloquear las ocho insignias.</p>
+<p class="desc-logros">Descubre secretos por la web para desbloquear todas las insignias.</p>
 <ul class="lista-logros">
 <li id="logro-inicio" class="item-logro"><span class="logro-icono">🎁</span><div><strong>Bienvenida</strong><small>Abriste el regalo por primera vez</small></div></li>
 <li id="logro-universo" class="item-logro"><span class="logro-icono">✦</span><div><strong>Astrónoma</strong><small>Exploraste el universo de estrellas</small></div></li>
@@ -609,9 +721,38 @@
 <li id="logro-cajas" class="item-logro"><span class="logro-icono">🎀</span><div><strong>Coleccionista de Vales</strong><small>Abriste las 6 cajas de regalos</small></div></li>
 <li id="logro-capsula" class="item-logro"><span class="logro-icono">⏳</span><div><strong>Viajera del Tiempo</strong><small>Abriste la cápsula de 2027</small></div></li>
 <li id="logro-final" class="item-logro"><span class="logro-icono">👑</span><div><strong>Amistad Legendaria</strong><small>Llegaste hasta la última sorpresa</small></div></li>
+<li id="logro-album" class="item-logro"><span class="logro-icono">📷</span><div><strong>Guardiana del Álbum</strong><small>Sacaste todos los recuerdos al azar</small></div></li>
+<li id="logro-musica" class="item-logro"><span class="logro-icono">🎧</span><div><strong>Dos Mundos</strong><small>Descubriste nuestra próxima canción</small></div></li>
+<li id="logro-secreto" class="item-logro"><span class="logro-icono">❄</span><div><strong>Ojo de Lince</strong><small>Encontraste la sorpresa escondida</small></div></li>
 </ul>
 </div>
 </aside>
 
+<dialog id="visor" class="visor" aria-label="Recuerdo a pantalla completa">
+<div class="visor-fondo" aria-hidden="true"></div>
+<figure class="visor-figura"><img id="visor-img" alt=""><figcaption id="visor-pie" class="visor-pie"></figcaption></figure>
+<div class="visor-barra"><span id="visor-cuenta" class="visor-cuenta"></span><a id="visor-original" class="visor-original" href="#" target="_blank" rel="noopener">Ver original</a></div>
+<button id="visor-cerrar" class="visor-btn visor-cerrar" type="button" aria-label="Cerrar">×</button>
+<button id="visor-ant" class="visor-btn visor-ant" type="button" aria-label="Recuerdo anterior">‹</button>
+<button id="visor-sig" class="visor-btn visor-sig" type="button" aria-label="Recuerdo siguiente">›</button>
+</dialog>
+
+<dialog id="proyector" class="proyector" aria-label="Recuerdos a pantalla completa">
+<div id="proyector-fondo" class="proyector-escena-fondo" aria-hidden="true"></div>
+<div class="proyector-escena"><img id="proyector-foto" alt=""><div class="proyector-frase"><p id="proyector-frase" class="mano"></p><small id="proyector-dato"></small></div></div>
+<div class="proyector-controles"><button id="proyector-ant" class="visor-btn" type="button" aria-label="Anterior">‹</button><button id="proyector-pausa" class="visor-btn" type="button" aria-label="Pausar">Ⅱ</button><button id="proyector-sig" class="visor-btn" type="button" aria-label="Siguiente">›</button><span id="proyector-cuenta" class="visor-cuenta"></span></div>
+<button id="proyector-cerrar" class="visor-btn visor-cerrar" type="button" aria-label="Cerrar la proyección">×</button>
+</dialog>
+
+<div id="abrazo-escena" class="abrazo-escena" hidden aria-live="polite">
+<div class="abrazo-lado izq"><span class="abrazo-orbe"></span><small>Cáceres</small></div>
+<div class="abrazo-lado der"><span class="abrazo-orbe"></span><small>Cataluña</small></div>
+<p class="abrazo-texto">Este cuenta como adelanto.<br><span class="mano">El de verdad llegará, con seis años de retraso y todo incluido.</span></p>
+<button id="abrazo-cerrar" class="btn btn-secundario" type="button">Volver</button>
+</div>
+
+<script src="assets/fotos/fotos.js" defer></script>
 <script src="script.js" defer></script>
+<script src="js/recuerdos.js" defer></script>
+<script src="js/extras.js" defer></script>
 </body></html>
