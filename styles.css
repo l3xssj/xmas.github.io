@@ -984,3 +984,15 @@ body:not(.cerrado) .intro{display:none}
   .final-centro small{display:none}
 }
 .album{grid-template-columns:minmax(0,1fr)}.album-anio{min-width:0}
+/* Rendimiento: sin desenfoques de fondo en vivo, sin grano mezclado, sin animaciones fuera de pantalla */
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.btn-indice,.indice,.musica,.modal-logros,.btn-abrir-logros,.aviso-logro{background:#120e26!important}
+body::after{display:none}
+.bokeh i{animation:none;filter:none;opacity:.16}
+.bokeh i:nth-child(n){background:radial-gradient(circle,var(--c,#7d68c9) 0,transparent 68%)}
+.bokeh i:nth-child(1){--c:#7d68c9}.bokeh i:nth-child(2){--c:#e3c58a}.bokeh i:nth-child(3){--c:#f2b8c6}.bokeh i:nth-child(4){--c:#dfe3ee}.bokeh i:nth-child(5){--c:#b9a8e6}
+.fuera,.fuera *,.fuera *::before,.fuera *::after{animation-play-state:paused!important}
+.aurora,.acto::before{filter:none}
+.aurora{will-change:transform}
+@keyframes aparece{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes viaje{from{opacity:0;transform:scale(.97)}}

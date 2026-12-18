@@ -2,15 +2,16 @@
 const $=id=>document.getElementById(id),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Cielo: estrellas y nieve muy sutil */
 const cv=$('cielo'),cx=cv.getContext('2d');let W,H,P=[],S=[];
-function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
-P=Array.from({length:W<600?45:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:Math.random()*.4+.15,o:Math.random()*.5+.25}));
-S=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H*.8,r:Math.random()*1.1+.3,f:Math.random()*6}))}
-function draw(t){cx.clearRect(0,0,W,H);cx.fillStyle='#e9e1ff';
+function size(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+P=Array.from({length:W<600?30:60},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.6,v:Math.random()*.6+.25,o:Math.random()*.5+.25}));
+S=Array.from({length:W<600?35:60},()=>({x:Math.random()*W,y:Math.random()*H*.8,r:Math.random()*1.1+.4,f:Math.random()*6}))}
+let ult=0;
+function draw(t){if(!rm&&!document.hidden)requestAnimationFrame(draw);if(t-ult<33&&t)return;ult=t;
+cx.clearRect(0,0,W,H);cx.fillStyle='#e9e1ff';
 for(const s of S){cx.globalAlpha=.35+.35*Math.sin(t/900+s.f);cx.fillRect(s.x,s.y,s.r,s.r)}
 cx.fillStyle='#fff';
-for(const p of P){cx.globalAlpha=p.o;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill();
-if(!rm){p.y+=p.v;p.x+=Math.sin(t/2000+p.r)*.2;if(p.y>H){p.y=-4;p.x=Math.random()*W}}}
-if(!rm&&!document.hidden)requestAnimationFrame(draw)}
+for(const p of P){cx.globalAlpha=p.o;cx.fillRect(p.x,p.y,p.r,p.r);
+if(!rm){p.y+=p.v;p.x+=Math.sin(t/2000+p.r)*.3;if(p.y>H){p.y=-4;p.x=Math.random()*W}}}}
 size();draw(0);addEventListener('resize',()=>{size();if(rm)draw(0)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!rm)requestAnimationFrame(draw)});
 /* Guirnalda: bombillas a lo largo de un trazo, se encienden al verse */
