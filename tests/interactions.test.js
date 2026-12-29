@@ -71,10 +71,10 @@ test('un enlace a un capítulo abre el regalo por ese capítulo', async (t) => {
   await p.waitForFunction(() => !document.body.classList.contains('cerrado') && Math.abs(document.getElementById('musica').getBoundingClientRect().top) < 200);
 });
 
-test('están los 35 recuerdos y todas sus imágenes, y la página no referencia nada que falte', async (t) => {
+test('están los 38 recuerdos y todas sus imágenes, y la página no referencia nada que falte', async (t) => {
   const p = await dentro(t); const fotos = await p.evaluate(() => [...R.FOTOS, ...R.IMAGINADAS].map((f) => [f.web, f.mini]));
-  assert.equal(fotos.length, 35);
-  assert.equal(fs.readdirSync(path.join(RAIZ, 'assets/fotos/originales')).length, 35);
+  assert.equal(fotos.length, 38);
+  assert.equal(fs.readdirSync(path.join(RAIZ, 'assets/fotos/originales')).length, 38);
   const malas = await p.evaluate(async (us) => (await Promise.all(us.map((u) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(null); i.onerror = () => ok(u); i.src = u; })))).filter(Boolean), fotos.flat());
   assert.deepEqual(malas, []);
   const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
@@ -95,10 +95,14 @@ test('enlaces de la versión anterior llevan al capítulo que los sustituye', as
   }
 });
 
-test('álbum: las 31 capturas y las 2 copias, enteras, en orden y sin nada imaginado', async (t) => {
-  const p = await dentro(t); assert.equal(await p.locator('#momentos figure').count(), 33);
+test('álbum: las 34 capturas y las 2 copias, enteras, en orden y sin nada imaginado', async (t) => {
+  const p = await dentro(t); assert.equal(await p.locator('#momentos figure').count(), 36);
   const d = await p.evaluate(() => ({ faltan: R.FOTOS.filter((f) => !document.querySelector(`#momentos img[src="${f.web}"]`)).map((f) => f.archivo), imaginadas: document.querySelectorAll('#momentos img[src*="imaginada"]').length }));
   assert.deepEqual(d, { faltan: [], imaginadas: 0 });
+  // orden de los días y pies: la fecha tapada en la captura sale del chat
+  assert.deepEqual(await p.locator('.mo-cuando').evaluateAll((x) => x.slice(-4).map((e) => e.textContent)), ['13 de octubre de 2026', '17 de octubre de 2026', '9 de noviembre de 2026', '25 de diciembre de 2026']);
+  assert.ok(await p.locator('.sola').evaluateAll((ms) => ms.length === 2 && ms.every((m) => m.querySelector('header').getBoundingClientRect().right <= m.querySelector('img').getBoundingClientRect().left && Math.abs(m.querySelector('header').offsetTop - m.querySelector('.copias').offsetTop) < 4)), 'la captura larga que va sola, al lado de su texto');
+  assert.match(await p.locator('[data-momento="navidad"] figcaption').textContent(), /^Del 9 de noviembre al 25 de diciembre de 2026$/);
   for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     await p.setViewportSize(viewport); await p.locator('#momentos img').evaluateAll((is) => Promise.all(is.map((i) => { i.loading = 'eager'; return i.decode(); })));
     const cortadas = await p.locator('#momentos img').evaluateAll((is) => is.filter((i) => Math.abs(i.offsetWidth / i.offsetHeight - i.naturalWidth / i.naturalHeight) > 0.02).map((i) => i.src));
@@ -120,10 +124,10 @@ test('álbum: sin huecos en el móvil, sin capturas sueltas en pantalla ancha y 
 });
 
 test('visor: teclado, zoom y pase automático', async (t) => {
-  const p = await dentro(t); await p.locator('#momentos figure button').nth(1).click(); assert.equal(await texto(p, '#vi-num'), '2 de 33');
-  await p.keyboard.press('ArrowRight'); assert.equal(await texto(p, '#vi-num'), '3 de 33'); await p.keyboard.press('Home'); await p.keyboard.press('ArrowLeft'); assert.equal(await texto(p, '#vi-num'), '33 de 33');
+  const p = await dentro(t); await p.locator('#momentos figure button').nth(1).click(); assert.equal(await texto(p, '#vi-num'), '2 de 36');
+  await p.keyboard.press('ArrowRight'); assert.equal(await texto(p, '#vi-num'), '3 de 36'); await p.keyboard.press('Home'); await p.keyboard.press('ArrowLeft'); assert.equal(await texto(p, '#vi-num'), '36 de 36');
   await p.locator('#vi-zoom').click(); await p.keyboard.press('Escape'); await p.locator('#visor').waitFor({ state: 'hidden' });
-  await p.clock.install(); await p.locator('#ver-solas').click(); assert.equal(await texto(p, '#vi-num'), '1 de 33'); await p.clock.runFor(12000); assert.notEqual(await texto(p, '#vi-num'), '1 de 33');
+  await p.clock.install(); await p.locator('#ver-solas').click(); assert.equal(await texto(p, '#vi-num'), '1 de 36'); await p.clock.runFor(12000); assert.notEqual(await texto(p, '#vi-num'), '1 de 36');
   await p.locator('#vi-solo').click(); const n = await texto(p, '#vi-num'); await p.clock.runFor(20000); assert.equal(await texto(p, '#vi-num'), n);
   assert.deepEqual(p.fallos, []);
 });
@@ -244,8 +248,8 @@ test('la carta se abre entera y se puede imprimir', async (t) => {
   await p.locator('#imprimir').click(); assert.match(await p.evaluate(() => window.impreso), /imprimir-carta/);
 });
 
-test('final: 31 luces, la que falta y el día del abrazo', async (t) => {
-  const p = await dentro(t); await p.locator('#falta').scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelectorAll('.colgada.si').length === 31);
+test('final: 34 luces, la que falta y el día del abrazo', async (t) => {
+  const p = await dentro(t); await p.locator('#falta').scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelectorAll('.colgada.si').length === 34);
   assert.ok((await p.locator('.cable-fila').evaluateAll((f) => f.map((x) => x.querySelectorAll('.colgada').length))).every((n) => n > 2), 'ninguna se queda sola en un cable');
   await p.locator('#bombilla-final').click(); assert.match(await texto(p, '#falta-frase'), /el día que nos veamos/);
   await p.locator('#ya-dia').click(); await p.fill('#fecha-abrazo', await p.locator('#fecha-abrazo').getAttribute('max')); await p.locator('#form-abrazo [type=submit]').click();

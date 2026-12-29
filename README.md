@@ -19,7 +19,7 @@ y entra en `http://localhost:8000`.
 - **Fotos y capturas**: los originales están en `assets/fotos/originales`. Sus fechas y citas, en `assets/fotos/recuerdos.json`. Si la fecha no se ve en la captura pero la sabes por el chat, va en `fecha_chat`. Si añades alguna, ejecuta `python3 scripts/fotos.py` para crear su versión ligera y regenerar `assets/fotos/fotos.js`, y ponla en un momento del álbum en `js/textos.js`. Si se te olvida, saldrá igualmente al final.
 - **Colores y letras**: las variables del principio de `css/base.css`.
 
-Si cambias un archivo CSS o JS ya publicado, sube el número de `?v=4` en `index.html` para que el navegador de Ale no use la versión antigua.
+Si cambias un archivo CSS o JS ya publicado, sube el número de `?v=5` en `index.html` para que el navegador de Ale no use la versión antigua.
 
 ## Cómo está organizado
 

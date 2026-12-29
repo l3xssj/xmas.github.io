@@ -98,10 +98,11 @@ window.R = (() => {
   }
   function fechas(foto) {
     if (foto.tipo === 'imaginada') return 'Ilustración imaginada, no es una foto real';
-    if (!foto.fechas.length) return foto.fechaChat ? fecha(foto.fechaChat) : 'La captura no muestra la fecha';
-    if (foto.fechas.length === 1) return fecha(foto.fechas[0]);
+    const dias = foto.fechaChat ? [...foto.fechas, foto.fechaChat] : foto.fechas; // la del chat completa a las que se ven
+    if (!dias.length) return 'La captura no muestra la fecha';
+    if (dias.length === 1) return fecha(dias[0]);
     // «Del 2 al 9 de abril de 2025»: lo que se repite, sobra
-    const a = fecha(foto.fechas[0]).split(' de '); const b = fecha(foto.fechas[foto.fechas.length - 1]).split(' de ');
+    const a = fecha(dias[0]).split(' de '); const b = fecha(dias[dias.length - 1]).split(' de ');
     const corta = a[2] !== b[2] ? a : a[1] !== b[1] ? a.slice(0, 2) : a.slice(0, 1);
     return `Del ${corta.join(' de ')} al ${b.join(' de ')}`;
   }

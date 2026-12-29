@@ -11,6 +11,8 @@
 .copias figcaption{margin-top:17px;font-size:.95rem;line-height:1.45;color:#c5d5dc;width:0;min-width:100%}
 .c-1 .alta img{height:min(88vh,800px)}.c-1 .ancha img{width:min(860px,88vw)}.c-1 .media img{height:auto;max-height:88vh;width:min(640px,86vw);object-fit:contain}
 .m-2{right:0;top:-34px}
+/* Una captura larga ella sola: el texto al lado, y se queda quieto mientras la lees */
+@media(min-width:761px){.sola{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(36px,7vw,120px);align-items:start}.sola header{display:block;position:sticky;top:clamp(90px,16vh,150px);margin:0}.sola h3{margin:10px 0 22px;max-width:14em}.sola .copias{padding-right:clamp(0px,4vw,70px)}}
 @media(max-width:760px){
   .momento header{display:block}.momento h3{margin:8px 0 14px}.al-nav{gap:0}.al-nav a{padding:9px 17px}
   .copias{flex-wrap:nowrap;align-items:flex-start;overflow-x:auto;overflow-y:hidden;transition:height .3s ease-out;scroll-snap-type:x mandatory;gap:28px;margin-inline:calc(var(--lado)*-1);padding:10px calc(var(--lado) + 7px) 18px;scrollbar-width:none}.copias::-webkit-scrollbar{display:none}

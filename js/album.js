@@ -25,7 +25,7 @@
         el('button', { type: 'button', 'data-n': cual, 'aria-label': `Ver en grande. ${f.alt}`, onclick: () => verFoto(todas, cual) }, el('img', { src: f.mini, width: f.w, height: f.h, alt: '', loading: 'lazy', decoding: 'async' })),
         el('figcaption', {}, f.pie, f.de === 'Lex' ? ' (estos son míos)' : null));
     }));
-    $('momentos').append(el('article', { class: 'momento', id: primero ? `album-${m.anio}` : null, 'data-momento': m.id },
+    $('momentos').append(el('article', { class: `momento${copias.length === 1 && copias[0].h > copias[0].w * 1.6 ? ' sola' : ''}`, id: primero ? `album-${m.anio}` : null, 'data-momento': m.id },
       el('header', {}, el('p', { class: 'mo-cuando' }, m.cuando), el('h3', {}, m.titulo), m.nota ? el('p', { class: 'mo-nota' }, m.nota) : null), tira));
     if (primero) $('al-nav').append(el('a', { href: `#album-${m.anio}` }, String(m.anio)));
   });
