@@ -64,6 +64,7 @@
     cuerpo.classList.remove('cerrado', 'abriendo'); cuerpo.classList.add('abierto');
     if (yaVisto) cuerpo.classList.add('ya');
     $('saltar-intro').hidden = true; copos.fuerza(1.5); montar();
+    document.dispatchEvent(new Event('regalo-abierto'));
     if (!yaVisto) { $('titulo').tabIndex = -1; $('titulo').focus({ preventScroll: true }); }
   }
   $('abrir').onclick = () => {
@@ -76,9 +77,9 @@
   $('saltar-intro').onclick = () => terminar();
 
   /* Al volver, saluda según la hora y la fecha */
-  const hoy = new Date(); const mes = hoy.getMonth(); const dia = hoy.getDate(); const hora = hoy.getHours();
-  const vuelve = memoria.leer('abierto') === 'true' || memoria.lista('logros').includes('logro-inicio');
-  if (vuelve) {
+  function saludar() {
+    const hoy = new Date(); const mes = hoy.getMonth(); const dia = hoy.getDate(); const hora = hoy.getHours();
+    if (memoria.leer('abierto') !== 'true' && !memoria.lista('logros').includes('logro-inicio')) return;
     const n = Math.floor(hoy / 864e5) % TEXTOS.mensajitos.length;
     $('hola').textContent = hora >= 6 && hora < 13 ? 'Bon die, miniña.' : hora >= 13 && hora < 21 ? 'Anda, si has vuelto.' : 'Bona niT, petitona.';
     let hola = '';
@@ -95,6 +96,7 @@
     const ultimo = mudar(memoria.leer('ultimo') || ''); const cap = ultimo && document.getElementById(ultimo);
     if (cap && cap.dataset.cap && ultimo !== 'historia') { $('seguir').hidden = false; $('seguir').href = `#${ultimo}`; }
   }
+  saludar(); R.alCambiarDia(saludar);
   $('reabrir').onclick = () => {
     $('indice').close(); cuerpo.classList.remove('abierto', 'ya'); cuerpo.classList.add('cerrado');
     copos.fuerza(1); scrollTo(0, 0); montar(); $('abrir').focus({ preventScroll: true });

@@ -1,19 +1,19 @@
 /* El álbum: por momentos, en orden y sin recortar ninguna captura. */
 .cap-recuerdos{background:linear-gradient(var(--noche),var(--muro) 9%,#1b3a45);padding-bottom:40px}
-.al-nav{position:sticky;bottom:max(16px,env(safe-area-inset-bottom));z-index:6;display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto;background:#0d222b;border-radius:4px;box-shadow:0 8px 26px rgb(0 0 0/.45)}.al-nav a{padding:9px 20px;min-height:46px;color:#c9d8de;font:500 1.35rem/1.35 var(--serif);text-decoration:none;font-variant-numeric:lining-nums;border-bottom:3px solid transparent}.al-nav a:hover{color:#fff}.al-nav [aria-current]{color:#fff;border-color:var(--luz)}
+.al-nav{position:sticky;bottom:max(16px,env(safe-area-inset-bottom));z-index:6;display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto;background:#0d222b;border-radius:4px;box-shadow:0 0 0 1px rgb(201 216 222/.22),0 8px 26px rgb(0 0 0/.45);transition:opacity .25s,translate .25s}.al-nav.fuera:not(:focus-within){opacity:0;translate:0 24px;pointer-events:none}.al-nav a{padding:9px 20px;min-height:46px;color:#c9d8de;font:500 1.35rem/1.35 var(--serif);text-decoration:none;font-variant-numeric:lining-nums;border-bottom:3px solid transparent}.al-nav a:hover{color:#fff}.al-nav [aria-current]{color:#fff;border-color:var(--luz)}
 .momento{position:relative;padding-bottom:clamp(100px,13vw,190px);scroll-margin-top:110px}
 .momento header{position:relative;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:12px clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,52px)}
 .mo-cuando{grid-column:1/-1;margin:0;color:var(--luz-p);font-size:1.05rem}.momento h3{font-size:clamp(2rem,4.3vw,4rem);line-height:1.06;max-width:17em;hanging-punctuation:first;overflow-wrap:break-word}.mo-nota{margin:0;padding-bottom:.4em;color:#dbe6ea;max-width:32em}
 .copias{display:flex;flex-wrap:wrap;gap:clamp(26px,3.4vw,54px) clamp(18px,2.4vw,38px);align-items:flex-start}
 .copias figure{rotate:var(--r);transition:rotate .3s}.copias figure:hover{rotate:0deg}
-.copias button{display:block;padding:0;border:0;background:none;cursor:zoom-in;box-shadow:0 0 0 7px #f7f1e4,0 18px 40px rgb(0 0 0/.42)}.copias img{width:auto;height:auto;max-width:100%}
-.copias .alta img{height:min(78vh,640px)}.copias .media img{height:min(56vh,440px)}.copias .ancha img{width:min(560px,86vw)}
-.copias figcaption{margin-top:17px;font-size:.95rem;color:#c5d5dc;max-width:19em}
+.copias button{display:block;padding:0;border:0;background:none;cursor:zoom-in;box-shadow:0 0 0 7px #f7f1e4,0 18px 40px rgb(0 0 0/.42)}.copias img{width:auto;height:auto;max-width:100%;transition:none!important}
+.copias .alta img{height:var(--alto,min(78vh,640px))}.copias .media img{height:calc(var(--alto,min(78vh,640px))*.7)}.copias .ancha img{width:min(560px,86vw)}
+.copias figcaption{margin-top:17px;font-size:.95rem;line-height:1.45;color:#c5d5dc;width:0;min-width:100%}
 .c-1 .alta img{height:min(88vh,800px)}.c-1 .ancha img{width:min(860px,88vw)}.c-1 .media img{height:auto;max-height:88vh;width:min(640px,86vw);object-fit:contain}
 .m-2{right:0;top:-34px}
 @media(max-width:760px){
   .momento header{display:block}.momento h3{margin:8px 0 14px}.al-nav{gap:0}.al-nav a{padding:9px 17px}
-  .copias{flex-wrap:nowrap;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:28px;margin-inline:calc(var(--lado)*-1);padding:10px calc(var(--lado) + 7px) 18px;scrollbar-width:none}.copias::-webkit-scrollbar{display:none}
+  .copias{flex-wrap:nowrap;align-items:flex-start;overflow-x:auto;overflow-y:hidden;transition:height .3s ease-out;scroll-snap-type:x mandatory;gap:28px;margin-inline:calc(var(--lado)*-1);padding:10px calc(var(--lado) + 7px) 18px;scrollbar-width:none}.copias::-webkit-scrollbar{display:none}
   .copias figure{flex:none;scroll-snap-align:center;rotate:0deg!important}.copias .alta img,.copias .media img,.copias .ancha img{height:auto;max-height:none;width:74vw;object-fit:initial}.copias .ancha img{width:82vw}.momento .c-1 figure{margin:0 auto}.momento .c-1 .alta img,.momento .c-1 .media img{width:80vw}
 }
 

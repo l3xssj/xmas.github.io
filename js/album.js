@@ -37,6 +37,43 @@
     $$('.momento').forEach((x) => io.observe(x));
   }
 
+  /* En pantalla ancha, si bajando un poco la altura cabe una fila menos, se baja: así no queda una captura suelta.
+     En el móvil la tira mide lo que mide la captura que estás viendo, sin huecos debajo de las cortas. */
+  const estrecho = matchMedia('(max-width:760px)'); const tiras = $$('.copias');
+  const filas = (t) => new Set([...t.children].map((f) => f.offsetTop)).size;
+  function alto(t) {
+    const centro = t.scrollLeft + t.clientWidth / 2; let cerca = null; let d = Infinity;
+    [...t.children].forEach((f) => { const x = Math.abs(f.offsetLeft + f.offsetWidth / 2 - centro); if (x < d) { d = x; cerca = f; } });
+    const c = getComputedStyle(t); t.style.height = `${Math.ceil(cerca.offsetHeight + parseFloat(c.paddingTop) + parseFloat(c.paddingBottom))}px`;
+  }
+  function encajar() {
+    if (!tiras[0].offsetParent) return; // todavía sin abrir
+    tiras.forEach((t) => {
+      t.style.setProperty('--alto', ''); t.style.height = '';
+      if (estrecho.matches) { alto(t); return; }
+      const antes = filas(t); if (antes < 2) return;
+      const base = Math.min(innerHeight * 0.78, 640);
+      for (let h = base - 10; h >= base * 0.78; h -= 10) { t.style.setProperty('--alto', `${Math.round(h)}px`); if (filas(t) < antes) return; }
+      t.style.setProperty('--alto', '');
+    });
+  }
+  tiras.forEach((t) => { let fin = 0; t.addEventListener('scroll', () => { if (!estrecho.matches) return; clearTimeout(fin); fin = setTimeout(() => alto(t), 110); }, { passive: true }); });
+  encajar(); document.addEventListener('regalo-abierto', encajar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(encajar);
+  let ancho = innerWidth; let esperaAncho = 0;
+  addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(esperaAncho); esperaAncho = setTimeout(encajar, 150); });
+
+  /* Los años salen cuando ya se está dentro del álbum; en el móvil, además, se apartan mientras se baja leyendo */
+  let yAntes = scrollY; let pendAnios = false; const anios = $('al-nav'); anios.classList.add('fuera');
+  addEventListener('scroll', () => {
+    if (pendAnios) return; pendAnios = true;
+    requestAnimationFrame(() => {
+      pendAnios = false; const y = scrollY; const baja = y > yAntes + 4; const sube = y < yAntes - 4; const antes = $('momentos').getBoundingClientRect().top > innerHeight * 0.5;
+      if (antes) anios.classList.add('fuera'); else if (!estrecho.matches || sube) anios.classList.remove('fuera'); else if (baja) anios.classList.add('fuera');
+      if (baja || sube) yAntes = y;
+    });
+  }, { passive: true });
+
   /* ── «Lo transmites así»: las palabras se encienden al bajar ── */
   const zona = $('transmites'); const caja = $('trans-txt');
   if (!quieto && 'IntersectionObserver' in window) {

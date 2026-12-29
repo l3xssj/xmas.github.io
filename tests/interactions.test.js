@@ -106,6 +106,19 @@ test('álbum: las 31 capturas y las 2 copias, enteras, en orden y sin nada imagi
   }
 });
 
+test('álbum: sin huecos en el móvil, sin capturas sueltas en pantalla ancha y años a mano', async (t) => {
+  const p = await dentro(t, { viewport: { width: 390, height: 844 } });
+  const hueco = () => p.locator('.copias').evaluateAll((ts) => ts.map((t) => { const f = [...t.children].sort((a, b) => Math.abs(a.offsetLeft + a.offsetWidth / 2 - t.scrollLeft - t.clientWidth / 2) - Math.abs(b.offsetLeft + b.offsetWidth / 2 - t.scrollLeft - t.clientWidth / 2))[0]; return Math.round(t.clientHeight - f.offsetHeight); }));
+  assert.ok((await hueco()).every((h) => h >= 0 && h < 40), `huecos: ${await hueco()}`);
+  const tira = p.locator('[data-momento="septiembre"] .copias'); const corta = await tira.evaluate((x) => x.offsetHeight);
+  await tira.evaluate((x) => { x.scrollLeft = x.scrollWidth; }); await p.waitForFunction((h) => document.querySelector('[data-momento="septiembre"] .copias').offsetHeight > h + 100, corta); await p.waitForTimeout(350); assert.ok((await hueco()).every((h) => h >= 0 && h < 40));
+  const fuera = () => p.locator('#al-nav').evaluate((n) => n.classList.contains('fuera')); const ir = async (y) => { await p.evaluate((d) => scrollBy({ top: d, behavior: 'instant' }), y); await p.waitForTimeout(80); };
+  await p.locator('[data-momento="invierno"]').evaluate((x) => x.scrollIntoView({ behavior: 'instant' })); await ir(200); assert.equal(await fuera(), true, 'bajando se aparta'); await ir(-120); assert.equal(await fuera(), false, 'subiendo vuelve');
+  await p.setViewportSize({ width: 1366, height: 768 }); await p.waitForFunction(() => !document.querySelector('.copias').style.height);
+  assert.equal(await p.locator('[data-momento="noviembre"] .copias').evaluate((x) => new Set([...x.children].map((f) => f.offsetTop)).size), 1, 'las cuatro de noviembre, en una fila');
+  assert.deepEqual(p.fallos, []);
+});
+
 test('visor: teclado, zoom y pase automático', async (t) => {
   const p = await dentro(t); await p.locator('#momentos figure button').nth(1).click(); assert.equal(await texto(p, '#vi-num'), '2 de 33');
   await p.keyboard.press('ArrowRight'); assert.equal(await texto(p, '#vi-num'), '3 de 33'); await p.keyboard.press('Home'); await p.keyboard.press('ArrowLeft'); assert.equal(await texto(p, '#vi-num'), '33 de 33');
@@ -174,11 +187,25 @@ test('cartas cortas, favoritas y vales', async (t) => {
   for (let i = 0; i < 6; i++) { await p.locator('.sobrecito').nth(i).click(); assert.ok((await texto(p, '#cc')).length > 180); await p.keyboard.press('Escape'); }
   await p.locator('.sobrecito').first().click(); await p.getByText('Guardármela').click(); assert.deepEqual(await lista(p, 'cartasFavoritas'), ['0']); await p.keyboard.press('Escape');
   await p.locator('.sobrecito').nth(3).click(); await p.getByText('Sacar uno sin mirar').click(); assert.equal((await lista(p, 'recuerdosVistos')).length, 1);
-  await p.locator('.talon').first().click(); await p.getByText('Marcar como canjeado').first().click(); assert.equal((await lista(p, 'valesUsados')).length, 1); assert.deepEqual(p.fallos, []);
+  await p.locator('.talon').first().click(); await p.locator('.talon').first().waitFor({ state: 'hidden' }); await p.getByText('Marcar como canjeado').first().click(); assert.equal((await lista(p, 'valesUsados')).length, 1); assert.deepEqual(p.fallos, []);
+});
+
+test('el lacre de los sobres no tapa lo que pone', async (t) => {
+  const p = await dentro(t);
+  await p.evaluate(() => Promise.all([...document.fonts].map((f) => f.load().catch(() => 0))));
+  for (const width of [320, 360, 390, 430, 540, 620, 768, 900, 1366]) {
+    await p.setViewportSize({ width, height: 800 });
+    const medir = () => p.locator('.sobrecito').evaluateAll((bs) => bs.filter((b) => { const c = getComputedStyle(b, '::after'); const lacre = parseFloat(c.top) + parseFloat(c.height); const r = document.createRange(); r.selectNodeContents(b.querySelector('.s-t')); const x = r.getBoundingClientRect(); const y = b.getBoundingClientRect(); return x.top - y.top < lacre || x.bottom > y.bottom || x.right > y.right; }).map((b) => b.textContent));
+    let mal = await medir(); for (let k = 0; k < 10 && mal.length; k++) { await p.waitForTimeout(100); mal = await medir(); } // hasta que acabe de recolocarse
+    assert.deepEqual(mal, [], `a ${width}`);
+  }
 });
 
 test('las cartas con fecha esperan a su día', async (t) => {
-  const p = await abrir(t); await p.clock.setFixedTime(new Date(2026, 11, 29, 12)); await p.goto(`${url}?a#cartas`); assert.equal(await p.locator('#fechas .lista').count(), 0);
+  const p = await abrir(t, { guardado: { abierto: 'true' } }); await p.clock.setFixedTime(new Date(2026, 11, 29, 12)); await p.goto(`${url}?a#cartas`); assert.equal(await p.locator('#fechas .lista').count(), 0);
+  // la pestaña que se quedó abierta el día 31 se entera de que ya es Año Nuevo
+  await p.clock.setFixedTime(new Date(2026, 11, 31, 23, 50)); await p.goto(`${url}?d#cartas`); assert.match(await texto(p, '#fechas'), /Mañana/);
+  await p.clock.setFixedTime(new Date(2027, 0, 1, 0, 5)); await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); assert.equal(await p.locator('#fechas .lista').count(), 1); assert.match(await p.locator('#saludo').textContent(), /Feliz año/);
   await p.clock.setFixedTime(new Date(2027, 5, 14, 0, 1)); await p.goto(`${url}?b#cartas`); assert.equal(await p.locator('#fechas .lista').count(), 2);
   await p.locator('#fechas .lista .btn').first().click(); assert.match(await texto(p, '#cc'), /Feliz año/);
   await p.clock.setFixedTime(new Date(2027, 11, 2)); await p.goto(`${url}?c#cartas`); assert.match(await texto(p, '#cap-estado'), /Ya es la hora/);
@@ -219,6 +246,7 @@ test('la carta se abre entera y se puede imprimir', async (t) => {
 
 test('final: 31 luces, la que falta y el día del abrazo', async (t) => {
   const p = await dentro(t); await p.locator('#falta').scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelectorAll('.colgada.si').length === 31);
+  assert.ok((await p.locator('.cable-fila').evaluateAll((f) => f.map((x) => x.querySelectorAll('.colgada').length))).every((n) => n > 2), 'ninguna se queda sola en un cable');
   await p.locator('#bombilla-final').click(); assert.match(await texto(p, '#falta-frase'), /el día que nos veamos/);
   await p.locator('#ya-dia').click(); await p.fill('#fecha-abrazo', await p.locator('#fecha-abrazo').getAttribute('max')); await p.locator('#form-abrazo [type=submit]').click();
   assert.match(await texto(p, '#bf-txt'), /Ya no falta ninguna/); await p.reload(); assert.match(await p.locator('#bf-txt').textContent(), /Ya no falta/);

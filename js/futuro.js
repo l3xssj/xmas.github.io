@@ -38,9 +38,13 @@
   $('deseos-borrar').onclick = () => { if (!confirm('¿Borro tus deseos de este dispositivo?')) return; memoria.quitar('deseos2027'); memoria.quitar('deseo'); cargar(); $('deseos-nota').textContent = 'Borrados.'; };
 
   /* ── Cápsula ── */
-  const falta = Math.ceil((new Date(2027, 11, 1) - new Date()) / 864e5); const yaEs = falta <= 0; let seguro = yaEs;
-  $('cap-estado').textContent = yaEs ? 'Ya es la hora. Esto llevaba esperándote desde la Navidad de 2026.' : `Dentro hay algo que he escrito para ti, para diciembre de 2027. Faltan ${falta} días.`;
-  $('cap-abrir').textContent = yaEs ? 'Abrir la cápsula' : 'Romper el sello antes de tiempo';
+  let seguro = false;
+  function sello() {
+    const falta = Math.ceil((new Date(2027, 11, 1) - new Date()) / 864e5); const yaEs = falta <= 0; seguro = yaEs;
+    $('cap-estado').textContent = yaEs ? 'Ya es la hora. Esto llevaba esperándote desde la Navidad de 2026.' : `Dentro hay algo que he escrito para ti, para diciembre de 2027. Faltan ${falta} días.`;
+    $('cap-abrir').textContent = yaEs ? 'Abrir la cápsula' : 'Romper el sello antes de tiempo';
+  }
+  sello(); R.alCambiarDia(sello);
   const capsula = (abierta, foco) => { $('cap-cerrada').hidden = abierta; $('cap-abierta').hidden = !abierta; if (foco) (abierta ? $('cap-cerrar') : $('cap-abrir')).focus({ preventScroll: true }); };
   capsula(memoria.leer('capsulaAbierta') === 'true');
   $('cap-abrir').onclick = () => {
@@ -65,10 +69,10 @@
   let porCable = 0;
   function tender() {
     const w = innerWidth; const n = w < 520 ? 5 : w < 900 ? 7 : w < 1500 ? 8 : 11; if (n === porCable) return; porCable = n;
-    const filas = [];
-    for (let i = 0; i < N; i += n) {
-      const g = fichas.slice(i, i + n); g.forEach((b, k) => { const t = (k + 0.5) / g.length; b.style.setProperty('--y', (4 * t * (1 - t)).toFixed(3)); b.style.setProperty('--r', `${((i + k) * 37 % 7) - 3}deg`); });
-      filas.push(el('div', { class: 'cable-fila', style: `--n:${g.length < n / 2 ? n : g.length}` }, el('span', { class: 'cable-c', 'aria-hidden': 'true', html: '<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 0Q50 40 100 0" vector-effect="non-scaling-stroke"/></svg>' }), ...g));
+    const filas = []; const total = Math.ceil(N / n); // repartidas: que no quede una sola en el último cable
+    for (let i = 0, f = 0; f < total; f++) {
+      const g = fichas.slice(i, i + Math.ceil((N - i) / (total - f))); i += g.length; g.forEach((b, k) => { const t = (k + 0.5) / g.length; b.style.setProperty('--y', (4 * t * (1 - t)).toFixed(3)); b.style.setProperty('--r', `${((i + k * 3) * 37 % 7) - 3}deg`); });
+      filas.push(el('div', { class: 'cable-fila', style: `--n:${g.length}` }, el('span', { class: 'cable-c', 'aria-hidden': 'true', html: '<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 0Q50 40 100 0" vector-effect="non-scaling-stroke"/></svg>' }), ...g));
     }
     $('cables').replaceChildren(...filas);
   }

@@ -81,6 +81,12 @@ window.R = (() => {
     io.observe(nodo);
   }
 
+  /* ── En el móvil la pestaña se queda abierta días: al volver, lo que depende de la fecha se pone al día ── */
+  let ultimoDia = new Date().toDateString(); const alDia = [];
+  const alCambiarDia = (fn) => alDia.push(fn);
+  const mirarDia = () => { const d = new Date().toDateString(); if (document.hidden || d === ultimoDia) return; ultimoDia = d; alDia.forEach((fn) => fn()); };
+  document.addEventListener('visibilitychange', mirarDia); addEventListener('pageshow', mirarDia);
+
   /* ── Fotos ── */
   const FOTOS = (window.FOTOS || []).filter((f) => f.tipo !== 'imaginada'); // las imaginadas no son recuerdos: van aparte, en el corcho
   const IMAGINADAS = (window.FOTOS || []).filter((f) => f.tipo === 'imaginada');
@@ -94,7 +100,10 @@ window.R = (() => {
     if (foto.tipo === 'imaginada') return 'Ilustración imaginada, no es una foto real';
     if (!foto.fechas.length) return foto.fechaChat ? fecha(foto.fechaChat) : 'La captura no muestra la fecha';
     if (foto.fechas.length === 1) return fecha(foto.fechas[0]);
-    return `Del ${fecha(foto.fechas[0])} al ${fecha(foto.fechas[foto.fechas.length - 1])}`;
+    // «Del 2 al 9 de abril de 2025»: lo que se repite, sobra
+    const a = fecha(foto.fechas[0]).split(' de '); const b = fecha(foto.fechas[foto.fechas.length - 1]).split(' de ');
+    const corta = a[2] !== b[2] ? a : a[1] !== b[1] ? a.slice(0, 2) : a.slice(0, 1);
+    return `Del ${corta.join(' de ')} al ${b.join(' de ')}`;
   }
   const quien = (f) => (f.tipo === 'imaginada' ? 'Texto de Lex' : f.autor === 'Lex' ? 'Mensajes de Lex, guardados por Ale' : 'Mensajes de Ale, guardados por Lex');
   const alt = (f) => (f.tipo === 'imaginada' ? `Ilustración imaginada, no es una foto real: ${f.cita}` : `Captura guardada de mensajes de ${f.autor}: «${f.cita}»`);
@@ -204,5 +213,5 @@ window.R = (() => {
     };
   }
 
-  return { $, $$, el, quieto, memoria, aviso, mudar, bajar, chat, abrir, alVer, FOTOS, IMAGINADAS, porArchivo, fecha, fechas, quien, alt, ver, verFoto, deFoto, suelta, deslizar, baraja, nieve };
+  return { $, $$, el, quieto, memoria, aviso, mudar, bajar, chat, abrir, alVer, alCambiarDia, FOTOS, IMAGINADAS, porArchivo, fecha, fechas, quien, alt, ver, verFoto, deFoto, suelta, deslizar, baraja, nieve };
 })();
