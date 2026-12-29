@@ -1,0 +1,47 @@
+.portada{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:linear-gradient(#0a1422 0,#12263d 52%,#28455a 100%);isolation:isolate}
+.portada>canvas,#guirnalda{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#nieve{z-index:3}#guirnalda{z-index:2;overflow:visible}
+.portada::after{content:"";position:absolute;inset:auto 0 0;height:5svh;background:#0a1726;z-index:0}
+.luna{position:absolute;right:11%;top:31%;width:clamp(44px,5vw,76px);aspect-ratio:1;border-radius:50%;background:#f1ead9;box-shadow:inset -10px -6px 0 #ddd2ba,0 0 60px 12px rgb(241 234 217/.16)}
+.orilla{position:absolute;bottom:0;z-index:1;width:min(50vw,96svh);overflow:hidden}
+.orilla svg{width:100%;height:auto}.orilla-ale{left:0}.orilla-lex{right:0}
+.portada .v,.portada .v0{fill:#22384f}.portada .v{transition:fill .9s var(--d,0s)}.portada .ale,.portada .lex{transition-delay:0s}
+.hueco{transition:opacity 1.2s}
+.abierto .portada .v,.abriendo .portada .lex,.abrazo-dado .portada .v{fill:var(--luz)}.abierto .hueco{opacity:.22!important}
+.abriendo .portada .ale{fill:var(--luz);transition-delay:3s}
+.humo{animation:humo 7s ease-in-out infinite alternate}@keyframes humo{to{transform:translate(8px,-6px)}}
+#guirnalda .cable{fill:none;stroke:#3f566d;stroke-width:1.6}
+.bb .casq{fill:#35495e}.bb .vid{fill:#2a4058;stroke:#5b748c;stroke-width:.8}.bb .halo{opacity:0}
+.bb .vid,.bb .halo{transition:fill .35s,opacity .7s}
+.abriendo .bb:not(.tarde) .vid,.abriendo .bb:not(.tarde) .halo{transition-delay:calc(.4s + var(--d,0s))}
+.abriendo .bb:not(.tarde) .vid,.abierto .bb .vid{fill:var(--luz-p);stroke:var(--luz)}.abriendo .bb:not(.tarde) .halo,.abierto .bb .halo{opacity:1}
+.portada-texto{position:absolute;z-index:4;left:0;right:0;top:clamp(64px,12svh,130px);padding:0 24px;text-align:center}
+.portada h1{font-size:clamp(2.9rem,7.1vw,7rem);line-height:.98;letter-spacing:-.025em;max-width:13em;margin:0 auto}
+.portada h1:focus-visible{outline:0}
+.portada-texto p{text-wrap:balance;max-width:34em;margin:20px auto 0;font-size:clamp(1.05rem,1.5vw,1.25rem);color:#dbe6ee}
+.despues{display:none}.abierto .antes{display:none}.abierto h1 .despues{display:block}.abierto p.despues{display:block}.abierto .portada-pie.despues{display:flex}
+.abierto:not(.ya) h1 .despues{animation:aparece 1.2s var(--sale)}.abierto:not(.ya) p.despues,.abierto:not(.ya) .portada-pie{animation:aparece 1s .5s var(--sale) backwards}
+@keyframes aparece{from{opacity:0;filter:blur(8px);transform:translateY(10px)}}
+.abriendo h1,.abriendo .portada-texto p{text-wrap:balance;opacity:0;transition:opacity .9s 1.9s}
+/* La etiqueta cuelga del cable, en el punto medio entre las dos orillas */
+.etiqueta{position:absolute;z-index:5;left:50%;top:50svh;transform-origin:50% 0;translate:-50% 0;animation:mece 5.5s ease-in-out infinite alternate}
+@keyframes mece{from{rotate:-1.6deg}to{rotate:1.6deg}}
+.etiqueta::before{content:"";position:absolute;left:50%;top:0;height:58px;border-left:2px solid #c9b48c}
+.etiqueta-papel{position:relative;margin-top:34px;width:260px;padding:54px 24px 18px;text-align:center;background:var(--papel);color:var(--tinta);clip-path:polygon(22% 0,78% 0,100% 13%,100% 100%,0 100%,0 13%)}
+.etiqueta-papel::before{content:"";position:absolute;left:50%;top:15px;width:17px;height:17px;margin-left:-8.5px;border-radius:50%;background:#14283d;box-shadow:0 0 0 4px #d8c49c}
+.etiqueta .para{font:500 2.7rem/1 var(--serif);margin:0}.etiqueta .de{margin:8px 0 16px;line-height:1.35;color:#5d4f45}
+.etiqueta .btn{width:100%;background:var(--teja);border-color:var(--teja);color:#fff4e2}.etiqueta .btn:hover{background:#93353a}.etiqueta :focus-visible{outline-color:#1c3550;outline-offset:-5px}
+.con-musica{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:6px;font-size:.95rem;cursor:pointer}.con-musica input{width:19px;height:19px;accent-color:var(--teja)}
+.abriendo .etiqueta{animation:cae 1s .15s cubic-bezier(.5,0,.9,.4) forwards}@keyframes cae{20%{rotate:4deg}to{rotate:-14deg;translate:-50% 75svh;opacity:0}}
+.abierto .etiqueta{display:none}
+.portada-pie{position:absolute;z-index:4;left:0;right:0;bottom:clamp(26px,7svh,76px);justify-content:center;align-items:center;gap:8px 28px;flex-wrap:wrap}
+.portada-pie .btn{min-width:170px;box-shadow:0 6px 30px rgb(0 0 0/.45)}.portada-pie .enlace{background:rgb(11 22 36/.86);padding:11px 18px;border-radius:4px}
+.saltar-intro{position:absolute;z-index:6;right:24px;bottom:18px;padding:8px 16px;background:rgb(11 22 36/.8);border-radius:4px}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  .orilla{width:56vw;-webkit-mask:linear-gradient(90deg,#000 82%,transparent);mask:linear-gradient(90deg,#000 82%,transparent)}.orilla-lex{-webkit-mask:linear-gradient(-90deg,#000 82%,transparent);mask:linear-gradient(-90deg,#000 82%,transparent)}
+  .orilla svg{width:min(112vw,72svh)}.orilla-lex svg{float:right}
+  .etiqueta{top:36svh}.portada-texto{top:clamp(64px,11svh,120px)}.luna{right:24%;top:47%}.portada h1{max-width:9em}
+}
+@media(max-height:640px) and (orientation:landscape){.portada{min-height:560px}.portada-texto{top:36px}.portada h1{font-size:2.8rem}.etiqueta{top:200px}}
+.etiqueta:hover,.etiqueta:focus-within{animation-play-state:paused}.abriendo .etiqueta{animation-play-state:running!important}
+@media(max-height:830px) and (min-width:761px){.etiqueta-papel{padding:46px 22px 10px;width:246px}.etiqueta .para{font-size:2.3rem}.etiqueta .de{margin:4px 0 12px}}

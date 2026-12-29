@@ -1,647 +1,207 @@
 <!doctype html>
-<html lang="es"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#07080f">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seis inviernos, una amistad</title>
-<meta name="description" content="Un regalo de Navidad de Lex para Ale.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z' fill='%23d9c3ff'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Un regalo de Navidad de Lex para Ale, de Cataluña a Cáceres.">
+<!-- Es un regalo con mensajes privados: a propósito, no aparece en buscadores. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1624">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Para Ale">
+<meta property="og:description" content="He preparado algo para ti, miniña.">
+<meta property="og:image" content="https://l3xssj.github.io/xmas.github.io/assets/icons/compartir.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/bombilla.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/bombilla-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/bombilla-180.png">
+<link rel="preload" href="assets/fonts/ibarra.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2026121803">
-<noscript><style>.cerrado main>section:not(#c1){display:flex!important}#abrir{display:none}</style></noscript>
-</head><body class="cerrado">
-<canvas id="cielo" aria-hidden="true"></canvas><div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="flash" aria-hidden="true"></div>
-<div id="progreso" class="progreso" aria-hidden="true"><i></i></div>
-<button id="btn-indice" class="btn-indice" type="button" aria-expanded="false" aria-controls="indice"><span aria-hidden="true">☰</span> Capítulos</button>
-<div id="indice" class="indice" hidden><div class="indice-cabecera"><p class="antetitulo">Índice del regalo</p><button id="cerrar-indice" class="cerrar-logros" type="button" aria-label="Cerrar índice">×</button></div><nav id="nav" aria-label="Capítulos"></nav></div>
-<aside id="musica" class="musica" aria-label="Música de fondo" hidden>
-<div id="yt-wrap" class="yt-wrap"><div id="yt-player" class="yt-player" aria-label="Reproductor de YouTube"></div></div>
-<div class="musica-controles">
-<span class="disco" aria-hidden="true"></span>
-<button id="play-music" type="button" aria-label="Pausar música" title="Pausar o reanudar">Ⅱ</button>
-<button id="mute-music" type="button" aria-label="Silenciar música" title="Silenciar o activar sonido">♫</button>
-<span id="music-status" class="sr-only" aria-live="polite"></span>
-<label class="sr-only" for="volumen">Volumen de la música</label><input id="volumen" type="range" min="0" max="100" value="35" aria-label="Volumen de la música">
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/portada.css?v=1">
+<link rel="stylesheet" href="css/capitulos.css?v=1">
+<link rel="stylesheet" href="css/pueblo.css?v=1">
+<link rel="stylesheet" href="css/final.css?v=1">
+<noscript><style>body.cerrado main,body.cerrado .hilo{display:block!important}.con-js{display:none!important}</style></noscript>
+</head>
+<body class="cerrado">
+<a class="salto" href="#historia">Saltar al contenido</a>
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false"><defs>
+<path id="sil-es" d="M208.7,345.8L214.7,337.6L210.2,329.6L214.7,310.8L214.4,290.8L206.6,277.2L214.9,276.9L226.6,258.3L240.2,254.0L258.6,229.8L251.2,221.7L234.6,219.0L237.3,202.0L235.4,195.7L225.3,196.3L206.3,192.1L192.8,191.7L191.7,199.9L175.9,205.8L174.5,200.5L163.4,203.0L157.7,195.9L136.7,201.9L126.4,202.4L123.3,193.6L132.7,184.7L125.8,172.0L116.5,177.9L103.7,177.6L79.2,195.1L78.6,173.1L96.5,158.1L86.8,161.3L87.1,154.2L96.6,145.8L84.2,148.9L88.6,126.2L72.4,133.0L73.6,118.9L82.4,111.4L65.8,110.2L68.0,100.7L56.8,98.5L58.1,87.5L66.5,74.7L82.1,72.5L78.9,68.0L90.2,63.7L97.3,67.7L109.5,65.9L124.6,58.8L130.6,66.0L131.8,57.1L123.5,51.7L128.3,45.1L152.7,27.3L154.7,33.7L168.4,27.2L171.2,36.7L175.1,31.9L187.9,37.7L191.8,44.9L208.7,50.0L279.0,49.2L286.9,42.4L299.4,53.1L314.8,52.3L327.6,59.9L345.9,61.5L373.5,67.9L388.9,68.4L419.7,59.0L424.8,62.2L433.8,57.4L445.2,66.5L462.9,71.8L476.5,64.3L489.2,62.3L508.5,73.1L527.2,77.1L544.3,72.4L552.3,67.2L556.6,76.0L577.4,77.4L579.8,81.3L574.0,94.0L582.2,93.8L609.1,105.5L621.9,104.0L623.5,108.2L637.0,119.4L651.2,113.7L672.5,127.7L683.9,122.5L692.1,128.0L716.2,125.4L718.7,109.8L733.8,115.6L745.6,116.6L749.7,122.1L762.3,120.4L770.8,139.0L776.7,145.6L783.7,139.7L801.9,142.1L808.0,151.5L823.5,142.2L837.1,147.5L851.9,149.1L850.3,145.0L864.2,136.9L875.5,135.5L884.3,145.1L894.5,148.3L885.4,153.8L883.1,165.9L889.2,171.0L890.1,187.2L880.2,198.0L862.6,211.3L829.9,230.4L822.3,245.3L765.8,264.2L757.9,271.1L745.1,273.2L726.8,295.7L739.0,301.4L730.6,310.2L720.8,312.0L715.4,321.3L708.2,336.5L681.9,377.4L674.2,386.9L661.1,415.6L660.8,424.0L669.4,443.8L670.4,453.5L684.3,471.2L700.0,477.3L700.1,483.8L676.4,502.3L660.9,511.1L651.7,522.1L652.0,533.2L645.0,535.7L642.5,553.0L635.2,565.8L628.6,577.7L640.3,584.9L624.7,592.5L619.6,588.7L607.2,594.2L595.7,592.4L574.2,609.9L562.5,623.3L555.9,648.8L539.6,668.6L534.8,669.7L525.5,659.6L508.0,661.4L501.6,672.0L493.8,673.8L477.9,668.7L458.6,667.3L446.0,672.7L432.9,668.4L407.0,669.9L399.2,667.8L375.2,669.9L357.4,689.1L341.7,688.9L318.2,696.9L306.0,720.3L305.0,720.4L299.1,727.6L286.2,732.8L272.5,726.4L264.1,716.5L255.4,716.5L242.5,697.0L242.7,681.1L233.2,676.6L227.2,665.3L233.2,661.4L223.3,644.6L208.6,633.5L187.5,622.3L159.1,622.6L156.3,595.0L152.4,588.9L160.3,571.0L167.9,565.5L172.6,551.4L191.3,548.0L196.9,531.5L185.8,534.5L170.6,509.6L176.3,493.2L175.6,484.1L192.1,470.9L198.3,458.0L196.5,452.1L185.1,449.8L174.3,428.3L176.0,418.0L162.2,405.3L160.1,398.2L174.1,401.2L196.2,399.5L198.5,387.0L204.5,381.7L207.1,370.6L196.9,353.1ZM784.7,465.2L784.7,470.5L770.8,465.4L780.3,448.8L792.1,444.2L798.5,451.2ZM863.9,400.9L859.3,409.4L846.7,396.8L861.9,385.9L872.1,374.7L886.0,365.8L897.6,363.9L901.0,378.4L908.2,381.4L914.2,375.6L922.1,378.9L922.6,387.0L912.6,401.8L908.6,415.0L897.1,424.2L890.6,416.2L878.3,416.7L874.8,404.1ZM969.6,365.1L955.2,358.7L946.0,360.9L945.1,349.4L968.7,346.7L980,362.1L977.9,368.6ZM85.9,189.1L92.7,183.3L99.2,179.6L102.7,178.4L117.4,175.1L121.1,173.3L124.7,173.8L125.3,175.7L127.0,179.7L129.3,182.5L129.7,184.4L123.7,192.4L122.8,195.2L125.4,200.7L125.8,202.3L127.3,203.0L131.1,203L138.3,199.9L143.1,197.3L144.7,198.5L158.5,197.6L161.6,199.0L163.7,200.7L170.4,202.8L177.7,203.5L186.7,201.0L191.0,198.4L191.8,195.4L192.1,193.1L193.4,191.6L195.4,190.9L198.7,192.4L203.2,193.9L214.1,194.7L216.3,193.3L220.2,193.9L224.9,196.2L230.8,195.7L233.6,198.4L234.7,201.9L234.6,209.6L234.1,217.3L235.0,220.3L238.9,221.0L245.2,221.2L250.7,223.4L254.9,227.2L256.3,231.0L256.9,233.5L254.7,235.0L251.4,240.4L243.6,247.4L232.4,253.4L223.6,261.1L217.4,270.6L210.1,274.4L207.8,276.5L206.8,279.1L211.2,291.1L212.4,300.2L213.2,311.3L212.1,314.4L211.4,326.8L210.0,330.3L210.2,333.2L212.0,336.4L212.6,339.4L209.0,343.2L202.7,347.3L198.1,351.0L196.7,354.6L196.8,357.0L204.2,364.9L205.6,368.1L204.3,375.7L199.4,388.1L194.8,395.6L194.1,396.3L189.0,398.2L165.8,397.3L159.9,398.8L160.6,400.4L165.7,410.3L171.2,415.8L173.2,417.1L174.7,428.6L183.2,447.3L192.2,450.2L195.3,454.8L194.3,461.2L191.2,468.3L185.4,475.3L178.6,480.0L174.1,484.8L173.6,490.8L171.7,498.1L169.5,503.9L168.8,508.0L184.6,533.5L193.8,532.7L195.0,533.3L193.0,539.2L189.9,546.0L186.3,547.3L178.3,549.0L170.2,557.7L163.6,568.3L158.8,573.4L153.9,586.0L154.1,591.5L155.8,600.2L159.2,623.0L153.0,623.6L127.7,637.2L120.2,636.8L106.2,629.7L81.5,626.2L73.3,623.8L63.0,627.5L55.2,626.9L48.4,632.0L44.1,630.1L50.0,618.4L59.4,595.1L60.0,580.5L62.6,568.0L61.3,555.3L57.7,547.3L64.2,527.3L64.3,516.8L60.3,503.3L75.1,506.3L70.6,500.7L66.2,497.3L61.9,497.6L58.1,497.3L45.1,501.6L38.7,502.8L36.7,501.7L38.0,493.7L35.3,482.8L40.6,480.3L46.7,479.9L52.0,475.7L55.4,470.7L54.2,461.7L59.2,453.4L69.7,446.8L64.4,447.6L58.1,451.8L47.5,467.4L43.9,475.5L35.4,477.6L28.0,478.6L24.5,477.4L20.1,475.1L20,469.0L20.8,464.1L24.5,454.7L26.4,441.0L31.7,429.1L31.4,425.8L30.5,420.8L34.8,416.4L39.8,413.6L47.4,403.4L59.0,379.0L72.3,353.2L71.5,349.8L69.1,347.3L70.5,340.2L79.3,309.3L82.2,305.4L86.0,296.4L87.6,281.7L89.4,271.6L89.4,266.5L88.8,260.3L85.1,248.3L82.2,223.2L82.2,214.9L86.0,211.0L80.0,210.1L77.7,204.4L78.5,198.5Z" fill="#cbb38a"/>
+<radialGradient id="luzlamp"><stop offset="0" stop-color="#ffe3ad" stop-opacity=".45"/><stop offset="1" stop-color="#ffe3ad" stop-opacity="0"/></radialGradient>
+<radialGradient id="brillo"><stop offset="0" stop-color="#ffdf9e" stop-opacity=".9"/><stop offset=".25" stop-color="#f6bd60" stop-opacity=".42"/><stop offset="1" stop-color="#f6bd60" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
+<header class="hilo" id="hilo">
+<nav aria-label="Capítulos"><svg class="hilo-cable" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 26 100 2" vector-effect="non-scaling-stroke"/></svg><ol><li><a href="#historia"><i class="bombilla" aria-hidden="true"></i><span>Empezó en 2020</span></a></li><li><a href="#distancia"><i class="bombilla" aria-hidden="true"></i><span>Entre Cataluña y Cáceres</span></a></li><li><a href="#recuerdos"><i class="bombilla" aria-hidden="true"></i><span>Lo que hemos guardado</span></a></li><li><a href="#cosas"><i class="bombilla" aria-hidden="true"></i><span>Nuestras cosas</span></a></li><li><a href="#musica"><i class="bombilla" aria-hidden="true"></i><span>Nuestra música</span></a></li><li><a href="#pueblo"><i class="bombilla" aria-hidden="true"></i><span>El pueblo</span></a></li><li><a href="#para-ti"><i class="bombilla" aria-hidden="true"></i><span>Para ti</span></a></li><li><a href="#queda"><i class="bombilla" aria-hidden="true"></i><span>Lo que nos queda</span></a></li><li><a href="#carta"><i class="bombilla" aria-hidden="true"></i><span>La carta</span></a></li><li><a href="#ultima"><i class="bombilla" aria-hidden="true"></i><span>La última luz</span></a></li></ol></nav>
+<button type="button" class="btn-indice" id="abrir-indice"><span id="cap-actual">Índice</span></button>
+</header>
+
+<section id="portada" class="portada" aria-labelledby="titulo">
+<canvas id="nieve" aria-hidden="true"></canvas>
+<div class="luna" aria-hidden="true"></div>
+<div class="orilla orilla-ale" aria-hidden="true"><svg viewBox="0 0 900 620" aria-hidden="true" focusable="false" class="pueblo-ale" preserveAspectRatio="xMinYMax meet"><path d="M0 620V400Q120 350 260 372T520 340T760 392T900 430V620z" fill="#13293f" opacity=".7"/><rect x="648" y="250" width="50" height="220" fill="#13293f"/><path d="M644 250L673 216L702 250z" fill="#13293f"/><path d="M665 305V283a8 8 0 0 1 16 0V305z" class="v"/><rect x="671" y="205" width="3" height="14" fill="#13293f"/><rect x="666" y="209" width="13" height="3" fill="#13293f"/><path d="M644 250L673 213L702 250L694 252Q688 239.76 684 234Q679 228.52 673 219Q667 228.52 662 234Q658 239.76 652 252z" fill="#c9d9e6" opacity=".8"/><rect x="742" y="250" width="50" height="220" fill="#13293f"/><path d="M738 250L767 216L796 250z" fill="#13293f"/><path d="M759 305V283a8 8 0 0 1 16 0V305z" class="v"/><rect x="765" y="205" width="3" height="14" fill="#13293f"/><rect x="760" y="209" width="13" height="3" fill="#13293f"/><path d="M738 250L767 213L796 250L788 252Q782 239.76 778 234Q773 228.52 767 219Q761 228.52 756 234Q752 239.76 746 252z" fill="#c9d9e6" opacity=".8"/><rect x="690" y="300" width="60" height="180" fill="#13293f"/><rect x="372" y="262" width="140" height="360" fill="#13293f"/><path d="M372 262h140v-14h-52v-46q-18-20-36 0v46h-52z" fill="#13293f"/><path d="M434 236V220a8 8 0 0 1 16 0V236z" class="v0"/><path d="M426 198q16-10 34 0l5-8q-22-7-44 0z" fill="#3a3126"/><path d="M438 188l2-16M446 188l1-16" fill="none" stroke="#d58a62" stroke-width="1.6"/><path d="M428 170q6-12 22-9l8-15q1-7 7-6 4 1 4 5l-6 4-4 14q-3 12-17 13-8 0-14-6z" fill="#e4e9ec"/><path d="M468 143l17 5-17 0z" fill="#d58a62"/><path d="M428 170q10-7 20-3-6 8-14 8z" fill="#0a1420"/><path class="ciguenas" d="M556 596V96h8.9v11h8.9v-11h8.9v11h8.9v-11h8.9v11h8.9v-11h8.9V596z" fill="#0f2134"/><path d="M555.0 93h10.9v4h-10.9zM572.7 93h10.9v4h-10.9zM590.4 93h10.9v4h-10.9zM608.1 93h10.9v4h-10.9z" fill="#c9d9e6" opacity=".75"/><rect x="552" y="132" width="70" height="5" fill="#0a1624" opacity=".6"/><path d="M580 184V166.5a6.5 6.5 0 0 1 13 0V184z" class="v"/><path d="M580 259V241.5a6.5 6.5 0 0 1 13 0V259z" class="v0"/><path d="M580 342V326.5a6.5 6.5 0 0 1 13 0V342z" class="v"/><path d="M40 630V300h10.9v10h10.9v-10h10.9v10h10.9v-10h10.9v10h10.9v-10h10.9v10h10.9v-10h10.9v10h10.9v-10h10.9V630z" fill="#0f2134"/><path d="M39.0 297h12.9v4h-12.9zM60.8 297h12.9v4h-12.9zM82.6 297h12.9v4h-12.9zM104.5 297h12.9v4h-12.9zM126.3 297h12.9v4h-12.9zM148.1 297h12.9v4h-12.9z" fill="#c9d9e6" opacity=".75"/><rect x="66" y="345" width="14" height="20" rx="1" class="v"/><rect x="112" y="345" width="14" height="20" rx="1" class="v"/><rect x="112" y="401" width="14" height="20" rx="1" class="v"/><rect x="66" y="457" width="14" height="20" rx="1" class="v"/><rect x="112" y="457" width="14" height="20" rx="1" class="v"/><path d="M176 626V186h13.3v14h13.3v-14h13.3v14h13.3v-14h13.3v14h13.3v-14h13.3v14h13.3v-14h13.3v14h13.3v-14h13.3V626z" fill="#0a1624"/><path d="M175.0 182h15.3v5h-15.3zM201.5 182h15.3v5h-15.3zM228.1 182h15.3v5h-15.3zM254.6 182h15.3v5h-15.3zM281.2 182h15.3v5h-15.3zM307.7 182h15.3v5h-15.3z" fill="#c9d9e6" opacity=".75"/><path d="M176 226h146v6H176z" fill="#16293e"/><path d="M236 306V275a13 13 0 0 1 26 0V306z" class="v ale"/><path d="M226 308h46v5h-46zM230 313v14M238 313v14M246 313v14M254 313v14M262 313v14M268 313v14M226 327h46" fill="none" stroke="#2c455d" stroke-width="2.5"/><path d="M200 382V366a6 6 0 0 1 12 0V382z" class="v"/><path d="M286 382V366a6 6 0 0 1 12 0V382z" class="v0"/><path d="M322 620V404h12v-12h14v12h14v-12h14v12h14v-12h14v12h14v-12h14v12h14v-12h14v12h14v-12h14v12h14v-12h14v12h10V620h-34V520q-6-62-76-64-66 4-72 66v98z" fill="#0a1624"/><path d="M396 442v-34h34v34q-17 12-34 0z" fill="#16293e"/><path d="M413 412l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#f6bd60" class="v"/><path d="M344 620V520q6-62 72-66 70 2 76 64v102z" fill="#f6bd60" opacity=".0" class="hueco"/><rect x="0" y="452" width="96" height="168" fill="#0a1624"/><path d="M-6 452L48 418L102 452z" fill="#0a1624"/><path d="M-6 452L48 412L102 452L94 454Q76.8 441.76 69.12 436Q59.52 430.52 48 421Q36.48 430.52 26.88 436Q19.2 441.76 2 454z" fill="#c9d9e6" opacity=".8"/><rect x="16" y="470" width="15" height="20" rx="1" class="v"/><rect x="66" y="470" width="15" height="20" rx="1" class="v"/><rect x="16" y="512" width="15" height="20" rx="1" class="v"/><rect x="66" y="512" width="15" height="20" rx="1" class="v"/><rect x="92" y="500" width="100" height="120" fill="#071220"/><path d="M86 500L142 470L198 500z" fill="#071220"/><path d="M86 500L142 464L198 500L190 502Q172 491.2 164 486Q154 481.4 142 473Q130 481.4 120 486Q112 491.2 94 502z" fill="#c9d9e6" opacity=".8"/><rect x="162" y="518" width="15" height="20" rx="1" class="v"/><rect x="520" y="470" width="112" height="150" fill="#0a1624"/><path d="M514 470L576 432L638 470z" fill="#0a1624"/><path d="M514 470L576 426L638 470L630 472Q609.6 458.32 600.64 452Q589.44 445.64 576 435Q562.56 445.64 551.36 452Q542.4 458.32 522 472z" fill="#c9d9e6" opacity=".8"/><rect x="536" y="488" width="15" height="20" rx="1" class="v"/><rect x="536" y="530" width="15" height="20" rx="1" class="v"/><rect x="602" y="530" width="15" height="20" rx="1" class="v"/><rect x="626" y="506" width="92" height="114" fill="#071220"/><path d="M620 506L672 474L724 506z" fill="#071220"/><path d="M620 506L672 468L724 506L716 508Q699.6 496.48 692.24 491Q683.04 485.96 672 477Q660.96 485.96 651.76 491Q644.4 496.48 628 508z" fill="#c9d9e6" opacity=".8"/><rect x="642" y="524" width="15" height="20" rx="1" class="v"/><rect x="688" y="524" width="15" height="20" rx="1" class="v"/><rect x="712" y="476" width="108" height="144" fill="#0a1624"/><path d="M706 476L766 436L826 476z" fill="#0a1624"/><path d="M706 476L766 430L826 476L818 478Q798.4 463.6 789.76 457Q778.96 450.2 766 439Q753.04 450.2 742.24 457Q733.6 463.6 714 478z" fill="#c9d9e6" opacity=".8"/><rect x="790" y="494" width="15" height="20" rx="1" class="v"/><rect x="728" y="536" width="15" height="20" rx="1" class="v"/><rect x="790" y="536" width="15" height="20" rx="1" class="v"/><rect x="812" y="528" width="96" height="92" fill="#071220"/><path d="M806 528L860 498L914 528z" fill="#071220"/><path d="M806 528L860 492L914 528L906 530Q888.8 519.2 881.12 514Q871.52 509.4 860 501Q848.48 509.4 838.88 514Q831.2 519.2 814 530z" fill="#c9d9e6" opacity=".8"/><rect x="878" y="546" width="15" height="20" rx="1" class="v"/><rect x="560" y="424" width="14" height="30" fill="#0a1624"/><rect x="557" y="420" width="20" height="5" fill="#c9d9e6" opacity=".7"/><path d="M0 620v-20q90-22 210-8t250-4 220 6 220-4v30z" fill="#0a1726"/><path d="M0 602q90-22 210-8t250-4 220 6 220-4v8q-110-8-220 4t-220-4-250 4T0 612z" fill="#c9d9e6" opacity=".35"/></svg></div>
+<div class="orilla orilla-lex" aria-hidden="true"><svg viewBox="0 0 900 620" aria-hidden="true" focusable="false" class="pueblo-lex" preserveAspectRatio="xMaxYMax meet"><path d="M0 620V430Q70 440 130 500V620z" fill="#13293f" opacity=".7"/><g opacity=".9"><path d="M40 620V470L42 404Q43 378 58 374Q77 378 78 408L81 438L83 360Q84 334 101 330Q121 334 122 364L125 394L127 355Q128 329 148 325Q171 329 174 359L177 389L179 265Q180 239 192 235Q207 239 208 269L211 299L213 293Q214 267 229 263Q248 267 249 297L252 327L254 252Q255 226 280 222Q308 226 311 256L314 286L316 228Q317 202 340 198Q366 202 368 232L371 262L373 248Q374 222 395 218Q418 222 420 252L423 282L425 165Q426 139 447 135Q470 139 472 169L475 199L477 178Q478 152 497 148Q519 152 521 182L524 212L526 257Q527 231 548 227Q571 231 574 261L577 291L579 213Q580 187 601 183Q626 187 629 217L632 247L634 286Q635 260 651 256Q670 260 671 290L674 320L676 264Q677 238 700 234Q727 238 729 268L732 298L734 267Q735 241 757 237Q781 241 784 271L787 301L789 309Q790 283 811 279Q835 283 838 313L841 343L843 370Q844 344 861 340Q881 344 883 374L886 404L888 423Q889 397 907 393Q927 397 929 427L932 457L932 470V620z" fill="#13293f"/></g><path d="M44 393Q46 377 58 373Q76 378 76 396Q64 384 58 392Q50 382 44 393z" fill="#c9d9e6" opacity=".35"/><path d="M85 349Q87 333 101 329Q120 334 120 352Q107 340 101 348Q92 338 85 349z" fill="#c9d9e6" opacity=".35"/><path d="M129 344Q131 328 148 324Q170 329 172 347Q156 335 148 343Q138 333 129 344z" fill="#c9d9e6" opacity=".35"/><path d="M181 254Q183 238 192 234Q207 239 206 257Q197 245 192 253Q185 243 181 254z" fill="#c9d9e6" opacity=".35"/><path d="M215 282Q217 266 229 262Q247 267 247 285Q236 273 229 281Q221 271 215 282z" fill="#c9d9e6" opacity=".35"/><path d="M256 241Q258 225 280 221Q307 226 309 244Q289 232 280 240Q268 230 256 241z" fill="#c9d9e6" opacity=".35"/><path d="M318 217Q320 201 340 197Q365 202 366 220Q349 208 340 216Q328 206 318 217z" fill="#c9d9e6" opacity=".35"/><path d="M375 237Q377 221 395 217Q417 222 418 240Q403 228 395 236Q384 226 375 237z" fill="#c9d9e6" opacity=".35"/><path d="M427 154Q429 138 447 134Q469 139 470 157Q454 145 447 153Q436 143 427 154z" fill="#c9d9e6" opacity=".35"/><path d="M479 167Q481 151 497 147Q518 152 519 170Q504 158 497 166Q487 156 479 167z" fill="#c9d9e6" opacity=".35"/><path d="M528 246Q530 230 548 226Q570 231 572 249Q555 237 548 245Q537 235 528 246z" fill="#c9d9e6" opacity=".35"/><path d="M581 202Q583 186 601 182Q625 187 627 205Q610 193 601 201Q590 191 581 202z" fill="#c9d9e6" opacity=".35"/><path d="M636 275Q638 259 651 255Q669 260 669 278Q657 266 651 274Q642 264 636 275z" fill="#c9d9e6" opacity=".35"/><path d="M678 253Q680 237 700 233Q726 238 727 256Q709 244 700 252Q689 242 678 253z" fill="#c9d9e6" opacity=".35"/><path d="M736 256Q738 240 757 236Q780 241 782 259Q765 247 757 255Q746 245 736 256z" fill="#c9d9e6" opacity=".35"/><path d="M791 298Q793 282 811 278Q834 283 836 301Q819 289 811 297Q800 287 791 298z" fill="#c9d9e6" opacity=".35"/><path d="M845 359Q847 343 861 339Q880 344 881 362Q868 350 861 358Q852 348 845 359z" fill="#c9d9e6" opacity=".35"/><path d="M890 412Q892 396 907 392Q927 397 927 415Q914 403 907 411Q897 401 890 412z" fill="#c9d9e6" opacity=".35"/><path d="M230 620V520L232 481Q233 455 255 451Q280 455 283 485L286 515L288 410Q289 384 306 380Q326 384 327 414L330 444L332 394Q333 368 349 364Q367 368 368 398L371 428L373 399Q374 373 402 369Q434 373 438 403L441 433L443 333Q444 307 468 303Q494 307 497 337L500 367L502 338Q503 312 519 308Q537 312 538 342L541 372L543 329Q544 303 570 299Q599 303 602 333L605 363L607 357Q608 331 634 327Q664 331 667 361L670 391L672 374Q673 348 692 344Q713 348 715 378L718 408L720 337Q721 311 744 307Q770 311 772 341L775 371L777 382Q778 356 802 352Q829 356 832 386L835 416L837 434Q838 408 859 404Q883 408 885 438L888 468L890 502Q891 476 908 472Q928 476 929 506L932 536L932 520V620z" fill="#0f2134"/><path d="M234 472Q236 454 255 450Q279 455 281 475Q265 461 253 471Q244 459 234 472z" fill="#c9d9e6" opacity=".5"/><path d="M290 401Q292 383 306 379Q325 384 325 404Q313 390 305 400Q297 388 290 401z" fill="#c9d9e6" opacity=".5"/><path d="M334 385Q336 367 349 363Q366 368 366 388Q355 374 347 384Q341 372 334 385z" fill="#c9d9e6" opacity=".5"/><path d="M375 390Q377 372 402 368Q433 373 436 393Q414 379 400 389Q388 377 375 390z" fill="#c9d9e6" opacity=".5"/><path d="M445 324Q447 306 468 302Q493 307 495 327Q478 313 466 323Q456 311 445 324z" fill="#c9d9e6" opacity=".5"/><path d="M504 329Q506 311 519 307Q536 312 536 332Q526 318 517 328Q510 316 504 329z" fill="#c9d9e6" opacity=".5"/><path d="M545 320Q547 302 570 298Q598 303 600 323Q581 309 568 319Q557 307 545 320z" fill="#c9d9e6" opacity=".5"/><path d="M609 348Q611 330 634 326Q662 331 665 351Q645 337 633 347Q622 335 609 348z" fill="#c9d9e6" opacity=".5"/><path d="M674 365Q676 347 692 343Q712 348 713 368Q700 354 690 364Q682 352 674 365z" fill="#c9d9e6" opacity=".5"/><path d="M722 328Q724 310 744 306Q768 311 770 331Q754 317 742 327Q732 315 722 328z" fill="#c9d9e6" opacity=".5"/><path d="M779 373Q781 355 802 351Q828 356 830 376Q813 362 801 372Q790 360 779 373z" fill="#c9d9e6" opacity=".5"/><path d="M839 425Q841 407 859 403Q882 408 883 428Q868 414 858 424Q849 412 839 425z" fill="#c9d9e6" opacity=".5"/><path d="M892 493Q894 475 908 471Q927 476 927 496Q915 482 907 492Q899 480 892 493z" fill="#c9d9e6" opacity=".5"/><rect x="196" y="250" width="66" height="350" fill="#0f2134"/><path class="campanar" d="M189 250L229 204L269 250z" fill="#0f2134"/><path d="M189 250L229 200L269 250L261 252Q248.8 235.44 243.52 228Q236.92 219.88 229 207Q221.08 219.88 214.48 228Q209.2 235.44 197 252z" fill="#c9d9e6" opacity=".8"/><path d="M210 296V276.5a6.5 6.5 0 0 1 13 0V296z" class="v"/><path d="M235 296V276.5a6.5 6.5 0 0 1 13 0V296z" class="v"/><path d="M194 306h70" fill="none" stroke="#0a1726" stroke-width="3"/><path d="M210 348V328.5a6.5 6.5 0 0 1 13 0V348z" class="v"/><path d="M235 348V328.5a6.5 6.5 0 0 1 13 0V348z" class="v"/><path d="M194 358h70" fill="none" stroke="#0a1726" stroke-width="3"/><path d="M210 400V380.5a6.5 6.5 0 0 1 13 0V400z" class="v"/><path d="M235 400V380.5a6.5 6.5 0 0 1 13 0V400z" class="v"/><path d="M194 410h70" fill="none" stroke="#0a1726" stroke-width="3"/><rect x="20" y="470" width="104" height="150" fill="#0a1624"/><path d="M14 470L72 436L130 470z" fill="#0a1624"/><path d="M14 470L72 430L130 470L122 472Q103.2 459.76 94.88 454Q84.48 448.52 72 439Q59.52 448.52 49.12 454Q40.8 459.76 22 472z" fill="#c9d9e6" opacity=".8"/><rect x="36" y="488" width="15" height="20" rx="1" class="v"/><rect x="94" y="488" width="15" height="20" rx="1" class="v"/><rect x="36" y="530" width="15" height="20" rx="1" class="v"/><rect x="94" y="530" width="15" height="20" rx="1" class="v"/><rect x="116" y="500" width="96" height="120" fill="#071220"/><path d="M110 500L164 470L218 500z" fill="#071220"/><path d="M110 500L164 464L218 500L210 502Q192.8 491.2 185.12 486Q175.52 481.4 164 473Q152.48 481.4 142.88 486Q135.2 491.2 118 502z" fill="#c9d9e6" opacity=".8"/><rect x="182" y="518" width="15" height="20" rx="1" class="v"/><rect x="262" y="482" width="110" height="138" fill="#0a1624"/><path d="M256 482L317 446L378 482z" fill="#0a1624"/><path d="M256 482L317 440L378 482L370 484Q350 471.04 341.2 465Q330.2 459.08 317 449Q303.8 459.08 292.8 465Q284 471.04 264 484z" fill="#c9d9e6" opacity=".8"/><rect x="278" y="500" width="15" height="20" rx="1" class="v"/><rect x="278" y="542" width="15" height="20" rx="1" class="v"/><rect x="712" y="296" width="24" height="60" fill="#0a1624"/><rect x="708" y="292" width="32" height="6" fill="#c9d9e6" opacity=".75"/><path d="M724 284c-14-20 14-30 2-52s16-30 4-56" fill="none" stroke="#9fb4c6" stroke-width="7" stroke-linecap="round" opacity=".16" class="humo"/><path d="M560 620V392l112-66 112 66v228z" fill="#0a1624"/><path d="M546 400L672 322l126 78-6 8-120-72-120 72z" fill="#071220"/><path d="M546 398L672 315L798 398L790 400Q744 373.36 724.8 362Q700.8 347.72 672 327Q643.2 347.72 619.2 362Q600 373.36 554 400z" fill="#c9d9e6" opacity=".8"/><rect x="646" y="382" width="52" height="58" rx="1" class="v lex"/><path d="M672 382v58M646 410h52" fill="none" stroke="#0a1726" stroke-width="4"/><rect x="588" y="462" width="24" height="34" rx="1" class="v"/><rect x="732" y="462" width="24" height="34" rx="1" class="v"/><rect x="588" y="532" width="24" height="32" rx="1" class="v0"/><path d="M648 620v-70q24-28 48 0v70z" fill="#16293e"/><circle cx="688" cy="590" r="2.5" fill="#f6bd60"/><rect x="784" y="430" width="116" height="190" fill="#0a1624"/><path d="M784 430l116-30v30z" fill="#0a1624"/><path d="M784 430l116-32v9l-116 30z" fill="#c9d9e6" opacity=".6"/><rect x="812" y="458" width="18" height="24" rx="1" class="v"/><rect x="856" y="458" width="18" height="24" rx="1" class="v"/><rect x="812" y="510" width="18" height="24" rx="1" class="v"/><rect x="856" y="510" width="18" height="24" rx="1" class="v"/><rect x="472.3" y="587.2" width="11.4" height="22.8" fill="#0a1420"/><path d="M426.7 591.0Q460.0 572.0 478 530.2Q496.0 572.0 529.3 591.0Q478 600.5 426.7 591.0z" fill="#0c2230"/><path d="M456.5 566.3Q467.7 553.0 478 530.2Q488.3 553.0 499.5 566.3Q485.7 558.7 478 568.2Q467.7 556.8 456.5 566.3z" fill="#c9d9e6" opacity=".55"/><path d="M436.2 553.0Q463.4 534.0 478 492.2Q492.6 534.0 519.8 553.0Q478 562.5 436.2 553.0z" fill="#0c2230"/><path d="M460.4 528.3Q469.6 515.0 478 492.2Q486.4 515.0 495.6 528.3Q484.3 520.7 478 530.2Q469.6 518.8 460.4 528.3z" fill="#c9d9e6" opacity=".55"/><path d="M445.7 515.0Q466.7 496.0 478 454.2Q489.3 496.0 510.3 515.0Q478 524.5 445.7 515.0z" fill="#0c2230"/><path d="M464.4 490.3Q471.5 477.0 478 454.2Q484.5 477.0 491.6 490.3Q482.8 482.7 478 492.2Q471.5 480.8 464.4 490.3z" fill="#c9d9e6" opacity=".55"/><path d="M455.2 477.0Q470.0 458.0 478 416.2Q486.0 458.0 500.8 477.0Q478 486.5 455.2 477.0z" fill="#0c2230"/><path d="M468.4 452.3Q473.4 439.0 478 416.2Q482.6 439.0 487.6 452.3Q481.4 444.7 478 454.2Q473.4 442.8 468.4 452.3z" fill="#c9d9e6" opacity=".55"/><rect x="410.22" y="600.88" width="7.56" height="15.12" fill="#0a1420"/><path d="M380.0 603.4Q402.1 590.8 414 563.1Q425.9 590.8 448.0 603.4Q414 609.7 380.0 603.4z" fill="#0a1c29"/><path d="M399.7 587.0Q407.2 578.2 414 563.1Q420.8 578.2 428.3 587.0Q419.1 582.0 414 588.3Q407.2 580.7 399.7 587.0z" fill="#c9d9e6" opacity=".55"/><path d="M386.3 578.2Q404.3 565.6 414 537.9Q423.7 565.6 441.7 578.2Q414 584.5 386.3 578.2z" fill="#0a1c29"/><path d="M402.4 561.8Q408.5 553.0 414 537.9Q419.5 553.0 425.6 561.8Q418.2 556.8 414 563.1Q408.5 555.5 402.4 561.8z" fill="#c9d9e6" opacity=".55"/><path d="M392.6 553.0Q406.5 540.4 414 512.7Q421.5 540.4 435.4 553.0Q414 559.3 392.6 553.0z" fill="#0a1c29"/><path d="M405.0 536.6Q409.7 527.8 414 512.7Q418.3 527.8 423.0 536.6Q417.2 531.6 414 537.9Q409.7 530.3 405.0 536.6z" fill="#c9d9e6" opacity=".55"/><path d="M398.9 527.8Q408.7 515.2 414 487.5Q419.3 515.2 429.1 527.8Q414 534.1 398.9 527.8z" fill="#0a1c29"/><path d="M407.6 511.4Q411.0 502.6 414 487.5Q417.0 502.6 420.4 511.4Q416.3 506.4 414 512.7Q411.0 505.1 407.6 511.4z" fill="#c9d9e6" opacity=".55"/><rect x="524.7" y="604.8" width="6.6" height="13.2" fill="#0a1420"/><path d="M498.3 607.0Q517.6 596.0 528 571.8Q538.4 596.0 557.7 607.0Q528 612.5 498.3 607.0z" fill="#0a1c29"/><path d="M515.5 592.7Q522.1 585.0 528 571.8Q533.9 585.0 540.5 592.7Q532.5 588.3 528 593.8Q522.1 587.2 515.5 592.7z" fill="#c9d9e6" opacity=".55"/><path d="M503.8 585.0Q519.5 574.0 528 549.8Q536.5 574.0 552.2 585.0Q528 590.5 503.8 585.0z" fill="#0a1c29"/><path d="M517.8 570.7Q523.2 563.0 528 549.8Q532.8 563.0 538.2 570.7Q531.6 566.3 528 571.8Q523.2 565.2 517.8 570.7z" fill="#c9d9e6" opacity=".55"/><path d="M509.3 563.0Q521.5 552.0 528 527.8Q534.5 552.0 546.7 563.0Q528 568.5 509.3 563.0z" fill="#0a1c29"/><path d="M520.1 548.7Q524.3 541.0 528 527.8Q531.7 541.0 535.9 548.7Q530.8 544.3 528 549.8Q524.3 543.2 520.1 548.7z" fill="#c9d9e6" opacity=".55"/><path d="M0 620v-30q100-8 210 4t240-4 230 6 220-10v34z" fill="#0a1726"/><path d="M0 592q100-8 210 4t240-4 230 6 220-10v10q-120-6-220 6t-230-4-240 6T0 600z" fill="#c9d9e6" opacity=".35"/></svg></div>
+<svg id="guirnalda" aria-hidden="true"></svg>
+<div class="portada-texto">
+<h1 id="titulo"><span class="antes">He preparado algo para ti, miniña.</span><span class="despues">Seis inviernos, una amistad</span></h1>
+<p class="despues" id="saludo">Este regalo está hecho solo para ti. Míralo sin prisa, que no se va a ningún sitio.</p>
 </div>
-<p id="musica-aviso" class="musica-aviso" hidden>Toca el vídeo una vez para que empiece a sonar.</p>
-</aside>
-<main>
-<section id="c1" class="hero" data-t="La invitación">
-<div class="intro">
-<div class="regalo3d" aria-hidden="true">
-<div class="halo-regalo"></div>
-<div class="escena3d"><div class="caja">
-<div class="cara frente"></div><div class="cara atras"></div><div class="cara izq"></div><div class="cara der"></div><div class="cara base"></div><div class="cara fondo-interior"></div>
-<div class="tapa"><div class="tc tapa-arriba"></div><div class="tc tapa-frente"></div><div class="tc tapa-atras"></div><div class="tc tapa-izq"></div><div class="tc tapa-der"></div>
-<div class="lazo"><span class="ala ala-izq"></span><span class="ala ala-der"></span><span class="cola cola-izq"></span><span class="cola cola-der"></span><span class="nudo"></span></div></div>
-</div><div class="sombra-regalo"></div></div>
-<div class="haz-luz"></div>
-<div class="chispas-regalo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="etiqueta con-js" id="etiqueta">
+<div class="etiqueta-papel">
+<p class="para">Para Ale</p>
+<p class="de">De Lex<br>Navidad de 2026</p>
+<button type="button" class="btn" id="abrir">Abrir mi regalo</button>
+<label class="con-musica"><input type="checkbox" id="con-musica" checked> con música</label>
 </div>
-<p class="etiqueta-regalo">Para Ale · de Lex · Navidad 2026</p>
-<h1><span>He preparado algo</span> <span>para ti, miniña.</span></h1>
-<p class="sub">Seis años de nosotros, un montón de recuerdos y muchísimas cosas que todavía nos quedan por vivir.</p>
-<button id="abrir" class="btn btn-regalo" type="button">Abrir mi regalo</button>
-<p class="pista-intro">Mejor con el sonido activado ♫</p>
 </div>
-<div class="portada">
-<p class="antetitulo">Un regalo de Lex para Ale · Navidad 2026</p>
-<p class="titulo-portada">Seis inviernos,<br><em>una amistad</em></p>
-<p class="sub">Un pequeño regalo de Navidad de tu bestie a más de 800 kilómetros.</p>
-<p id="portada-navidad" class="portada-navidad" aria-live="polite"></p>
-<div class="cifras-portada" aria-label="Nuestra amistad en cifras">
-<div><strong>2020</strong><span>el año en que empezó</span></div>
-<div><strong id="portada-dias">+2.170</strong><span>días, como mínimo</span></div>
-<div><strong>+800</strong><span>kilómetros</span></div>
-<div><strong id="portada-fotos">35</strong><span>recuerdos guardados</span></div>
+<div class="portada-pie despues">
+<a class="btn" id="empezar" href="#historia">Empezar</a>
+<a class="enlace" id="seguir" href="#historia" hidden>Seguir donde lo dejaste</a>
 </div>
-<div class="acciones-portada"><a class="btn" href="#c2">Empezar el recorrido</a><button id="reabrir" class="btn btn-secundario" type="button">Abrir el regalo otra vez</button></div>
-</div>
+<button type="button" class="enlace saltar-intro" id="saltar-intro" hidden>Saltar</button>
 </section>
-<div class="acto" data-acto="I"><span class="acto-num" aria-hidden="true">I</span><p class="acto-titulo"><span>Acto I</span>Cómo empezó todo</p><p class="acto-lema mano">Un amigo tuyo, un mensaje, y seis inviernos después aquí estamos.</p></div>
-<section id="c2" data-t="Todo empezó en 2020">
-<h2 tabindex="-1">Todo empezó en 2020</h2>
-<p>Ya son seis años de amistad. He marcado cada uno con una luz, porque me hace ilusión ver todo lo que hemos compartido.</p>
-<div class="linea">
-<article class="año"><h3>2020</h3><p>El principio de todo. Un amigo tuyo, Instagram, Discord y los primeros pasos de algo que ninguno de los dos sabía lo importante que iba a ser.</p></article>
-<article class="año"><h3>2021</h3><p>Seguimos construyendo, mensaje a mensaje y partida a partida.</p></article>
-<article class="año"><h3>2022</h3><p>Otro año formando parte de la vida del otro.</p></article>
-<article class="año"><h3>2023</h3><p>Nuestra historia continúa.</p></article>
-<article class="año"><h3>2024</h3><p>Nuevos momentos, y cada vez más cerca aunque los kilómetros sigan ahí.</p></article>
-<article class="año"><h3>2025</h3><p>Seguimos compartiendo nuestra vida a pesar de los kilómetros.</p></article>
-<article class="año"><h3>2026</h3><p>Seis años de amistad y una Navidad que quiero convertir en un recuerdo especial.</p></article>
-<button id="foco" class="foco" type="button" aria-label="Bombilla apagada. Activar sorpresa" aria-pressed="false"></button>
-<p id="secreto" class="sec" aria-live="polite"></p>
-</div><button class="pista-tesoro" data-pista="1" type="button" aria-label="Pista del tesoro encontrada">✦</button></section>
-<section id="c40" data-t="La máquina del tiempo">
-<h2>La máquina del tiempo</h2>
-<p>Elige un año y te llevo hasta allí. Las fechas de los recuerdos son las que se ven en cada captura; de los primeros años no guardé ninguna, así que esos te los cuento con palabras.</p>
-<div class="tiempo">
-<div class="tiempo-pantalla" aria-hidden="true"><span id="tiempo-display">2020</span></div>
-<div id="tiempo-anios" class="tiempo-anios" role="tablist" aria-label="Años de nuestra amistad"></div>
-<div id="tiempo-panel" class="tiempo-panel" role="tabpanel" aria-live="polite"></div>
-</div>
+
+<main id="regalo">
+
+<section class="cap cap-historia" id="historia" data-cap="1" aria-labelledby="h-historia">
+<header class="cap-cab"><h2 id="h-historia">Empezó en 2020 y nadie me avisó</h2>
+<p>Si alguien me hubiera dicho entonces que seis años después estaría preparándote un regalo así, no me lo habría creído. Baja despacio. Cada año enciende su bombilla.</p></header>
+<ol class="anios" id="anios"></ol>
+<div class="anio-fin"><button type="button" class="bombilla-rota" id="bombilla-rota" aria-describedby="rota-txt"><svg viewBox="0 0 40 60" aria-hidden="true"><path d="M14 0h12v14H14z" fill="#2b3f55"/><path d="M20 58C6 46 4 34 6 24q2-10 14-10t14 10c2 10 0 22-14 34z" fill="#1b2d42" stroke="#4d657d" stroke-width="2"/></svg><span class="solo-lector">Una bombilla apagada</span></button>
+<p id="rota-txt" aria-live="polite">¿Y esta?</p></div>
+<button type="button" class="pista" data-pista="1" aria-label="Una estrella escondida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.7 6.6 7.1.5-5.4 4.6 1.7 6.9L12 16.9l-6.1 3.7 1.7-6.9L2.2 9.1l7.1-.5z"/></svg></button>
 </section>
-<section id="c3" data-t="Nuestro pequeño universo">
-<h2>Nuestro pequeño universo</h2>
-<p>He reunido algunas de las cosas que forman parte de nosotros.</p>
-<div id="cons" class="cons"></div>
-<p id="nota" class="nota" aria-live="polite">Elige una estrella y te cuento por qué la he puesto aquí.</p>
-<aside class="nota-adhesiva" aria-hidden="true">Me has caído un poquito bien ✦</aside></section>
-<section id="c4" data-t="Más de 800 kilómetros">
-<h2>Más de 800 kilómetros</h2>
-<svg id="mapa" class="mapa guirnalda" data-g="12" data-r="4.5" viewBox="0 0 400 320" role="img" aria-label="Mapa estilizado de España con una línea de luces entre Cáceres y Cataluña">
-<path class="pais" d="M40 40L150 32 250 48 330 58 352 78 338 112 318 160 296 204 258 250 226 292 168 306 96 284 66 214 52 130Z"/>
-<path data-p class="arco" d="M88 190Q200 30 336 86"/>
-<circle class="n" cx="88" cy="190" r="6"/><circle class="n" cx="336" cy="86" r="6"/>
-<text x="88" y="214">Cáceres</text><text x="336" y="66">Cataluña</text><text class="km" x="205" y="60">más de 800 km</text>
-</svg>
-<p>Nunca nos hemos visto en persona y hemos construido algo precioso. Y aun así, mira cuántas luces caben en medio.</p>
-<p>Puedes escribirme cuando quieras. No necesitas estar bien para hablar conmigo, y no molestas nunca.</p>
-<p>Seis años de historia con alguien a quien todavía no he podido abrazar. Cuando llegue ese día no necesitaré decir mucho, porque ese abrazo ya tendrá detrás seis años.</p>
-<button class="pista-tesoro" data-pista="2" type="button" aria-label="Pista del tesoro encontrada">✦</button></section>
-<figure class="luces"><img src="assets/images/luces.jpg" width="1400" height="735" loading="lazy" alt="Luces cálidas colgadas tras una valla, de noche. Frase en la imagen: La lealtad es una decisión del alma."></figure>
-<section id="c20" data-t="800 km no son suficientes">
-<h2>800 kilómetros no son suficientes para separarnos</h2>
-<p class="sub-seccion">Cáceres y Cataluña están lejos en el mapa, pero nosotros estamos a un solo latido.</p>
-<div class="estrellas-unidas" aria-label="Dos estrellas unidas por un hilo dorado">
-<svg viewBox="0 0 400 130" class="svg-hilo hilo-estrellas" aria-hidden="true">
-<defs>
-<linearGradient id="hilo-oro" x1="0" y1="0" x2="1" y2="0">
-<stop stop-color="#b98439"/><stop offset=".5" stop-color="#ffe2a0"/><stop offset="1" stop-color="#c28a3d"/>
-</linearGradient>
-<filter id="brillo-hilo"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<path id="hilo-grafico" class="hilo-luminoso hilo-path" d="M60 65 Q200 15 340 65" fill="none" stroke="url(#hilo-oro)" stroke-width="3" filter="url(#brillo-hilo)"/>
-<g class="estrella-izq estrella-punto" fill="#ffe2a0" filter="url(#brillo-hilo)"><polygon points="60,45 64,57 76,57 66,65 70,77 60,69 50,77 54,65 44,57 56,57"/></g>
-<g class="estrella-der estrella-punto" fill="#ffe2a0" filter="url(#brillo-hilo)"><polygon points="340,45 344,57 356,57 346,65 350,77 340,69 330,77 334,65 324,57 336,57"/></g>
-<text x="60" y="105" text-anchor="middle" fill="#e6c27a" font-size="12" font-weight="600">Cáceres (Ale)</text>
-<text x="340" y="105" text-anchor="middle" fill="#e6c27a" font-size="12" font-weight="600">Cataluña (Lex)</text>
-<text x="200" y="24" text-anchor="middle" fill="#ffe2a0" font-size="11" font-style="italic">Conexión de amistad: 100%</text>
-</svg>
-</div>
-<div class="parrafos-distancia distancia-textos">
-<p>No sé exactamente cuándo dejaste de ser una amiga de internet para convertirte en familia, pero pasó y me alegro de que pasara.</p>
-<p>A veces me olvido de que no te he visto nunca en persona, porque contigo todo se siente tan natural que los kilómetros no cuentan.</p>
-<p>Hay días que me pillas en un momento raro y tu mensaje es justo lo que necesitaba. Ni siquiera tienes que esforzarte, neni. Te sale solo.</p>
-<p>Ojalá pudiera explicarle a la gente lo que es tener una mejor amiga a 800 kilómetros y que todo funcione igual o mejor que con quien tienes al lado.</p>
-<p>No me importa cuánto tardemos en vernos. Lo que tenemos ya es real, y cuando llegue ese abrazo va a ser el más bonito del mundo.</p>
-</div>
-<button id="btn-pulso-distancia" class="btn btn-secundario" type="button">Hacer brillar la conexión ✦</button>
-<p id="estado-pulso-distancia" class="estado-deseo" aria-live="polite"></p>
-</section>
-<div class="acto" data-acto="II"><span class="acto-num" aria-hidden="true">II</span><p class="acto-titulo"><span>Acto II</span>Lo que hemos guardado</p><p class="acto-lema mano">Capturas con estrella, palabras sueltas y cosas que no quiero olvidar.</p></div>
-<section id="c42" data-t="El álbum de los seis inviernos" class="ancha">
-<h2>El álbum de los seis inviernos</h2>
-<p>Aquí están todas, sin dejarme ninguna: cada captura de esos mensajes que los dos hemos ido guardando con estrella, y al final cuatro polaroids imaginadas de cómo habría sido conocernos de pequeños. Pulsa cualquiera para verla en grande y pasar de una a otra.</p>
-<div id="album-filtros" class="album-filtros" role="group" aria-label="Filtrar el álbum por año"></div>
-<div id="album" class="album" aria-live="polite"></div>
-<p id="album-control" class="album-control"></p>
-</section>
-<section id="c15" data-t="El museo de lo nuestro">
-<h2>El museo de las cosas que no quiero olvidar</h2>
-<p>He montado este pequeño museo con cosas que forman parte de nuestra historia. Pulsa cada objeto y te cuento por qué lo he puesto aquí.</p>
-<div id="museo" class="museo" aria-label="Objetos del museo de nuestra amistad"></div>
-<div id="ficha-museo" class="ficha-museo" role="status" aria-live="polite">Elige un objeto para abrir su ficha.</div>
-<h3 class="sub3">La sala de las capturas</h3>
-<p>Y en esta sala cuelgan todos los mensajes que hemos guardado con estrella. Desliza por la pared y pulsa cualquier cuadro para verlo de cerca.</p>
-<div id="pared-museo" class="pared-museo" tabindex="0" aria-label="Pared del museo con todas las capturas guardadas"></div>
-<aside class="nota-adhesiva" aria-hidden="true">Sigo por aquí, peque ✦</aside></section>
-<section id="c43" data-t="Recuerdos a pantalla completa" class="ancha">
-<h2>La sala de proyección</h2>
-<p>Algunos recuerdos merecen la pantalla entera. Apaga un poco la luz, si puedes, y dale al play.</p>
-<button id="proyector-portada" class="proyector-portada" type="button" aria-label="Ver los recuerdos a pantalla completa">
-<span class="proyector-fondo" aria-hidden="true"></span><span class="proyector-img" aria-hidden="true"></span>
-<span class="proyector-texto"><span class="antetitulo">Sesión especial · 9 recuerdos</span><span class="proyector-titulo">Lo que me dijiste,<br>en grande</span><span class="proyector-play" aria-hidden="true">▶</span></span>
-</button>
-</section>
-<section id="c44" data-t="Un recuerdo al azar">
-<h2>Un recuerdo al azar</h2>
-<p>Pulsa y te saco uno de la caja. No se repite ninguno hasta que hayas visto todos.</p>
-<div class="azar">
-<button id="azar-boton" class="btn" type="button">Sacar un recuerdo</button>
-<figure id="azar-tarjeta" class="azar-tarjeta" hidden><button id="azar-ver" class="azar-foto" type="button" aria-label="Ver este recuerdo en grande"><img id="azar-img" alt=""></button><figcaption><span id="azar-mensaje" class="mano"></span><span id="azar-dato" class="azar-dato"></span></figcaption></figure>
-<p id="azar-progreso" class="estado-deseo" aria-live="polite"></p>
-</div>
-</section>
-<section id="c5" data-t="Las palabras que hemos guardado">
-<h2>Las palabras que los dos hemos querido guardar</h2>
-<p>Me hace muchísima ilusión pensar que los dos hemos terminado guardando palabras del otro. Tú has conservado algunas cosas que te he dicho y yo tengo guardados mensajes tuyos, y uno de ellos significa muchísimo para mí. Puede que para otras personas sean conversaciones antiguas, pero para mí son pequeños recuerdos de lo que somos y de lo que hemos construido durante estos años.</p>
-<h3 class="sub3">Los mensajes míos que guardaste</h3>
-<div class="arch"><figure><img src="assets/images/mensajes-lex.jpg" loading="lazy" alt="Captura de cinco mensajes de Lex que Ale ha destacado, con sus fechas"></figure><div id="deLex" class="arch"></div></div>
-<h3 class="sub3">Los mensajes tuyos que guardé</h3>
-<div class="arch"><figure><img src="assets/images/mensaje-ale.jpg" loading="lazy" alt="Captura del mensaje de Ale del 13/10/2026"></figure>
-<div class="tarj grande"><time>13/10/2026</time><p>ya sabes que no hace falta que hagas nada… sé perfectamente lo que significo para ti al igual que tu significas para mí. Puede llegar a ser frustrante el parecer que es “poco” lo que hacemos el uno por el otro por la distancia, pero en términos de realidad es más de lo que piensas.</p><p>Estás siempre para mí y es algo que te voy a estar agradecida toda la vida… no hace falta que estemos en persona para decirme cuánto me quieres porque lo sé perfectamente. Lo transmites así.</p><p>Yo también te quiero un montón</p></div>
-<p>A veces le doy vueltas a la distancia y pienso que me gustaría hacer más. Este mensaje me recuerda que no todo se mide en kilómetros, ni en horas de llamada, ni en las veces que podamos vernos.</p>
-<h3 class="sub3">Y otros que también guardé</h3>
-<div id="deAle" class="arch"></div></div>
-<aside class="nota-adhesiva" aria-hidden="true">Aquí también hay cariño escondido</aside></section>
-<section id="c11" data-t="Un árbol lleno de recuerdos">
-<h2>Un árbol lleno de recuerdos</h2>
-<p>He dejado unas cuantas luces por aquí. Toca los adornos y te cuento qué me recuerdan.</p>
-<div class="arbol-wrap"><div class="arbol" aria-label="Árbol de Navidad interactivo"><span class="estrella-arbol" aria-hidden="true">✦</span><div class="rama rama1"></div><div class="rama rama2"></div><div class="rama rama3"></div><div class="tronco"></div><button class="adorno" style="--x:50%;--y:31%" type="button" aria-label="Adorno 1">✦</button><button class="adorno" style="--x:36%;--y:48%" type="button" aria-label="Adorno 2">●</button><button class="adorno" style="--x:64%;--y:48%" type="button" aria-label="Adorno 3">❄</button><button class="adorno" style="--x:27%;--y:67%" type="button" aria-label="Adorno 4">●</button><button class="adorno" style="--x:50%;--y:63%" type="button" aria-label="Adorno 5">✧</button><button class="adorno" style="--x:73%;--y:67%" type="button" aria-label="Adorno 6">●</button></div></div>
-<p id="mensaje-arbol" class="nota" aria-live="polite">Pulsa un adorno, miniña.</p>
-<button class="pista-tesoro" data-pista="4" type="button" aria-label="Pista del tesoro encontrada">✦</button></section>
-<div class="acto" data-acto="III"><span class="acto-num" aria-hidden="true">III</span><p class="acto-titulo"><span>Acto III</span>Nuestra banda sonora</p><p class="acto-lema mano">Tú con Quevedo, yo con YSY A.</p></div>
-<section id="c13" data-t="Las canciones que compartimos">
-<p class="antetitulo">Nuestro universo musical · 1</p>
-<h2>Nuestra música</h2>
-<p>Tú con Marina y Alba Reche, yo con YSY A y Duki… y por medio, una playlist que hemos ido compartiendo. Me gusta que también haya un sitio para eso aquí.</p>
-<div class="spotify-card"><div class="spotify-portada" aria-hidden="true"><span>♫</span><span>tú + yo</span></div><div><h3>Nuestra playlist</h3><p>Para escucharla cuando te apetezca, estés donde estés.</p><a class="btn enlace-spotify" href="https://open.spotify.com/playlist/2tiBGuddUG7QdufzGYtGxS" target="_blank" rel="noopener noreferrer">Abrir en Spotify</a></div></div>
-<iframe class="spotify-embed" title="Playlist compartida de Spotify" src="https://open.spotify.com/embed/playlist/2tiBGuddUG7QdufzGYtGxS?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-<button class="pista-tesoro" data-pista="3" type="button" aria-label="Pista del tesoro encontrada">✦</button></section>
-<section id="c45" data-t="Dos mundos, una misma banda sonora" class="ancha wrapped-seccion">
-<div class="aurora" aria-hidden="true"></div>
-<p class="antetitulo">Nuestro universo musical · 2</p>
-<h2>Dos mundos, una misma banda sonora</h2>
-<p class="wrapped-sub">«Puede que no escuchemos lo mismo, pero hay cosas que siempre nos unen».</p>
-<div class="wrapped-grid">
-<article class="wrapped-card" data-persona="lex" aria-labelledby="wr-lex">
-<header><span class="wrapped-quien">Lex</span><h3 id="wr-lex">Mi universo musical</h3></header>
-<div class="wrapped-cuerpo">
-<button class="wrapped-img" type="button" data-wrapped="0" aria-label="Ver el Spotify Wrapped de Lex en grande"><img src="assets/wrapped/lex-wrapped-ysy-a.webp" width="720" height="1280" loading="lazy" alt="Spotify Wrapped de Lex con YSY A en la portada: top de artistas YSY A, Boards of Canada, 883, Duki y Xina Mora; 14.704 minutos de escucha; género top IDM."></button>
-<div class="wrapped-datos">
-<div><h4>Top de artistas</h4><ol><li>YSY A</li><li>Boards of Canada</li><li>883</li><li>Duki</li><li>Xina Mora</li></ol></div>
-<div><h4>Top de canciones</h4><ol><li>L’amour…</li><li>MISS UUU</li><li>POLIPROPILENO</li><li>Spijt Komt Later</li><li>Goodbye, Goodbye</li></ol></div>
-<div class="wrapped-cifra"><h4>Minutos de escucha</h4><strong class="cuenta" data-hasta="14704">14.704</strong></div>
-<div class="wrapped-cifra"><h4>Género top</h4><strong>IDM</strong></div>
-</div></div>
-</article>
-<article class="wrapped-card" data-persona="ale" aria-labelledby="wr-ale">
-<header><span class="wrapped-quien">Ale</span><h3 id="wr-ale">Su universo musical</h3></header>
-<div class="wrapped-cuerpo">
-<button class="wrapped-img" type="button" data-wrapped="1" aria-label="Ver el Spotify Wrapped de Ale en grande"><img src="assets/wrapped/ale-wrapped-quevedo.webp" width="720" height="1280" loading="lazy" alt="Spotify Wrapped de Ale con Quevedo en la portada: top de artistas Quevedo, Lucho RK, mvrk, Chiara Oliver y D.Valentino; 14.884 minutos de escucha; género top Reggaetón."></button>
-<div class="wrapped-datos">
-<div><h4>Top de artistas</h4><ol><li>Quevedo</li><li>Lucho RK</li><li>mvrk</li><li>Chiara Oliver</li><li>D.Valentino</li></ol></div>
-<div><h4>Top de canciones</h4><ol><li>puzzle</li><li>Uh Ma BB</li><li>ALGO VA A PASAR</li><li>ya no hablamos el…</li><li>iloveitiloveitiloveit</li></ol></div>
-<div class="wrapped-cifra"><h4>Minutos de escucha</h4><strong class="cuenta" data-hasta="14884">14.884</strong></div>
-<div class="wrapped-cifra"><h4>Género top</h4><strong>Reggaetón</strong></div>
-</div></div>
-</article>
-</div>
-<div class="comparativa" aria-labelledby="comp-titulo">
-<h3 id="comp-titulo">Minutos escuchados este año</h3>
-<div class="barra-fila"><span class="barra-nombre">Lex</span><div class="barra"><i style="--pct:98.79%"></i></div><span class="barra-num"><span class="cuenta" data-hasta="14704">14.704</span> min</span></div>
-<div class="barra-fila ale"><span class="barra-nombre">Ale</span><div class="barra"><i style="--pct:100%"></i></div><span class="barra-num"><span class="cuenta" data-hasta="14884">14.884</span> min</span></div>
-<p class="diferencia">Diferencia: <strong><span class="cuenta" data-hasta="180">180</span> minutos</strong> a tu favor. Has escuchado 180 minutos más que yo: tres horas justas, más o menos lo que dura una de esas llamadas que empiezan con un «solo cinco minutos». No es una competición, es solo que tu banda sonora ha sonado un poquito más.</p>
-</div>
-<div class="wrapped-mensaje">
-<p>Tú con Quevedo, yo con YSY A. Tú con tus canciones y yo con las mías. A veces parece que vivimos en dos mundos musicales completamente diferentes, pero al final siempre encontramos la manera de compartirlos.</p>
-<p>Y eso también me gusta de nosotros. No necesitamos tener los mismos gustos, escuchar las mismas canciones ni hacer exactamente las mismas cosas para disfrutar de nuestra amistad.</p>
-<p>Quizá algún día podamos escuchar todas estas canciones juntos, sin una pantalla de por medio y sin tener que conformarnos con estar a más de 800 kilómetros.</p>
-<p>De momento, me quedo con nuestras dos bandas sonoras y con todas las canciones que todavía nos quedan por compartir.</p>
-<p>Porque, aunque cada uno tenga su propia playlist, hay una parte de mi vida en la que siempre vas a estar tú.</p>
-</div>
-<button id="proxima-cancion" class="btn btn-wrapped" type="button" aria-expanded="false" aria-controls="proxima-cancion-texto">Nuestra próxima canción juntos</button>
-<p id="proxima-cancion-texto" class="proxima-cancion-texto" hidden>La próxima no la escucharemos cada uno desde su casa. La escucharemos juntos.</p>
-</section>
-<section id="c29" data-t="Nuestra banda sonora">
-<p class="antetitulo">Nuestro universo musical · 3</p>
-<h2>La banda sonora de lo nuestro</h2>
-<p>Tus artistas favoritas y mis mundos urbanos. Pulsa cada canción para leer por qué forma parte de nuestra historia.</p>
-<div class="canciones-grid canciones-lista">
-<button class="cancion-item" type="button" data-cancion="0"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Marina Reche — Por si quieres volver</strong><span class="cancion-artista">Tus favoritas · El deseo de ese abrazo</span></div><div class="cancion-nota" hidden><p>Sé lo mucho que te gusta Marina Reche. Cada vez que suena este tema me acuerdo de nosotros y de las ganas enormes que tengo de que llegue ese día en que nos veamos en persona.</p></div></button>
-<button class="cancion-item" type="button" data-cancion="1"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Alba Reche — Medusa</strong><span class="cancion-artista">Tu recomendación · Voz y sentimiento</span></div><div class="cancion-nota" hidden><p>Me hiciste escucharla tú y me encanta cómo te emocionas cuando me hablas de su música. Me gusta que me acerques a lo que a ti te llena el alma.</p></div></button>
-<button class="cancion-item" type="button" data-cancion="2"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Emilia — Exclusive.mp3</strong><span class="cancion-artista">Energía compartida · Ritmo y sonrisas</span></div><div class="cancion-nota" hidden><p>Cuando suena Emilia es imposible no acordarme de tus momentos de risas y de la alegría que desprendes. Coincidir en temas como este nos saca siempre una sonrisa.</p></div></button>
-<button class="cancion-item" type="button" data-cancion="3"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Duki — Goteo</strong><span class="cancion-artista">El toque de Lex · Partidas nocturnas</span></div><div class="cancion-nota" hidden><p>De mi lado más urbano. Me hace gracia recordarte cómo me aguantas hablando de trap mientras jugamos o charlamos de madrugada.</p></div></button>
-<button class="cancion-item" type="button" data-cancion="4"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>YSY A — Vuelta a la Luna</strong><span class="cancion-artista">Madrugadas en llamada · Pura vibra</span></div><div class="cancion-nota" hidden><p>Otro imprescindible de mi lista. Aunque no sea tu estilo de cabecera, ya es parte de la atmósfera de nuestras noches en Discord.</p></div></button>
-<button class="cancion-item" type="button" data-cancion="6"><span class="cancion-icono">♫</span><div class="cancion-info"><strong>Nuestra Fusión de Spotify</strong><span class="cancion-artista">Blend Ale + Lex · Dos mundos unidos</span></div><div class="cancion-nota" hidden><p>Tú en Cáceres y yo en Cataluña, pero nuestra lista compartida demuestra que los mejores amigos no necesitan escuchar lo mismo para sonar en perfecta armonía.</p></div></button>
-<button class="cancion-item" type="button" data-cancion="7"><span class="cancion-icono">✦</span><div class="cancion-info"><strong>La que todavía no hemos descubierto</strong><span class="cancion-artista">El futuro · La que cantaremos juntos</span></div><div class="cancion-nota" hidden><p>Esta canción todavía no la hemos puesto en bucle. Será la que suene de fondo el día que nos abracemos por primera vez.</p></div></button>
-</div>
-</section>
-<div class="acto" data-acto="IV"><span class="acto-num" aria-hidden="true">IV</span><p class="acto-titulo"><span>Acto IV</span>Un invierno para jugar</p><p class="acto-lema mano">Juegos, sorpresas escondidas y una habitación que no existe.</p></div>
-<section id="c10" data-t="Doce sorpresas para ti">
-<h2>Doce cositas que quería dejarte</h2>
-<p>Las puedes abrir en el orden que quieras. Algunas son pequeñas, pero todas las he preparado pensando en ti.</p>
-<p class="contador-sorpresas" aria-live="polite">Has descubierto <strong id="contador-sorpresas">0</strong> de 12 sorpresas.</p>
-<div id="calendario" class="calendario" aria-label="Doce sorpresas de Navidad"></div>
-<div id="sorpresa-abierta" class="sorpresa-abierta" role="status" aria-live="polite" hidden><button id="cerrar-sorpresa" class="cerrar-sorpresa" type="button" aria-label="Cerrar sorpresa">×</button><span id="sorpresa-numero" class="sorpresa-numero"></span><h3 id="sorpresa-titulo"></h3><p id="sorpresa-texto"></p></div>
-</section>
-<section id="c46" data-t="Nuestra habitación">
-<h2>Nuestra habitación virtual</h2>
-<p>Esta habitación no existe, pero me apetecía tener un sitio donde juntar nuestras cosas. Toca los objetos.</p>
-<div id="habitacion" class="habitacion">
-<div class="hab-pared" aria-hidden="true"></div><div class="hab-suelo" aria-hidden="true"></div>
-<div class="hab-ventana" aria-hidden="true"><i class="hab-luna"></i><i class="hab-nieve"></i></div>
-<div class="hab-guirnalda" aria-hidden="true"></div>
-<div class="hab-estante" aria-hidden="true"></div><div class="hab-mesa" aria-hidden="true"></div>
-<p class="hab-secreto mano" aria-hidden="true">Aunque se apague la luz, aquí sigo.</p>
-</div>
-<div id="hab-nota" class="ficha-museo" role="status" aria-live="polite">Elige un objeto de la habitación.</div>
-</section>
-<section id="c18" data-t="El cine y el taller de invierno">
-<h2>Un pequeño cine y taller de invierno</h2>
-<p>He preparado tres cosas distintas para que elijas: ver una historia, tomar algunas decisiones o diseñar tu propio copo de nieve. No hay un orden ni tienes que completar nada.</p>
-<div class="experiencia-nueva">
-  <article class="panel-experiencia" aria-labelledby="titulo-cine">
-    <h3 id="titulo-cine">Una noche de diciembre</h3>
-    <p>Una pequeña película hecha con luces, nieve y algunos detalles de nuestra historia.</p>
-    <div id="escena-cine" class="escena-cine escena-0" aria-live="polite">
-      <div class="cine-luna" aria-hidden="true"></div><div class="cine-ciudad" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="cine-luces" aria-hidden="true">✦ <span>·</span> ✦</div>
-      <div class="texto-escena"><span id="cine-numero">Escena 1 de 5</span><h4 id="cine-titulo">Una noche de diciembre</h4><p id="cine-texto">La ciudad está tranquila, las ventanas empiezan a encenderse y por aquí también guardo una sorpresa para ti.</p></div>
-    </div>
-    <div class="controles-cine"><button id="cine-reproducir" class="btn" type="button">Ver la película</button><button id="cine-pausar" class="btn btn-secundario" type="button" disabled>Pausar</button><button id="cine-saltar" class="btn btn-secundario" type="button">Saltar escena</button><button id="cine-reiniciar" class="btn btn-secundario" type="button">Volver al principio</button></div>
-    <p id="cine-estado" class="estado-deseo" aria-live="polite">Dura unos segundos y puedes pararla cuando quieras.</p>
-  </article>
-  <article class="panel-experiencia" aria-labelledby="titulo-relato">
-    <h3 id="titulo-relato">Una noche cualquiera de Navidad</h3>
-    <p>Una historia cortita para elegir el camino. Puedes empezar de nuevo y probar otra ruta.</p>
-    <div id="relato" class="relato" aria-live="polite"><span class="relato-capitulo">Una historia interactiva</span><p id="relato-texto">Al salir a dar una vuelta, Ale ve que una hilera de luces navideñas dobla por una calle que no había mirado antes. ¿Qué hace?</p><div id="relato-opciones" class="relato-opciones"></div></div>
-    <button id="relato-reiniciar" class="btn btn-secundario" type="button">Empezar otra vez</button>
-  </article>
-  <article class="panel-experiencia taller-copo" aria-labelledby="titulo-copo">
-    <h3 id="titulo-copo">Diseña un copo de nieve</h3>
-    <p>Prueba combinaciones hasta que salga uno que te guste. Puedes guardarlo aquí o descargarlo como imagen PNG.</p>
-    <div class="copo-herramientas"><label for="copo-brazos">Brazos <output id="copo-brazos-valor">6</output></label><input id="copo-brazos" type="range" min="4" max="12" value="6"><label for="copo-color">Color</label><input id="copo-color" type="color" value="#e6c27a"><label for="copo-detalle">Detalles</label><input id="copo-detalle" type="range" min="1" max="5" value="3"></div>
-    <canvas id="lienzo-copo" class="lienzo-copo" width="600" height="600" role="img" aria-label="Previsualización del copo de nieve diseñado"></canvas>
-    <div class="controles-cine"><button id="guardar-copo" class="btn" type="button">Guardar diseño</button><button id="descargar-copo" class="btn btn-secundario" type="button">Descargar PNG</button></div>
-    <p id="estado-copo" class="estado-deseo" aria-live="polite">Tu diseño se queda en este navegador; no se envía a ningún sitio.</p>
-  </article>
-</div>
-<button class="pista-tesoro" data-pista="5" type="button" aria-label="Pista del tesoro encontrada">✦</button></section>
-<section id="c24" data-t="¿Cuánto nos conocemos?">
-<h2>¿Cuánto nos conocemos?</h2>
-<p>A ver qué tal se te da el test oficial de nuestra amistad. Ocho preguntas sobre lo nuestro, sin trampas, neni.</p>
-<div class="quiz-progreso" aria-hidden="true"><div id="quiz-barra" class="quiz-progreso-barra" style="width:12.5%"></div></div>
-<div id="quiz-container" class="quiz-container">
-<div class="quiz-pregunta activa" data-pregunta="0" data-correcta="1">
-<h3>1. ¿Cómo empezó todo entre nosotros?</h3>
-<div class="quiz-opciones">
-<button class="quiz-opcion" type="button" data-idx="0">Por un torneo de un juego online</button>
-<button class="quiz-opcion" type="button" data-idx="1">Un amigo tuyo nos presentó por Instagram</button>
-<button class="quiz-opcion" type="button" data-idx="2">En un hilo de Twitter por pura casualidad</button>
-</div>
-<div class="quiz-feedback" hidden></div>
-</div>
-<div class="quiz-pregunta" data-pregunta="1" data-correcta="2">
-<h3>2. ¿En qué año comenzó esta aventura?</h3>
-<div class="quiz-opciones">
-<button class="quiz-opcion" type="button" data-idx="0">2019</button>
-<button class="quiz-opcion" type="button" data-idx="1">2021</button>
-<button class="quiz-opcion" type="button" data-idx="2">2020</button>
-</div>
-<div class="quiz-feedback" hidden></div>
-</div>
-<div class="quiz-pregunta" data-pregunta="2" data-correcta="0">
-<h3>3. ¿Cuál se convirtió en nuestra casa para hablar a diario?</h3>
-<div class="quiz-opciones">
-<button class="quiz-opcion" type="button" data-idx="0">Discord</button>
-<button class="quiz-opcion" type="button" data-idx="1">WhatsApp</button>
-<button class="quiz-opcion" type="button" data-idx="2">Telegram</button>
-</div>
-<div class="quiz-feedback" hidden></div>
-</div>
-<div class="quiz-pregunta" data-pregunta="3" data-correcta="2">
-<h3>4. ¿A qué dos juegos le dimos horas y horas al principio?</h3>
-<div class="quiz-opciones">
-<button class="quiz-opcion" type="button" data-idx="0">Minecraft y Among Us</button>
-<button class="quiz-opcion" type="button" data-idx="1">Valorant y League of Legends</button>
-<button class="quiz-opcion" type="button" data-idx="2">Fortnite y Rocket League</button>
-</div>
-<div class="quiz-feedback" hidden></div>
-</div>
-<div class="quiz-pregunta" data-pregunta="4" data-correcta="1">
-<h3>5. ¿Dónde está ubicado tu bestie Lex?</h3>
-<div class="quiz-opciones">
-<button class="quiz-opcion" type="button" data-idx="0">En Madrid</button>
-<button class="quiz-opcion" type="button" data-idx="1">En Cataluña</button>
-<button class="quiz-opcion" type="button" data-idx="2">En Valencia</button>
-</div>
-<div class="quiz-feedback" hidden></div>
-</div>
-<div class="quiz-pregunta" data-pregunta="5" data-correcta="0">
-<h3>6. ¿Y desde qué rincón bonito de España me hablas tú?</h3>
-<div class="quiz-opciones">
-<button class="quiz-opcion" type="button" data-idx="0">Cáceres</button>
-<button class="quiz-opcion" type="button" data-idx="1">Badajoz</button>
-<button class="quiz-opcion" type="button" data-idx="2">Mérida</button>
-</div>
-<div class="quiz-feedback" hidden></div>
-</div>
-<div class="quiz-pregunta" data-pregunta="6" data-correcta="2">
-<h3>7. ¿Qué distancia física hay entre nosotros?</h3>
-<div class="quiz-opciones">
-<button class="quiz-opcion" type="button" data-idx="0">Unos 450 kilómetros</button>
-<button class="quiz-opcion" type="button" data-idx="1">Unos 600 kilómetros</button>
-<button class="quiz-opcion" type="button" data-idx="2">Más de 800 kilómetros</button>
-</div>
-<div class="quiz-feedback" hidden></div>
-</div>
-<div class="quiz-pregunta" data-pregunta="7" data-correcta="1">
-<h3>8. ¿Qué tres palabras me escribiste el 13/10/2026 y me sé de memoria?</h3>
-<div class="quiz-opciones">
-<button class="quiz-opcion" type="button" data-idx="0">«Siempre estaré ahí»</button>
-<button class="quiz-opcion" type="button" data-idx="1">«Lo transmites así»</button>
-<button class="quiz-opcion" type="button" data-idx="2">«Eres el mejor»</button>
-</div>
-<div class="quiz-feedback" hidden></div>
-</div>
-</div>
-<div id="quiz-resultado" class="quiz-resultado" aria-live="polite" hidden></div>
-</section>
-<section id="c25" data-t="Ruleta de sorpresas">
-<h2>Ruleta de sorpresas</h2>
-<p>Haz girar la ruleta cuando no sepas qué necesitas hoy. Cada casilla guarda un mimo diferente.</p>
-<div class="ruleta-wrap">
-<div class="flecha-ruleta" aria-hidden="true"></div>
-<div id="ruleta-wheel" class="ruleta-wheel" aria-label="Ruleta con ocho sorpresas">
-<span class="segmento-ruleta" data-seg="0" style="--rot:0deg">🎄 Regalo</span>
-<span class="segmento-ruleta" data-seg="1" style="--rot:45deg">⭐ Cumplido</span>
-<span class="segmento-ruleta" data-seg="2" style="--rot:90deg">❄️ Abrazo</span>
-<span class="segmento-ruleta" data-seg="3" style="--rot:135deg">🎁 Vale</span>
-<span class="segmento-ruleta" data-seg="4" style="--rot:180deg">✦ Secreto</span>
-<span class="segmento-ruleta" data-seg="5" style="--rot:225deg">🎅 Mimo</span>
-<span class="segmento-ruleta" data-seg="6" style="--rot:270deg">🦌 Risas</span>
-<span class="segmento-ruleta" data-seg="7" style="--rot:315deg">🔔 Canción</span>
-<div class="ruleta-centro">✦</div>
-</div>
-<button id="girar-ruleta" class="btn" type="button">¡Girar la ruleta!</button>
-</div>
-<div id="resultado-ruleta" class="resultado-ruleta" aria-live="polite" hidden></div>
-</section>
-<section id="c26" data-t="Búsqueda del tesoro">
-<h2>Búsqueda del tesoro</h2>
-<p>He escondido 5 estrellas doradas (✦) por otras partes del regalo (en la cronología, el mapa, la música, el árbol y el cine). Al encontrarlas y pulsarlas se iluminarán aquí para desbloquear el cofre final.</p>
-<div id="marcador-pistas" class="marcador-pistas tesoro-panel">
-<div class="pista-indicador indicador-pista" data-pista="1"><span class="pista-num">1</span><span class="pista-estado">🔒</span></div>
-<div class="pista-indicador indicador-pista" data-pista="2"><span class="pista-num">2</span><span class="pista-estado">🔒</span></div>
-<div class="pista-indicador indicador-pista" data-pista="3"><span class="pista-num">3</span><span class="pista-estado">🔒</span></div>
-<div class="pista-indicador indicador-pista" data-pista="4"><span class="pista-num">4</span><span class="pista-estado">🔒</span></div>
-<div class="pista-indicador indicador-pista" data-pista="5"><span class="pista-num">5</span><span class="pista-estado">🔒</span></div>
-</div>
-<div id="tesoro-final" class="tesoro-final" hidden>
-<h3>¡Has desbloqueado el Cofre del Tesoro! ✦</h3>
-<p>No sé si alguien más se habría tomado el tiempo de buscar cada estrella, pero tú lo has hecho. Eso demuestra por qué eres una persona tan única y por qué te quiero tanto. Tu verdadero premio no es digital: es saber que en Cataluña hay alguien que te apoya, te admira y está inmensamente agradecido de tenerte en su vida.</p>
-</div>
-</section>
-<section id="c27" data-t="Máquina de recuerdos">
-<h2>Máquina de recuerdos</h2>
-<p>Tira de la palanca para mezclar momentos de estos seis años. Si consigues tres iguales, ¡te llevas el premio gordo!</p>
-<div class="maquina-wrap maquina-wrapper">
-<div class="maquina-rodillos">
-<div class="rodillo" id="rodillo-1"><div class="rodillo-tira"><span class="simbolo-rodillo">🎮</span></div></div>
-<div class="rodillo" id="rodillo-2"><div class="rodillo-tira"><span class="simbolo-rodillo">💬</span></div></div>
-<div class="rodillo" id="rodillo-3"><div class="rodillo-tira"><span class="simbolo-rodillo">✦</span></div></div>
-</div>
-<button id="tirar-maquina" class="btn btn-tirar" type="button">¡Tirar de la palanca!</button>
-</div>
-<div id="resultado-maquina" class="resultado-maquina" aria-live="polite"></div>
-</section>
-<section id="c28" data-t="Caja de regalos digitales">
-<h2>Caja de regalos digitales</h2>
-<p>Seis cupones canjeables 100% reales para ti. Pulsa cada caja para desatar el lazo y descubrir tu vale.</p>
-<div class="cajas-grid">
-<button class="cajita-regalo" data-caja="0" type="button" aria-expanded="false">
-<svg class="lazo-svg lazo" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 20C20 15 10 5 20 3c8-2 10 10 10 17 0-7 2-19 10-17 10 2 0 12-10 17" fill="none" stroke="#e6c27a" stroke-width="2"/><rect x="12" y="20" width="36" height="18" rx="3" fill="#8b2638" stroke="#e6c27a" stroke-width="1"/><line x1="30" y1="20" x2="30" y2="38" stroke="#e6c27a" stroke-width="1.5"/></svg>
-<span class="caja-titulo">Vale 01</span>
-<div class="caja-contenido regalo-contenido" hidden><strong>Maratón de cine online</strong><p>Tú eliges la película o serie, damos play a la vez y la comentamos de principio a fin.</p></div>
-</button>
-<button class="cajita-regalo" data-caja="1" type="button" aria-expanded="false">
-<svg class="lazo-svg lazo" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 20C20 15 10 5 20 3c8-2 10 10 10 17 0-7 2-19 10-17 10 2 0 12-10 17" fill="none" stroke="#e6c27a" stroke-width="2"/><rect x="12" y="20" width="36" height="18" rx="3" fill="#8b2638" stroke="#e6c27a" stroke-width="1"/><line x1="30" y1="20" x2="30" y2="38" stroke="#e6c27a" stroke-width="1.5"/></svg>
-<span class="caja-titulo">Vale 02</span>
-<div class="caja-contenido regalo-contenido" hidden><strong>Llamada infinita</strong><p>Válido para un desahogo de horas sin reloj, sin prisas y con escucha total.</p></div>
-</button>
-<button class="cajita-regalo" data-caja="2" type="button" aria-expanded="false">
-<svg class="lazo-svg lazo" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 20C20 15 10 5 20 3c8-2 10 10 10 17 0-7 2-19 10-17 10 2 0 12-10 17" fill="none" stroke="#e6c27a" stroke-width="2"/><rect x="12" y="20" width="36" height="18" rx="3" fill="#8b2638" stroke="#e6c27a" stroke-width="1"/><line x1="30" y1="20" x2="30" y2="38" stroke="#e6c27a" stroke-width="1.5"/></svg>
-<span class="caja-titulo">Vale 03</span>
-<div class="caja-contenido regalo-contenido" hidden><strong>Tarde de vicio</strong><p>Una sesión de juegos online a lo que tú quieras, aunque me toque perder todo el rato.</p></div>
-</button>
-<button class="cajita-regalo" data-caja="3" type="button" aria-expanded="false">
-<svg class="lazo-svg lazo" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 20C20 15 10 5 20 3c8-2 10 10 10 17 0-7 2-19 10-17 10 2 0 12-10 17" fill="none" stroke="#e6c27a" stroke-width="2"/><rect x="12" y="20" width="36" height="18" rx="3" fill="#8b2638" stroke="#e6c27a" stroke-width="1"/><line x1="30" y1="20" x2="30" y2="38" stroke="#e6c27a" stroke-width="1.5"/></svg>
-<span class="caja-titulo">Vale 04</span>
-<div class="caja-contenido regalo-contenido" hidden><strong>Playlist exclusiva</strong><p>Una selección musical hecha a mano por mí con canciones dedicadas a ti.</p></div>
-</button>
-<button class="cajita-regalo" data-caja="4" type="button" aria-expanded="false">
-<svg class="lazo-svg lazo" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 20C20 15 10 5 20 3c8-2 10 10 10 17 0-7 2-19 10-17 10 2 0 12-10 17" fill="none" stroke="#e6c27a" stroke-width="2"/><rect x="12" y="20" width="36" height="18" rx="3" fill="#8b2638" stroke="#e6c27a" stroke-width="1"/><line x1="30" y1="20" x2="30" y2="38" stroke="#e6c27a" stroke-width="1.5"/></svg>
-<span class="caja-titulo">Vale 05</span>
-<div class="caja-contenido regalo-contenido" hidden><strong>Comida sorpresa a domicilio</strong><p>Un día que no te apetezca cocinar, me avisas y te mando tu cena favorita a Cáceres.</p></div>
-</button>
-<button class="cajita-regalo" data-caja="5" type="button" aria-expanded="false">
-<svg class="lazo-svg lazo" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 20C20 15 10 5 20 3c8-2 10 10 10 17 0-7 2-19 10-17 10 2 0 12-10 17" fill="none" stroke="#e6c27a" stroke-width="2"/><rect x="12" y="20" width="36" height="18" rx="3" fill="#8b2638" stroke="#e6c27a" stroke-width="1"/><line x1="30" y1="20" x2="30" y2="38" stroke="#e6c27a" stroke-width="1.5"/></svg>
-<span class="caja-titulo">Vale 06</span>
-<div class="caja-contenido regalo-contenido" hidden><strong>El comodín de oro</strong><p>Válido para lo que tú quieras pedirme en cualquier momento, sin preguntas ni peros.</p></div>
-</button>
-</div>
-</section>
-<section id="c30" data-t="Un pueblo navideño">
-<h2>Un pequeño pueblo navideño</h2>
-<p>He construido un pueblecito de invierno para ti bajo las estrellas. Toca cada rincón para asomarte a su interior.</p>
-<div class="pueblo-container">
-<div class="pueblo-nieve" aria-hidden="true">
-<span class="copo-pueblo" style="--izq:10%;--dur:4s;--retraso:0s"></span>
-<span class="copo-pueblo" style="--izq:28%;--dur:5.5s;--retraso:1.2s"></span>
-<span class="copo-pueblo" style="--izq:45%;--dur:3.8s;--retraso:.5s"></span>
-<span class="copo-pueblo" style="--izq:68%;--dur:4.8s;--retraso:2s"></span>
-<span class="copo-pueblo" style="--izq:88%;--dur:6s;--retraso:.8s"></span>
-</div>
-<div class="edificios-fila pueblo-grid">
-<button class="edificio-pueblo" data-edificio="0" type="button"><span class="edificio-emoji">🏠</span><span class="edificio-nombre">Casita de Recuerdos</span></button>
-<button class="edificio-pueblo" data-edificio="1" type="button"><span class="edificio-emoji">🎄</span><span class="edificio-nombre">Plaza Mayor</span></button>
-<button class="edificio-pueblo" data-edificio="2" type="button"><span class="edificio-emoji">☕</span><span class="edificio-nombre">Café 3 Horas</span></button>
-<button class="edificio-pueblo" data-edificio="3" type="button"><span class="edificio-emoji">📮</span><span class="edificio-nombre">Correos del Futuro</span></button>
-<button class="edificio-pueblo" data-edificio="4" type="button"><span class="edificio-emoji">⭐</span><span class="edificio-nombre">Mirador del Abrazo</span></button>
-</div>
-<div class="pueblo-suelo" aria-hidden="true"></div>
-</div>
-<div id="ventana-pueblo" class="ventana-pueblo" role="status" aria-live="polite">Toca cualquier edificio para entrar.</div>
-</section>
-<section id="c31" data-t="Bola de nieve mágica">
-<h2>La bola de nieve de los recuerdos</h2>
-<p>Agítala tantas veces como quieras para arremolinar la nieve y descubrir un recuerdo o pensamiento para hoy.</p>
-<div class="bola-wrap">
-<div id="bola-nieve" class="bola-nieve" role="button" tabindex="0" aria-label="Bola de nieve interactiva. Pulsa o agita">
-<div class="copos-bola" aria-hidden="true">
-<span class="copo-bola" style="--x:20%;--y:10%;--sz:4px;--dur:2s;--dx:12px"></span>
-<span class="copo-bola" style="--x:50%;--y:5%;--sz:5px;--dur:2.6s;--dx:-10px"></span>
-<span class="copo-bola" style="--x:80%;--y:15%;--sz:3px;--dur:1.8s;--dx:8px"></span>
-<span class="copo-bola" style="--x:35%;--y:8%;--sz:4px;--dur:2.3s;--dx:-15px"></span>
-<span class="copo-bola" style="--x:65%;--y:12%;--sz:5px;--dur:2.1s;--dx:10px"></span>
-</div>
-<div class="bola-escena" aria-hidden="true">
-<span class="bola-arbol">🎄</span>
-<span class="bola-estrellita">✦</span>
-</div>
-<div id="texto-bola-nieve" class="bola-mensaje" aria-live="polite">Agita la bola, miniña.</div>
-</div>
-<button id="agitar-bola" class="btn" type="button">¡Agitar con fuerza! ❄</button>
-</div>
-</section>
-<section id="c16" data-t="Cartas junto a la chimenea">
-<h2>Una carta para el momento que toque</h2>
-<p>He dejado unas cuantas por aquí. Elige la que te venga bien ahora, o abre una porque sí. Puedes guardar tus favoritas en este dispositivo.</p>
-<div class="hogar" aria-hidden="true"><div class="repisa"></div><div class="hogar-fuego"><i></i><i></i><i></i><span></span></div><div class="leños"></div></div>
-<div id="cartas-chimenea" class="cartas-chimenea" aria-label="Cartas para distintos momentos"></div>
-<article id="carta-chimenea" class="carta-chimenea" aria-live="polite"><p>Elige una carta y te la dejo abierta por aquí.</p></article>
-<aside class="nota-adhesiva" aria-hidden="true">Esto también va por ti</aside></section>
-<section id="c12" data-t="Por si necesitas un mensajito">
-<h2>Por si algún día necesitas leer algo bonito</h2>
-<p>No hace falta que tengas un motivo para abrir una. A veces viene bien que alguien te recuerde que está al otro lado.</p>
-<div id="tarjeta-mensaje" class="tarj mensaje-aleatorio" aria-live="polite">Cuando quieras, te dejo un mensajito por aquí.</div>
-<button id="otro-mensaje" class="btn" type="button">Dame un mensajito</button>
-<aside class="nota-adhesiva" aria-hidden="true">Un saludo de tu bestie a 800 km</aside></section>
-<div class="acto" data-acto="V"><span class="acto-num" aria-hidden="true">V</span><p class="acto-titulo"><span>Acto V</span>Lo que nos queda por vivir</p><p class="acto-lema mano">Lo mejor todavía no ha pasado.</p></div>
-<section id="c14" data-t="Cosas que nos quedan por vivir">
-<h2>Todo lo que todavía nos queda</h2>
-<p>No sé cuándo podremos tachar estas cosas de la lista, pero me hace ilusión pensar que algún día sí.</p>
-<div class="pendientes"><article><span>01</span><h3>Ese primer abrazo</h3><p>Después de tantos años hablando, poder darte uno en persona.</p></article><article><span>02</span><h3>Un viaje juntos</h3><p>Berlín estaría genial, pero también me vale cualquier sitio que te haga ilusión.</p></article><article><span>03</span><h3>Una Navidad cerca</h3><p>Compartir una de estas fechas sin una pantalla de por medio.</p></article><article><span>04</span><h3>Planes sin guion</h3><p>Pasar el día juntos, hacer alguna tontería y crear recuerdos nuevos.</p></article></div>
-<div class="encuentro"><span class="estrellas-juntas" aria-hidden="true">✦　　✦</span><p>Todavía no sabemos cuándo será, pero ese día merece la pena esperarlo.</p></div>
-<aside class="nota-adhesiva" aria-hidden="true">No pensabas que iba a haber más, ¿eh?</aside></section>
-<section id="c17" data-t="Un deseo para guardar">
-<h2>Un deseo para cuando nos veamos</h2>
-<p>Si te apetece, puedes dejar aquí algo que te gustaría que hiciéramos algún día. Se queda guardado únicamente en este navegador; no me llega ni se envía a ningún sitio. Y si prefieres no escribir nada, también está perfecto.</p>
-<form id="form-deseo" class="form-deseo">
-<label for="deseo-ale">¿Qué te gustaría que viviéramos algún día?</label>
-<textarea id="deseo-ale" rows="3" maxlength="240" placeholder="Un lugar, un plan o lo primero que se te ocurra…"></textarea>
-<div class="acciones-deseo"><button class="btn" type="submit">Guardar en este dispositivo</button><button id="borrar-deseo" class="btn btn-secundario" type="button">Borrar mi deseo</button></div>
-<p id="estado-deseo" class="estado-deseo" aria-live="polite">Solo tú puedes verlo desde este navegador.</p>
-</form>
-</section>
-<section id="c22" data-t="Cápsula del tiempo 2027">
-<h2>Cápsula del tiempo</h2>
-<p>He dejado algo aquí dentro que está pensado para la Navidad de 2027. Pero si la curiosidad te puede, puedes romper el sello.</p>
-<div id="capsula-container" class="capsula capsula-sobre">
-<div class="capsula-exterior">
-<div id="sello-capsula" class="sello-capsula" role="button" tabindex="0" aria-label="Sello de lacre. Pulsa para abrir la cápsula">✦</div>
-<p class="capsula-aviso">No abrir hasta diciembre de 2027</p>
-<button id="abrir-capsula" class="btn" type="button">Romper el sello y abrir</button>
-</div>
-<div id="capsula-contenido" class="capsula-contenido" hidden>
-<div class="carta-capsula">
-<p>Hola, miniña. Si estás leyendo esto es diciembre de 2027 y ha pasado un año entero desde que preparé este regalo.</p>
-<p>Espero que sigamos igual de unidos, o más. Espero que hayas tenido un año con momentos de paz, risas que te duelan en la tripa y personas que te cuiden como te mereces. Espero que sigas siendo tan tú como siempre, porque eso es lo más bonito que tienes.</p>
-<p>Ojalá para cuando leas esto nos hayamos visto por fin y ese abrazo ya no sea una promesa en una pantalla, sino un recuerdo de verdad. Y si todavía no se ha dado el momento, no pasa nada: seguimos esperando con la misma ilusión.</p>
-<p>Espero que seas feliz, peque. Y que nunca se te olvide que tu bestie sigue aquí, exactamente al otro lado del teléfono, para lo que haga falta.</p>
-<p class="firma">Lex, Navidad 2026 ✦ Guardado para siempre</p>
-</div>
-<div class="deseo-capsula-usuario">
-<label for="nota-capsula-ale">¿Quieres dejar una nota para tu "yo" de 2027?</label>
-<textarea id="nota-capsula-ale" rows="2" maxlength="250" placeholder="Escribe un mensaje para leer el año que viene…"></textarea>
-<div class="acciones-deseo"><button id="guardar-nota-capsula" class="btn btn-secundario" type="button">Guardar en la cápsula</button></div>
-<p id="estado-nota-capsula" class="estado-deseo" aria-live="polite"></p>
-</div>
+
+<section class="cap cap-distancia" id="distancia" data-cap="2" aria-labelledby="h-distancia">
+<header class="cap-cab"><h2 id="h-distancia">Más de 800 kilómetros, y aquí estamos</h2>
+<p>Tú en Cáceres, yo en Cataluña. En el mapa parece muchísimo. En nuestro día a día, casi se me olvida.</p></header>
+<div class="mapa-zona">
+<div class="mapa"><div id="mapa"></div><button type="button" class="pista" data-pista="2" aria-label="Una estrella escondida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.7 6.6 7.1.5-5.4 4.6 1.7 6.9L12 16.9l-6.1 3.7 1.7-6.9L2.2 9.1l7.1-.5z"/></svg></button></div>
+<div class="mapa-lado">
+<ol class="luces-lista" id="luces-lista" aria-live="polite"></ol>
+<button type="button" class="btn con-js" id="mandar-luz">Encender la primera luz</button>
 </div>
 </div>
 </section>
-<section id="c23" data-t="Promesas de amistad">
-<h2>Promesas de amistad</h2>
-<p>Estas son cosas que te prometo de verdad. Pulsa cada una para atesorarla y guardarla en tu dispositivo.</p>
-<p class="contador-promesas" aria-live="polite">Has atesorado <strong id="contador-promesas">0</strong> de 8 promesas.</p>
-<div class="promesas-grid">
-<button class="post-it promesa-postit" data-promesa="0" type="button"><span class="promesa-icono">📱</span><span class="promesa-texto">Seguir estando al otro lado del teléfono, pase lo que pase</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="1" type="button"><span class="promesa-icono">👂</span><span class="promesa-texto">Escucharte siempre, incluso cuando no sepa qué decir</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="2" type="button"><span class="promesa-icono">🤗</span><span class="promesa-texto">Encontrar la forma de verte en persona algún día</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="3" type="button"><span class="promesa-icono">😂</span><span class="promesa-texto">Hacerte reír cuando menos te lo esperes</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="4" type="button"><span class="promesa-icono">🎮</span><span class="promesa-texto">Seguir jugando contigo aunque me ganes siempre</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="5" type="button"><span class="promesa-icono">💪</span><span class="promesa-texto">Recordarte lo fuerte que eres cuando tú no lo veas</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="6" type="button"><span class="promesa-icono">🌙</span><span class="promesa-texto">Contestar tus mensajes de madrugada sin quejarme jamás</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
-<button class="post-it promesa-postit" data-promesa="7" type="button"><span class="promesa-icono">✦</span><span class="promesa-texto">No dejar que la distancia nos pueda nunca</span><span class="promesa-guardada" hidden>✓ Atesorada</span></button>
+<figure class="luces-foto"><img src="assets/images/luces.jpg" width="1400" height="735" loading="lazy" decoding="async" alt="Guirnalda de luces cálidas de noche, con la frase «La lealtad es una decisión del alma»."></figure>
+
+<section class="cap cap-recuerdos" id="recuerdos" data-cap="3" aria-labelledby="h-recuerdos">
+<header class="cap-cab"><h2 id="h-recuerdos">Lo que hemos guardado</h2>
+<p>Los dos hemos acabado guardando palabras del otro. Para cualquiera serán conversaciones antiguas. Para mí son pequeños recuerdos de lo que hemos construido estos años.</p></header>
+<div class="album" id="album">
+<div class="album-filtros" role="group" aria-label="Elegir año" id="filtros"></div>
+<div class="escenario" id="escenario">
+<button type="button" class="flecha" id="al-ant" aria-label="Recuerdo anterior">‹</button>
+<figure><button type="button" class="escena-foto" id="al-foto" aria-label="Ver en grande"><img id="al-img" alt=""></button>
+<figcaption><blockquote id="al-cita"></blockquote><p id="al-meta"></p><p class="album-num" id="al-num"></p><button type="button" class="enlace" id="al-ver">Ver en grande</button></figcaption></figure>
+<button type="button" class="flecha" id="al-sig" aria-label="Recuerdo siguiente">›</button>
+</div>
+<div class="tira" id="tira" aria-label="Todos los recuerdos"></div>
+<button type="button" class="enlace" id="mesa-btn" aria-expanded="false" aria-controls="mesa">Ponerlas todas sobre la mesa</button>
+<div class="mesa" id="mesa" hidden></div>
+</div>
+
+<div class="caja-azar">
+<div><h3>Una caja sin orden</h3><p>Mete la mano y saca un recuerdo sin mirar. No se repite ninguno hasta que hayan salido todos.</p>
+<button type="button" class="btn" id="sacar">Sacar un recuerdo</button> <p class="nota" id="azar-num" aria-live="polite"></p></div>
+<button type="button" class="azar-foto" id="azar-foto" aria-label="Sacar un recuerdo de la caja"><span class="caja-dibujo" aria-hidden="true"></span></button>
+</div>
+
+<div class="hilo-mensajes">
+<div class="hm-cab"><h3>Los que llevan estrella</h3><p>Son mensajes sueltos, de días y años distintos. No es una conversación seguida: es lo que decidimos no perder. Al lado de cada uno tienes su captura.</p></div>
+<ol id="mensajes"></ol>
+</div>
+<div class="hm-fotos">
+<figure><button type="button" data-suelta="assets/images/mensajes-lex.jpg"><img src="assets/images/mensajes-lex.jpg" width="1143" height="2048" loading="lazy" decoding="async" alt="Captura con cinco mensajes de Lex que Ale guardó."></button><figcaption>Los míos que guardaste tú</figcaption></figure>
+<figure><button type="button" data-suelta="assets/images/mensaje-ale.jpg"><img src="assets/images/mensaje-ale.jpg" width="1169" height="1200" loading="lazy" decoding="async" alt="Captura del mensaje de Ale del 13 de octubre de 2026."></button><figcaption>Y el tuyo que más he releído</figcaption></figure>
 </div>
 </section>
-<section id="c32" data-t="Buzón de deseos para 2027">
-<h2>Buzón de deseos para 2027</h2>
-<p>Escribe hasta tres deseos que quieras que se cumplan el próximo año. Se quedarán guardados en secreto en este navegador.</p>
-<form class="deseos-form buzon-deseos" id="form-deseos-2027">
-<div class="deseo-bloque deseo-campo"><label for="deseo-1">Deseo 1 (Para ti)</label><textarea id="deseo-1" rows="2" maxlength="200" placeholder="Algo bonito que desees para tu vida en 2027…"></textarea></div>
-<div class="deseo-bloque deseo-campo"><label for="deseo-2">Deseo 2 (Para nosotros)</label><textarea id="deseo-2" rows="2" maxlength="200" placeholder="Un plan o momento que quieras que compartamos…"></textarea></div>
-<div class="deseo-bloque deseo-campo"><label for="deseo-3">Deseo 3 (Un sueño libre)</label><textarea id="deseo-3" rows="2" maxlength="200" placeholder="Lo que te dicte el corazón ahora mismo…"></textarea></div>
-<div class="acciones-deseo"><button class="btn" type="submit">Guardar mis tres deseos</button><button class="btn btn-secundario" type="button" id="borrar-deseos-2027">Borrar deseos</button></div>
-<p class="estado-deseo" id="estado-deseos-2027" aria-live="polite">Tus deseos son 100% privados y solo se guardan en este dispositivo.</p>
-</form>
-</section>
-<section id="c21" data-t="Cosas que nunca te dije">
-<h2>Cosas que nunca te he dicho</h2>
-<p>Pulsa cada tarjeta para descubrir lo que hay detrás. Son cosas que pienso y que a veces me cuesta soltar en una llamada.</p>
-<div class="flip-grid">
-<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 1 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>01</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>A veces pienso en lo distinto que sería mi día a día si no te hubiera conocido en 2020. Y no me gusta nada esa versión.</p></div></div></div>
-<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 2 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>02</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Cuando me cuentas algo bueno que te ha pasado me alegro tanto como si me hubiera pasado a mí. No sé si eso es normal, pero me da igual.</p></div></div></div>
-<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 3 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>03</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Me acuerdo de más cosas de las que te crees. Detalles pequeños, fechas, conversaciones que tuvimos hace años. Los guardo sin querer.</p></div></div></div>
-<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 4 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>04</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Me da rabia no poder estar ahí cuando lo necesitas de verdad. Hago lo que puedo desde aquí, pero a veces siento que no es suficiente.</p></div></div></div>
-<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 5 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>05</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Estoy orgulloso de ti más veces de las que te digo. De cómo manejas las cosas, de lo fuerte que eres aunque no lo veas.</p></div></div></div>
-<div class="flip-card" tabindex="0" role="button" aria-label="Tarjeta 6 de confesiones. Pulsa para revelar"><div class="flip-card-inner flip-inner"><div class="flip-card-front flip-front"><span>06</span><small>Tócame</small></div><div class="flip-card-back flip-back"><p>Nunca me he planteado que nuestra amistad tenga fecha de caducidad. Para mí esto es para siempre, y lo digo en serio.</p></div></div></div>
+
+<section class="transmites" id="transmites" aria-labelledby="h-trans"><div class="trans-fijo">
+<h3 id="h-trans">El 13 de octubre de 2026 me escribiste esto</h3>
+<blockquote id="trans-txt"><p>ya sabes que no hace falta que hagas nada… sé perfectamente lo que significo para ti al igual que tu significas para mí. Puede llegar a ser frustrante el parecer que es “poco” lo que hacemos el uno por el otro por la distancia, pero en términos de realidad es más de lo que piensas.</p><p>Estás siempre para mí y es algo que te voy a estar agradecida toda la vida… no hace falta que estemos en persona para decirme cuánto me quieres porque lo sé perfectamente. <strong>Lo transmites así.</strong></p><p>Yo también te quiero un montón</p></blockquote>
+<p class="trans-lex">A veces le doy vueltas a la distancia y pienso que me gustaría hacer más. Este mensaje me recuerda que no todo se mide en kilómetros, ni en horas de llamada, ni en las veces que podamos vernos.</p>
+</div></section>
+
+<section class="cap cap-cosas" id="cosas" data-cap="4" aria-labelledby="h-cosas">
+<header class="cap-cab"><h2 id="h-cosas">Nuestras cosas</h2><p>Un museo pequeño, de una sala, con todo lo que nos ha traído hasta aquí. No se cobra entrada y se puede tocar.</p></header>
+<div class="museo" id="museo">
+<div class="vitrina"><div class="foco" aria-hidden="true"></div><div class="pieza" id="pieza"></div><div class="peana" aria-hidden="true"></div></div>
+<div class="cartela" aria-live="polite"><h3 id="pz-t"></h3><p id="pz-p"></p></div>
+<div class="piezas" id="piezas" role="group" aria-label="Piezas del museo"></div>
+</div>
+<div class="cuarto-zona">
+<h3>Y una habitación que todavía no existe</h3>
+<p class="cuarto-intro">Si algún día tuviéramos un sitio a medio camino, me lo imagino así. Toca lo que quieras. Y prueba a apagar la lámpara.</p>
+<div class="paneo"><div class="cuarto" id="cuarto"><svg viewBox="0 0 1000 620" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1000" height="620" fill="#3c2a2c"/><rect x="0" y="0" width="1000" height="470" fill="#45302f"/><path d="M40 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M100 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M160 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M220 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M280 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M340 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M400 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M460 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M520 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M580 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M640 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M700 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M760 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M820 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M880 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><path d="M940 0V460" fill="none" stroke="#3f2b2b" stroke-width="2"/><rect x="0" y="456" width="1000" height="16" fill="#2b1c1c"/><rect x="0" y="472" width="1000" height="148" fill="#5a3a28"/><path d="M0 472l-175 148" fill="none" stroke="#472c1e" stroke-width="2"/><path d="M90 472l-144 148" fill="none" stroke="#472c1e" stroke-width="2"/><path d="M180 472l-112 148" fill="none" stroke="#472c1e" stroke-width="2"/><path d="M270 472l-80 148" fill="none" stroke="#472c1e" stroke-width="2"/><path d="M360 472l-49 148" fill="none" stroke="#472c1e" stroke-width="2"/><path d="M450 472l-18 148" fill="none" stroke="#472c1e" stroke-width="2"/><path d="M540 472l14 148" fill="none" stroke="#472c1e" stroke-width="2"/><path d="M630 472l46 148" fill="none" stroke="#472c1e" stroke-width="2"/><path d="M720 472l77 148" fill="none" stroke="#472c1e" stroke-width="2"/><path d="M810 472l108 148" fill="none" stroke="#472c1e" stroke-width="2"/><path d="M900 472l140 148" fill="none" stroke="#472c1e" stroke-width="2"/><path d="M990 472l172 148" fill="none" stroke="#472c1e" stroke-width="2"/><path d="M0 520h1000M0 574h1000" fill="none" stroke="#472c1e" stroke-width="1.5"/><g class="o-ventana"><rect x="52" y="84" width="214" height="232" rx="4" fill="#6b4a36"/><rect x="64" y="96" width="190" height="208" fill="#12243a"/><path d="M64 250q50-34 90-10t100-16v80H64z" fill="#0c1a2b"/><rect x="96" y="222" width="22" height="40" fill="#0a1524"/><path d="M92 222l15-14 15 14z" fill="#0a1524"/><rect x="102" y="232" width="8" height="10" fill="#f6bd60"/><rect x="186" y="214" width="34" height="50" fill="#0a1524"/><rect x="196" y="226" width="7" height="9" fill="#f6bd60"/><rect x="206" y="242" width="7" height="9" fill="#f6bd60"/><circle cx="220" cy="126" r="13" fill="#f1ead9"/><circle cx="84" cy="120" r="1.6" fill="#fff" opacity=".8"/><circle cx="120" cy="140" r="2" fill="#fff" opacity=".8"/><circle cx="150" cy="112" r="1.4" fill="#fff" opacity=".8"/><circle cx="176" cy="160" r="2.2" fill="#fff" opacity=".8"/><circle cx="110" cy="186" r="2" fill="#fff" opacity=".8"/><circle cx="210" cy="180" r="1.6" fill="#fff" opacity=".8"/><circle cx="236" cy="200" r="2" fill="#fff" opacity=".8"/><circle cx="88" cy="206" r="1.7" fill="#fff" opacity=".8"/><circle cx="146" cy="204" r="2" fill="#fff" opacity=".8"/><path d="M159 96v208M64 200h190" fill="none" stroke="#6b4a36" stroke-width="8"/><rect x="44" y="304" width="230" height="16" rx="3" fill="#7c5842"/><path d="M52 304q50-14 104-6t112-2v8z" fill="#dfe8ee"/><path d="M36 74h246v10H36z" fill="#5a3a28"/><path d="M42 84q26 90 0 236h28q20-120 10-236zM276 84q-26 90 0 236h-28q-20-120-10-236z" fill="#7a2a2e"/></g><path d="M300 26q110 60 220 10t220 8 260-20" fill="none" stroke="#1f1515" stroke-width="2.5"/><g class="o-mapa"><rect x="330" y="96" width="176" height="128" rx="3" fill="#5f3c26"/><rect x="338" y="104" width="160" height="112" fill="#e6d5b1"/><g transform="translate(344 103) scale(.148)"><use href="#sil-es"/></g><path d="M380 165Q420 140 459 133" fill="none" stroke="#a8433f" stroke-width="2.5"/><circle cx="380" cy="165" r="4.5" fill="#a8433f"/><circle cx="459" cy="133" r="4.5" fill="#a8433f"/></g><g class="o-cal"><rect x="540" y="100" width="86" height="108" rx="3" fill="#f3e9d8"/><rect x="540" y="100" width="86" height="26" rx="3" fill="#7a2a2e"/><text x="583" y="119" font-size="17" fill="#ffe3ad" text-anchor="middle" font-family="Georgia,serif">2026</text><path d="M550 138l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M563 138l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M576 138l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M589 138l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M602 138l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M615 138l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M550 152l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M563 152l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M576 152l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M589 152l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M602 152l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M615 152l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M550 166l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M563 166l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M576 166l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M589 166l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M602 166l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M615 166l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M550 180l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M563 180l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M576 180l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M589 180l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M602 180l8 8m0-8l-8 8" fill="none" stroke="#a8433f" stroke-width="1.8"/><path d="M615 180l8 8m0-8l-8 8" fill="none" stroke="#cbb998" stroke-width="1.8"/><path d="M550 194l8 8m0-8l-8 8" fill="none" stroke="#cbb998" stroke-width="1.8"/><path d="M563 194l8 8m0-8l-8 8" fill="none" stroke="#cbb998" stroke-width="1.8"/><path d="M576 194l8 8m0-8l-8 8" fill="none" stroke="#cbb998" stroke-width="1.8"/><path d="M589 194l8 8m0-8l-8 8" fill="none" stroke="#cbb998" stroke-width="1.8"/><path d="M602 194l8 8m0-8l-8 8" fill="none" stroke="#cbb998" stroke-width="1.8"/><path d="M615 194l8 8m0-8l-8 8" fill="none" stroke="#cbb998" stroke-width="1.8"/><circle cx="583" cy="96" r="4" fill="#c9a26a"/></g><g class="o-fotos"><path d="M650 92q120 40 260 0" fill="none" stroke="#cbb38a" stroke-width="2"/><g transform="rotate(-4 688 104)"><rect x="664" y="104" width="48" height="60" rx="1" fill="#f3e9d8"/><rect x="669" y="109" width="38" height="38" fill="#30505e"/><circle cx="688" cy="103" r="3.5" fill="#f6bd60"/></g><g transform="rotate(3 746 114)"><rect x="722" y="114" width="48" height="60" rx="1" fill="#f3e9d8"/><rect x="727" y="119" width="38" height="38" fill="#7a2a2e"/><circle cx="746" cy="113" r="3.5" fill="#f6bd60"/></g><g transform="rotate(-2 806 114)"><rect x="782" y="114" width="48" height="60" rx="1" fill="#f3e9d8"/><rect x="787" y="119" width="38" height="38" fill="#44634f"/><circle cx="806" cy="113" r="3.5" fill="#f6bd60"/></g><g transform="rotate(5 864 104)"><rect x="840" y="104" width="48" height="60" rx="1" fill="#f3e9d8"/><rect x="845" y="109" width="38" height="38" fill="#8a5a3a"/><circle cx="864" cy="103" r="3.5" fill="#f6bd60"/></g></g><rect x="330" y="372" width="360" height="16" rx="3" fill="#7c5237"/><rect x="330" y="388" width="360" height="8" fill="#5a3a28"/><rect x="346" y="396" width="14" height="150" fill="#5a3a28"/><rect x="660" y="396" width="14" height="150" fill="#5a3a28"/><rect x="540" y="396" width="120" height="52" rx="3" fill="#6b4630"/><circle cx="600" cy="422" r="5" fill="#f6bd60"/><g class="o-lamp"><path d="M372 372h56v-6q-28-12-56 0z" fill="#2b3d50"/><path d="M400 362V300" fill="none" stroke="#2b3d50" stroke-width="6"/><path d="M362 306l18-50h40l18 50z" fill="#f6bd60" class="pantalla"/><ellipse cx="400" cy="308" rx="38" ry="5" fill="#ffe3ad"/></g><g class="o-carta"><path d="M474 366l64-10 10 14-66 8z" fill="#f3e9d8"/><path d="M474 366l36 3 28-13" fill="none" stroke="#cbb998" stroke-width="2"/><circle cx="508" cy="367" r="5" fill="#a8433f"/></g><g class="o-movil"><rect x="600" y="304" width="36" height="66" rx="6" fill="#141d28"/><rect x="604" y="310" width="28" height="52" rx="2" fill="#2f5163"/><rect x="608" y="320" width="18" height="7" rx="3" fill="#f3e9d8"/><rect x="612" y="331" width="16" height="7" rx="3" fill="#ffe3ad"/><rect x="608" y="342" width="14" height="7" rx="3" fill="#f3e9d8"/><path d="M592 372h52l-6-10h-40z" fill="#3a2a22"/></g><rect x="740" y="356" width="210" height="190" rx="4" fill="#5a3a28"/><rect x="752" y="370" width="88" height="164" fill="#472c1e"/><rect x="850" y="370" width="88" height="164" fill="#472c1e"/><rect x="758" y="390" width="6" height="140" fill="#7a2a2e"/><rect x="766" y="390" width="6" height="140" fill="#30505e"/><rect x="774" y="390" width="6" height="140" fill="#c9a26a"/><rect x="782" y="390" width="6" height="140" fill="#44634f"/><rect x="790" y="390" width="6" height="140" fill="#8a5a3a"/><rect x="798" y="390" width="6" height="140" fill="#7a2a2e"/><rect x="806" y="390" width="6" height="140" fill="#30505e"/><rect x="814" y="390" width="6" height="140" fill="#c9a26a"/><rect x="822" y="390" width="6" height="140" fill="#44634f"/><rect x="830" y="390" width="6" height="140" fill="#8a5a3a"/><rect x="856" y="396" width="6" height="134" fill="#30505e"/><rect x="864" y="396" width="6" height="134" fill="#e6d5b1"/><rect x="872" y="396" width="6" height="134" fill="#7a2a2e"/><rect x="880" y="396" width="6" height="134" fill="#44634f"/><rect x="888" y="396" width="6" height="134" fill="#30505e"/><rect x="896" y="396" width="6" height="134" fill="#e6d5b1"/><rect x="904" y="396" width="6" height="134" fill="#7a2a2e"/><rect x="912" y="396" width="6" height="134" fill="#44634f"/><rect x="920" y="396" width="6" height="134" fill="#30505e"/><rect x="928" y="396" width="6" height="134" fill="#e6d5b1"/><g class="o-toca"><rect x="756" y="324" width="178" height="32" rx="5" fill="#7c5237"/><ellipse cx="832" cy="322" rx="68" ry="13" fill="#111"/><ellipse cx="832" cy="320" rx="68" ry="13" fill="#1b1b1f"/><ellipse cx="832" cy="320" rx="46" ry="8.5" fill="none" stroke="#3a3a42" stroke-width="1"/><ellipse cx="832" cy="320" rx="20" ry="4" fill="#a8433f"/><circle cx="916" cy="316" r="7" fill="#b8a789"/><path d="M916 314l-34 2-14 6" fill="none" stroke="#d8c8a8" stroke-width="4" stroke-linecap="round"/><path d="M756 324l-6-88h190l-6 88" fill="none" stroke="#cfe4ee" stroke-width="2" opacity=".35"/></g><ellipse cx="500" cy="566" rx="270" ry="34" fill="#7a2a2e"/><ellipse cx="500" cy="566" rx="240" ry="27" fill="none" stroke="#c9a26a" stroke-width="3" opacity=".7"/><g class="o-maleta"><path d="M116 470v-18q0-8 8-8h44q8 0 8 8v18" fill="none" stroke="#3c2618" stroke-width="8"/><rect x="66" y="468" width="162" height="104" rx="10" fill="#8a5a3a"/><rect x="88" y="468" width="11" height="104" fill="#5f3c26"/><rect x="196" y="468" width="11" height="104" fill="#5f3c26"/><g transform="rotate(-6 147 503)"><rect x="112" y="488" width="70" height="30" rx="3" fill="#f3e9d8"/><text x="147" y="509" font-size="17" fill="#7a2a2e" text-anchor="middle" font-family="Georgia,serif" font-style="italic">Berlín</text></g><circle cx="160" cy="546" r="12" fill="#3f6b52"/></g><g class="o-mando"><path d="M444 548q4-20 24-18h64q20-2 24 18l6 24q0 14-12 12l-20-16h-60l-20 16q-12 2-12-12z" fill="#1c2836"/><rect x="462" y="540" width="18" height="5" rx="1" fill="#7d8fa1"/><rect x="468.5" y="533.5" width="5" height="18" rx="1" fill="#7d8fa1"/><circle cx="526" cy="536" r="4" fill="#a8433f"/><circle cx="536" cy="543" r="4" fill="#f6bd60"/><circle cx="516" cy="543" r="4" fill="#3f6b52"/><circle cx="526" cy="550" r="4" fill="#5a90b0"/><circle cx="488" cy="556" r="6" fill="#33475b"/><circle cx="512" cy="556" r="6" fill="#33475b"/></g><rect x="975.997" y="469.988" width="0.006" height="0.012" fill="#0a1420"/><path d="M976.0 470.0Q976.0 470.0 976 470.0Q976.0 470.0 976.0 470.0Q976 470.0 976.0 470.0z" fill="#000"/><circle cx="400" cy="300" r="250" fill="url(#luzlamp)" class="halo"/></svg><div class="noche-cuarto" id="constelacion" aria-hidden="true"></div><button type="button" class="punto" data-cosa="ventana" style="left:5%;top:13%;width:22%;height:39%"><span>La ventana</span></button><button type="button" class="punto" data-cosa="mapa" style="left:33%;top:15.5%;width:17.6%;height:20.6%"><span>El mapa</span></button><button type="button" class="punto" data-cosa="calendario" style="left:54%;top:15.5%;width:8.6%;height:18%"><span>El calendario</span></button><button type="button" class="punto" data-cosa="fotos" style="left:65.5%;top:14%;width:24%;height:17%"><span>Las fotos</span></button><button type="button" class="punto" data-cosa="lampara" style="left:36%;top:41%;width:8%;height:19%"><span>La lámpara</span></button><button type="button" class="punto" data-cosa="carta" style="left:47%;top:57%;width:7.6%;height:5%"><span>La carta</span></button><button type="button" class="punto" data-cosa="movil" style="left:59%;top:48.5%;width:5.6%;height:11.5%"><span>El móvil</span></button><button type="button" class="punto" data-cosa="tocadiscos" style="left:75%;top:37.5%;width:19.5%;height:21%"><span>El tocadiscos</span></button><button type="button" class="punto" data-cosa="maleta" style="left:6.5%;top:70.5%;width:16.5%;height:22%"><span>La maleta</span></button><button type="button" class="punto" data-cosa="mando" style="left:44%;top:85.5%;width:12.6%;height:11.5%"><span>El mando</span></button></div></div>
+<div class="cuarto-txt" id="cuarto-txt" aria-live="polite"><p>La lámpara está encendida. Hay diez cosas que tocar.</p></div>
 </div>
 </section>
-<section id="c33" data-t="Para cuando me eches de menos">
-<h2>Para cuando me eches de menos</h2>
-<p>No puedo abrazarte de golpe cruzando España en un segundo, pero este botón acumula abrazos reales que te mando con todo el cariño.</p>
-<div class="abrazo-wrap abrazo-visual">
-<svg class="abrazo-svg" viewBox="0 0 120 100" aria-hidden="true">
-<circle cx="60" cy="35" r="18" fill="none" stroke="#e6c27a" stroke-width="2"/>
-<path d="M25 90C25 65 40 55 60 55s35 10 35 35" fill="none" stroke="#e6c27a" stroke-width="2"/>
-<path d="M15 75C5 60 20 50 30 60" fill="none" stroke="#e6c27a" stroke-width="2" stroke-linecap="round"/>
-<path d="M105 75C115 60 100 50 90 60" fill="none" stroke="#e6c27a" stroke-width="2" stroke-linecap="round"/>
-<circle cx="60" cy="35" r="6" fill="#ffe2a0"/>
-</svg>
-<div class="acciones-abrazo"><button id="enviar-abrazo" class="btn" type="button">¡Recibir un abrazo largo! 🤗</button><button id="abrazo-cruzado" class="btn btn-secundario" type="button">Mandar el primer abrazo a Cáceres</button></div>
-<div id="corazones-flotantes" class="corazones-flotantes" aria-hidden="true"></div>
+
+<section class="cap cap-musica" id="musica" data-cap="5" aria-labelledby="h-musica">
+<header class="cap-cab"><h2 id="h-musica">Dos mundos, una misma banda sonora</h2><p>Puede que no escuchemos lo mismo, pero hay cosas que siempre nos unen.</p></header>
+<div class="discos" id="discos">
+<div class="disco disco-ale"><div class="surcos" aria-hidden="true"><span>Ale</span></div><p>Marina Reche, Alba Reche, Quevedo, Lucho RK, mvrk, Chiara Oliver, D.Valentino</p></div>
+<div class="disco disco-lex"><div class="surcos" aria-hidden="true"><span>Lex</span></div><p>YSY A, Duki, Boards of Canada, 883, Xina Mora, hardcore y música urbana</p></div>
+<div class="discos-medio"><p>Y en medio, la nuestra</p><a class="btn" href="https://open.spotify.com/playlist/2tiBGuddUG7QdufzGYtGxS" target="_blank" rel="noopener noreferrer">Abrir nuestra playlist</a><button type="button" class="enlace" id="ver-spotify">Escucharla aquí mismo</button></div>
 </div>
-<p class="contador-abrazos-texto" aria-live="polite">Has recibido <strong id="contador-abrazos-num">0</strong> abrazos de Lex.</p>
-<p class="texto-abrazo">Aunque estemos a 800 kilómetros, no estás sola. Acuérdate siempre de que aquí tienes a alguien que te quiere un montón.</p>
+<div class="spotify" id="spotify" hidden></div>
+<button type="button" class="pista" data-pista="3" aria-label="Una estrella escondida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.7 6.6 7.1.5-5.4 4.6 1.7 6.9L12 16.9l-6.1 3.7 1.7-6.9L2.2 9.1l7.1-.5z"/></svg></button>
+<div class="wrapped">
+<div class="wr-textos"><h3>Este año has escuchado 180 minutos más que yo</h3>
+<dl class="minutos"><div style="--m:.9879"><dt>Lex</dt><dd>14.704 minutos</dd></div><div style="--m:1"><dt>Ale</dt><dd>14.884 minutos</dd></div></dl>
+<p>Tres horas justas, más o menos lo que dura una de esas llamadas que empiezan con un «solo cinco minutos». No es una competición, es que tu banda sonora ha sonado un poquito más.</p>
+<p>No necesitamos tener los mismos gustos para disfrutar de lo nuestro. Aunque cada uno tenga su propia playlist, hay una parte de mi vida en la que siempre vas a estar tú.</p></div>
+<figure class="wr-ale"><button type="button" data-suelta="assets/wrapped/ale-wrapped-quevedo.jpg"><img src="assets/wrapped/ale-wrapped-quevedo.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Wrapped de Ale. Artistas: Quevedo, Lucho RK, mvrk, Chiara Oliver y D.Valentino. 14.884 minutos. Género: Reggaetón."></button><figcaption><b>Ale</b> Su canción número uno: puzzle</figcaption></figure>
+<figure class="wr-lex"><button type="button" data-suelta="assets/wrapped/lex-wrapped-ysy-a.jpg"><img src="assets/wrapped/lex-wrapped-ysy-a.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Wrapped de Lex. Artistas: YSY A, Boards of Canada, 883, Duki y Xina Mora. 14.704 minutos. Género: IDM."></button><figcaption><b>Lex</b> La mía: L’amour…</figcaption></figure>
+</div>
+<div class="tops"><table><caption>Lo que más nos sonó, puesto por puesto</caption><thead><tr><th scope="col">Ale</th><th scope="col">Lex</th></tr></thead><tbody>
+<tr><td>puzzle</td><td>L’amour…</td></tr><tr><td>Uh Ma BB</td><td>MISS UUU</td></tr><tr><td>ALGO VA A PASAR</td><td>POLIPROPILENO</td></tr><tr><td>ya no hablamos el…</td><td>Spijt Komt Later</td></tr><tr><td>iloveitiloveitiloveit</td><td>Goodbye, Goodbye</td></tr></tbody></table></div>
+<div class="cancionero"><h3>Siete canciones que ya no son solo canciones</h3><div id="canciones"></div>
+<div class="proxima"><button type="button" class="btn-2" id="proxima">¿Y la próxima?</button><p id="proxima-txt" aria-live="polite"></p></div></div>
 </section>
-<section id="c34" data-t="12 razones imprescindibles">
-<h2>Doce razones por las que eres imprescindible en mi vida</h2>
-<p>He reunido doce motivos de verdad. Podría haber puesto cientos, pero estos resumen por qué eres mi hermana elegida.</p>
-<div class="motivos-grid motivos-lista">
-<div class="motivo-item"><span class="motivo-num motivo-numero">01</span><div class="motivo-texto"><p>Porque me haces sentir que puedo ser yo mismo al 100%, sin filtros ni máscaras.</p></div></div>
-<div class="motivo-item"><span class="motivo-num motivo-numero">02</span><div class="motivo-texto"><p>Porque te acuerdas de detalles que ni yo mismo recuerdo haberte contado hace años.</p></div></div>
-<div class="motivo-item"><span class="motivo-num motivo-numero">03</span><div class="motivo-texto"><p>Porque cuando me ocurre algo bueno, eres de las primeras personas a las que deseo contárselo.</p></div></div>
-<div class="motivo-item"><span class="motivo-num motivo-numero">04</span><div class="motivo-texto"><p>Porque tu forma de ser y tu lealtad le dan sentido a lo que significa tener una mejor amiga.</p></div></div>
-<div class="motivo-item"><span class="motivo-num motivo-numero">05</span><div class="motivo-texto"><p>Porque seis años después seguimos hablando como el primer día, con la misma ilusión intacta.</p></div></div>
-<div class="motivo-item"><span class="motivo-num motivo-numero">06</span><div class="motivo-texto"><p>Porque me has enseñado que la distancia geográfica jamás es excusa cuando el cariño es real.</p></div></div>
-<div class="motivo-item"><span class="motivo-num motivo-numero">07</span><div class="motivo-texto"><p>Porque me escuchas con el corazón y nunca por simple compromiso.</p></div></div>
-<div class="motivo-item"><span class="motivo-num motivo-numero">08</span><div class="motivo-texto"><p>Porque tu risa y tu acento extremeño me alegran incluso los días más grises.</p></div></div>
-<div class="motivo-item"><span class="motivo-num motivo-numero">09</span><div class="motivo-texto"><p>Porque cuando me notas callado me mandas un mensaje sin que yo tenga que pedir auxilio.</p></div></div>
-<div class="motivo-item"><span class="motivo-num motivo-numero">10</span><div class="motivo-texto"><p>Porque eres la prueba viviente de que las personas más maravillosas aparecen cuando menos lo esperas.</p></div></div>
-<div class="motivo-item"><span class="motivo-num motivo-numero">11</span><div class="motivo-texto"><p>Porque guardas mis palabras como yo guardo las tuyas, como pequeños tesoros de vida.</p></div></div>
-<div class="motivo-item"><span class="motivo-num motivo-numero">12</span><div class="motivo-texto"><p>Porque eres tú, Ale. Y con eso ya lo eres absolutamente todo.</p></div></div>
+
+<section class="cap cap-pueblo" id="pueblo" data-cap="6" aria-labelledby="h-pueblo">
+<header class="cap-cab"><h2 id="h-pueblo">Un pueblo a medio camino</h2><p>No sale en ningún mapa, lo he puesto yo. Entra donde quieras y en el orden que te dé la gana, que está abierto todo el año.</p></header>
+<div class="paneo"><div class="escena-pueblo" id="escena-pueblo"><svg viewBox="0 0 1600 760" aria-hidden="true" focusable="false"><path d="M0 760V430Q200 330 420 380T840 340T1240 392T1600 340V760z" fill="#1c3550"/><path d="M0 760V500Q260 420 520 462T1000 440T1600 470V760z" fill="#234059"/><rect x="35.5" y="482" width="9" height="18" fill="#0a1420"/><path d="M-0.5 485.0Q25.8 470.0 40 437.0Q54.2 470.0 80.5 485.0Q40 492.5 -0.5 485.0z" fill="#17344a"/><path d="M23.0 465.5Q31.9 455.0 40 437.0Q48.1 455.0 57.0 465.5Q46.1 459.5 40 467.0Q31.9 458.0 23.0 465.5z" fill="#c9d9e6" opacity=".55"/><path d="M7.0 455.0Q28.4 440.0 40 407.0Q51.6 440.0 73.0 455.0Q40 462.5 7.0 455.0z" fill="#17344a"/><path d="M26.1 435.5Q33.4 425.0 40 407.0Q46.6 425.0 53.9 435.5Q45.0 429.5 40 437.0Q33.4 428.0 26.1 435.5z" fill="#c9d9e6" opacity=".55"/><path d="M14.5 425.0Q31.1 410.0 40 377.0Q48.9 410.0 65.5 425.0Q40 432.5 14.5 425.0z" fill="#17344a"/><path d="M29.3 405.5Q34.9 395.0 40 377.0Q45.1 395.0 50.7 405.5Q43.8 399.5 40 407.0Q34.9 398.0 29.3 405.5z" fill="#c9d9e6" opacity=".55"/><path d="M22.0 395.0Q33.7 380.0 40 347.0Q46.3 380.0 58.0 395.0Q40 402.5 22.0 395.0z" fill="#17344a"/><path d="M32.4 375.5Q36.4 365.0 40 347.0Q43.6 365.0 47.6 375.5Q42.7 369.5 40 377.0Q36.4 368.0 32.4 375.5z" fill="#c9d9e6" opacity=".55"/><rect x="106.4" y="465.6" width="7.2" height="14.4" fill="#0a1420"/><path d="M77.6 468.0Q98.7 456.0 110 429.6Q121.3 456.0 142.4 468.0Q110 474.0 77.6 468.0z" fill="#17344a"/><path d="M96.4 452.4Q103.5 444.0 110 429.6Q116.5 444.0 123.6 452.4Q114.9 447.6 110 453.6Q103.5 446.4 96.4 452.4z" fill="#c9d9e6" opacity=".55"/><path d="M83.6 444.0Q100.8 432.0 110 405.6Q119.2 432.0 136.4 444.0Q110 450.0 83.6 444.0z" fill="#17344a"/><path d="M98.9 428.4Q104.7 420.0 110 405.6Q115.3 420.0 121.1 428.4Q114.0 423.6 110 429.6Q104.7 422.4 98.9 428.4z" fill="#c9d9e6" opacity=".55"/><path d="M89.6 420.0Q102.9 408.0 110 381.6Q117.1 408.0 130.4 420.0Q110 426.0 89.6 420.0z" fill="#17344a"/><path d="M101.4 404.4Q105.9 396.0 110 381.6Q114.1 396.0 118.6 404.4Q113.1 399.6 110 405.6Q105.9 398.4 101.4 404.4z" fill="#c9d9e6" opacity=".55"/><path d="M95.6 396.0Q105.0 384.0 110 357.6Q115.0 384.0 124.4 396.0Q110 402.0 95.6 396.0z" fill="#17344a"/><path d="M104.0 380.4Q107.1 372.0 110 357.6Q112.9 372.0 116.0 380.4Q112.2 375.6 110 381.6Q107.1 374.4 104.0 380.4z" fill="#c9d9e6" opacity=".55"/><rect x="326.4" y="445.6" width="7.2" height="14.4" fill="#0a1420"/><path d="M297.6 448.0Q318.7 436.0 330 409.6Q341.3 436.0 362.4 448.0Q330 454.0 297.6 448.0z" fill="#17344a"/><path d="M316.4 432.4Q323.5 424.0 330 409.6Q336.5 424.0 343.6 432.4Q334.9 427.6 330 433.6Q323.5 426.4 316.4 432.4z" fill="#c9d9e6" opacity=".55"/><path d="M303.6 424.0Q320.8 412.0 330 385.6Q339.2 412.0 356.4 424.0Q330 430.0 303.6 424.0z" fill="#17344a"/><path d="M318.9 408.4Q324.7 400.0 330 385.6Q335.3 400.0 341.1 408.4Q334.0 403.6 330 409.6Q324.7 402.4 318.9 408.4z" fill="#c9d9e6" opacity=".55"/><path d="M309.6 400.0Q322.9 388.0 330 361.6Q337.1 388.0 350.4 400.0Q330 406.0 309.6 400.0z" fill="#17344a"/><path d="M321.4 384.4Q325.9 376.0 330 361.6Q334.1 376.0 338.6 384.4Q333.1 379.6 330 385.6Q325.9 378.4 321.4 384.4z" fill="#c9d9e6" opacity=".55"/><path d="M315.6 376.0Q325.0 364.0 330 337.6Q335.0 364.0 344.4 376.0Q330 382.0 315.6 376.0z" fill="#17344a"/><path d="M324.0 360.4Q327.1 352.0 330 337.6Q332.9 352.0 336.0 360.4Q332.2 355.6 330 361.6Q327.1 354.4 324.0 360.4z" fill="#c9d9e6" opacity=".55"/><rect x="686.1" y="440.4" width="7.8" height="15.6" fill="#0a1420"/><path d="M654.9 443.0Q677.7 430.0 690 401.4Q702.3 430.0 725.1 443.0Q690 449.5 654.9 443.0z" fill="#17344a"/><path d="M675.3 426.1Q683.0 417.0 690 401.4Q697.0 417.0 704.7 426.1Q695.3 420.9 690 427.4Q683.0 419.6 675.3 426.1z" fill="#c9d9e6" opacity=".55"/><path d="M661.4 417.0Q680.0 404.0 690 375.4Q700.0 404.0 718.6 417.0Q690 423.5 661.4 417.0z" fill="#17344a"/><path d="M678.0 400.1Q684.3 391.0 690 375.4Q695.7 391.0 702.0 400.1Q694.3 394.9 690 401.4Q684.3 393.6 678.0 400.1z" fill="#c9d9e6" opacity=".55"/><path d="M667.9 391.0Q682.3 378.0 690 349.4Q697.7 378.0 712.1 391.0Q690 397.5 667.9 391.0z" fill="#17344a"/><path d="M680.7 374.1Q685.6 365.0 690 349.4Q694.4 365.0 699.3 374.1Q693.3 368.9 690 375.4Q685.6 367.6 680.7 374.1z" fill="#c9d9e6" opacity=".55"/><path d="M674.4 365.0Q684.5 352.0 690 323.4Q695.5 352.0 705.6 365.0Q690 371.5 674.4 365.0z" fill="#17344a"/><path d="M683.4 348.1Q686.9 339.0 690 323.4Q693.1 339.0 696.6 348.1Q692.3 342.9 690 349.4Q686.9 341.6 683.4 348.1z" fill="#c9d9e6" opacity=".55"/><rect x="1086.4" y="437.6" width="7.2" height="14.4" fill="#0a1420"/><path d="M1057.6 440.0Q1078.7 428.0 1090 401.6Q1101.3 428.0 1122.4 440.0Q1090 446.0 1057.6 440.0z" fill="#17344a"/><path d="M1076.4 424.4Q1083.5 416.0 1090 401.6Q1096.5 416.0 1103.6 424.4Q1094.9 419.6 1090 425.6Q1083.5 418.4 1076.4 424.4z" fill="#c9d9e6" opacity=".55"/><path d="M1063.6 416.0Q1080.8 404.0 1090 377.6Q1099.2 404.0 1116.4 416.0Q1090 422.0 1063.6 416.0z" fill="#17344a"/><path d="M1078.9 400.4Q1084.7 392.0 1090 377.6Q1095.3 392.0 1101.1 400.4Q1094.0 395.6 1090 401.6Q1084.7 394.4 1078.9 400.4z" fill="#c9d9e6" opacity=".55"/><path d="M1069.6 392.0Q1082.9 380.0 1090 353.6Q1097.1 380.0 1110.4 392.0Q1090 398.0 1069.6 392.0z" fill="#17344a"/><path d="M1081.4 376.4Q1085.9 368.0 1090 353.6Q1094.1 368.0 1098.6 376.4Q1093.1 371.6 1090 377.6Q1085.9 370.4 1081.4 376.4z" fill="#c9d9e6" opacity=".55"/><path d="M1075.6 368.0Q1085.0 356.0 1090 329.6Q1095.0 356.0 1104.4 368.0Q1090 374.0 1075.6 368.0z" fill="#17344a"/><path d="M1084.0 352.4Q1087.1 344.0 1090 329.6Q1092.9 344.0 1096.0 352.4Q1092.2 347.6 1090 353.6Q1087.1 346.4 1084.0 352.4z" fill="#c9d9e6" opacity=".55"/><rect x="1325.8" y="445.2" width="8.4" height="16.8" fill="#0a1420"/><path d="M1292.2 448.0Q1316.8 434.0 1330 403.2Q1343.2 434.0 1367.8 448.0Q1330 455.0 1292.2 448.0z" fill="#17344a"/><path d="M1314.1 429.8Q1322.4 420.0 1330 403.2Q1337.6 420.0 1345.9 429.8Q1335.7 424.2 1330 431.2Q1322.4 422.8 1314.1 429.8z" fill="#c9d9e6" opacity=".55"/><path d="M1299.2 420.0Q1319.2 406.0 1330 375.2Q1340.8 406.0 1360.8 420.0Q1330 427.0 1299.2 420.0z" fill="#17344a"/><path d="M1317.1 401.8Q1323.8 392.0 1330 375.2Q1336.2 392.0 1342.9 401.8Q1334.6 396.2 1330 403.2Q1323.8 394.8 1317.1 401.8z" fill="#c9d9e6" opacity=".55"/><path d="M1306.2 392.0Q1321.7 378.0 1330 347.2Q1338.3 378.0 1353.8 392.0Q1330 399.0 1306.2 392.0z" fill="#17344a"/><path d="M1320.0 373.8Q1325.2 364.0 1330 347.2Q1334.8 364.0 1340.0 373.8Q1333.6 368.2 1330 375.2Q1325.2 366.8 1320.0 373.8z" fill="#c9d9e6" opacity=".55"/><path d="M1313.2 364.0Q1324.1 350.0 1330 319.2Q1335.9 350.0 1346.8 364.0Q1330 371.0 1313.2 364.0z" fill="#17344a"/><path d="M1322.9 345.8Q1326.6 336.0 1330 319.2Q1333.4 336.0 1337.1 345.8Q1332.5 340.2 1330 347.2Q1326.6 338.8 1322.9 345.8z" fill="#c9d9e6" opacity=".55"/><rect x="1554.9" y="459.6" width="10.2" height="20.4" fill="#0a1420"/><path d="M1514.1 463.0Q1543.9 446.0 1560 408.6Q1576.1 446.0 1605.9 463.0Q1560 471.5 1514.1 463.0z" fill="#17344a"/><path d="M1540.7 440.9Q1550.8 429.0 1560 408.6Q1569.2 429.0 1579.3 440.9Q1566.9 434.1 1560 442.6Q1550.8 432.4 1540.7 440.9z" fill="#c9d9e6" opacity=".55"/><path d="M1522.6 429.0Q1546.9 412.0 1560 374.6Q1573.1 412.0 1597.4 429.0Q1560 437.5 1522.6 429.0z" fill="#17344a"/><path d="M1544.3 406.9Q1552.5 395.0 1560 374.6Q1567.5 395.0 1575.7 406.9Q1565.6 400.1 1560 408.6Q1552.5 398.4 1544.3 406.9z" fill="#c9d9e6" opacity=".55"/><path d="M1531.1 395.0Q1549.9 378.0 1560 340.6Q1570.1 378.0 1588.9 395.0Q1560 403.5 1531.1 395.0z" fill="#17344a"/><path d="M1547.9 372.9Q1554.2 361.0 1560 340.6Q1565.8 361.0 1572.1 372.9Q1564.3 366.1 1560 374.6Q1554.2 364.4 1547.9 372.9z" fill="#c9d9e6" opacity=".55"/><path d="M1539.6 361.0Q1552.9 344.0 1560 306.6Q1567.1 344.0 1580.4 361.0Q1560 369.5 1539.6 361.0z" fill="#17344a"/><path d="M1551.4 338.9Q1555.9 327.0 1560 306.6Q1564.1 327.0 1568.6 338.9Q1563.1 332.1 1560 340.6Q1555.9 330.4 1551.4 338.9z" fill="#c9d9e6" opacity=".55"/><rect x="1476.7" y="456.8" width="6.6" height="13.2" fill="#0a1420"/><path d="M1450.3 459.0Q1469.6 448.0 1480 423.8Q1490.4 448.0 1509.7 459.0Q1480 464.5 1450.3 459.0z" fill="#17344a"/><path d="M1467.5 444.7Q1474.1 437.0 1480 423.8Q1485.9 437.0 1492.5 444.7Q1484.5 440.3 1480 445.8Q1474.1 439.2 1467.5 444.7z" fill="#c9d9e6" opacity=".55"/><path d="M1455.8 437.0Q1471.5 426.0 1480 401.8Q1488.5 426.0 1504.2 437.0Q1480 442.5 1455.8 437.0z" fill="#17344a"/><path d="M1469.8 422.7Q1475.2 415.0 1480 401.8Q1484.8 415.0 1490.2 422.7Q1483.6 418.3 1480 423.8Q1475.2 417.2 1469.8 422.7z" fill="#c9d9e6" opacity=".55"/><path d="M1461.3 415.0Q1473.5 404.0 1480 379.8Q1486.5 404.0 1498.7 415.0Q1480 420.5 1461.3 415.0z" fill="#17344a"/><path d="M1472.1 400.7Q1476.3 393.0 1480 379.8Q1483.7 393.0 1487.9 400.7Q1482.8 396.3 1480 401.8Q1476.3 395.2 1472.1 400.7z" fill="#c9d9e6" opacity=".55"/><path d="M1466.8 393.0Q1475.4 382.0 1480 357.8Q1484.6 382.0 1493.2 393.0Q1480 398.5 1466.8 393.0z" fill="#17344a"/><path d="M1474.5 378.7Q1477.4 371.0 1480 357.8Q1482.6 371.0 1485.5 378.7Q1482.0 374.3 1480 379.8Q1477.4 373.2 1474.5 378.7z" fill="#c9d9e6" opacity=".55"/><path d="M1290 760q60-330 180-350 120 0 140 350z" fill="#2c4d68"/><path d="M1340 520q50-104 130-112 70 4 104 100-60-50-110-48t-124 60z" fill="#dfe9f0" opacity=".8"/><path d="M0 760V600Q300 540 640 566T1200 556T1600 590V760z" fill="#d5e2ea"/><g id="p-mirador"><path d="M1408 412V318M1546 412V318M1477 412v-90" fill="none" stroke="#5f3c26" stroke-width="8"/><path d="M1392 322l85-54 85 54z" fill="#7a2a2e"/><path d="M1392 322L1477 261L1562 322L1554 324Q1519.6 304.56 1508.24 296Q1494.04 286.12 1477 271Q1459.96 286.12 1445.76 296Q1434.4 304.56 1400 324z" fill="#c9d9e6" opacity=".8"/><path d="M1408 380h138M1408 396h138" fill="none" stroke="#7c5237" stroke-width="6"/><circle cx="1477" cy="344" r="9" fill="#f6bd60" class="luz"/></g><g id="p-correos"><rect x="60" y="392" width="196" height="190" fill="#7a2a2e"/><path d="M46 392L158 308L270 392z" fill="#4a191d"/><path d="M46 392L158 299L270 392L262 394Q216.8 363.76 201.12 351Q181.52 334.52 158 311Q134.48 334.52 114.88 351Q99.2 363.76 54 394z" fill="#c9d9e6" opacity=".8"/><rect x="84" y="430" width="36" height="46" rx="2" fill="#f6bd60" class="luz"/><rect x="196" y="430" width="36" height="46" rx="2" fill="#f6bd60" class="luz"/><rect x="136" y="472" width="44" height="110" rx="3" fill="#3a1417"/><rect x="142" y="480" width="32" height="40" rx="2" fill="#f6bd60" class="luz"/><rect x="96" y="396" width="124" height="26" rx="2" fill="#f3e9d8"/><text x="158" y="415" font-size="19" fill="#7a2a2e" text-anchor="middle" font-family="Georgia,serif" font-weight="bold">Correos</text><rect x="22" y="520" width="34" height="62" rx="6" fill="#a8433f"/><rect x="28" y="534" width="22" height="5" fill="#3a1417"/><path d="M20 520q19-22 38 0z" fill="#a8433f"/><path d="M18 512q21-20 42 0z" fill="#eef4f7"/></g><g id="p-cine"><rect x="300" y="330" width="250" height="250" fill="#1e3a48"/><rect x="286" y="316" width="278" height="20" fill="#17303c"/><path d="M284 316q60-12 140-6t142-2v8z" fill="#eef4f7"/><rect x="372" y="276" width="106" height="46" fill="#17303c"/><rect x="280" y="410" width="290" height="54" rx="4" fill="#7a2a2e"/><rect x="288" y="418" width="274" height="38" rx="2" fill="#f3e9d8"/><text x="425" y="445" font-size="26" fill="#2a2320" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" letter-spacing="8">CINE</text><circle cx="290" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="305" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="320" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="335" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="350" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="365" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="380" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="395" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="410" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="425" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="440" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="455" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="470" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="485" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="500" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="515" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="530" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="545" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="560" cy="408" r="3.6" fill="#f6bd60" class="luz"/><circle cx="290" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="305" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="320" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="335" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="350" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="365" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="380" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="395" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="410" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="425" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="440" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="455" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="470" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="485" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="500" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="515" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="530" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="545" cy="467" r="3.6" fill="#f6bd60" class="luz"/><circle cx="560" cy="467" r="3.6" fill="#f6bd60" class="luz"/><rect x="394" y="486" width="62" height="94" rx="2" fill="#0f1f28"/><rect x="400" y="492" width="24" height="82" rx="1" fill="#f6bd60" class="luz" opacity=".85"/><rect x="427" y="492" width="24" height="82" rx="1" fill="#f6bd60" class="luz" opacity=".85"/><rect x="318" y="488" width="54" height="72" rx="2" fill="#ffe3ad"/><rect x="324" y="494" width="42" height="60" fill="#30505e"/><rect x="480" y="488" width="54" height="72" rx="2" fill="#ffe3ad"/><rect x="486" y="494" width="42" height="60" fill="#7a2a2e"/><rect x="330" y="354" width="28" height="34" rx="2" fill="#f6bd60" class="luz"/><rect x="492" y="354" width="28" height="34" rx="2" fill="#f6bd60" class="luz"/><circle cx="425" cy="298" r="14" fill="#f6bd60" class="luz"/></g><g id="p-ventanas"><rect x="600" y="250" width="196" height="330" fill="#8a5a3a"/><path d="M586 250L698 180L810 250z" fill="#4c2f1e"/><path d="M586 250L698 171L810 250L802 252Q756.8 226.8 741.12 216Q721.52 202.6 698 183Q674.48 202.6 654.88 216Q639.2 226.8 594 252z" fill="#c9d9e6" opacity=".8"/><rect x="622" y="276" width="38" height="44" rx="2" fill="#5a3a28" class=""/><path d="M641 276v44M622 298h38" fill="none" stroke="#4c2f1e" stroke-width="3"/><rect x="618" y="320" width="46" height="5" fill="#eef4f7"/><rect x="678" y="276" width="38" height="44" rx="2" fill="#f6bd60" class="luz"/><path d="M697 276v44M678 298h38" fill="none" stroke="#4c2f1e" stroke-width="3"/><rect x="674" y="320" width="46" height="5" fill="#eef4f7"/><rect x="734" y="276" width="38" height="44" rx="2" fill="#f6bd60" class="luz"/><path d="M753 276v44M734 298h38" fill="none" stroke="#4c2f1e" stroke-width="3"/><rect x="730" y="320" width="46" height="5" fill="#eef4f7"/><rect x="622" y="338" width="38" height="44" rx="2" fill="#f6bd60" class="luz"/><path d="M641 338v44M622 360h38" fill="none" stroke="#4c2f1e" stroke-width="3"/><rect x="618" y="382" width="46" height="5" fill="#eef4f7"/><rect x="678" y="338" width="38" height="44" rx="2" fill="#f6bd60" class="luz"/><path d="M697 338v44M678 360h38" fill="none" stroke="#4c2f1e" stroke-width="3"/><rect x="674" y="382" width="46" height="5" fill="#eef4f7"/><rect x="734" y="338" width="38" height="44" rx="2" fill="#5a3a28" class=""/><path d="M753 338v44M734 360h38" fill="none" stroke="#4c2f1e" stroke-width="3"/><rect x="730" y="382" width="46" height="5" fill="#eef4f7"/><rect x="622" y="400" width="38" height="44" rx="2" fill="#f6bd60" class="luz"/><path d="M641 400v44M622 422h38" fill="none" stroke="#4c2f1e" stroke-width="3"/><rect x="618" y="444" width="46" height="5" fill="#eef4f7"/><rect x="678" y="400" width="38" height="44" rx="2" fill="#f6bd60" class="luz"/><path d="M697 400v44M678 422h38" fill="none" stroke="#4c2f1e" stroke-width="3"/><rect x="674" y="444" width="46" height="5" fill="#eef4f7"/><rect x="734" y="400" width="38" height="44" rx="2" fill="#f6bd60" class="luz"/><path d="M753 400v44M734 422h38" fill="none" stroke="#4c2f1e" stroke-width="3"/><rect x="730" y="444" width="46" height="5" fill="#eef4f7"/><rect x="622" y="462" width="38" height="44" rx="2" fill="#f6bd60" class="luz"/><path d="M641 462v44M622 484h38" fill="none" stroke="#4c2f1e" stroke-width="3"/><rect x="618" y="506" width="46" height="5" fill="#eef4f7"/><rect x="678" y="462" width="38" height="44" rx="2" fill="#5a3a28" class=""/><path d="M697 462v44M678 484h38" fill="none" stroke="#4c2f1e" stroke-width="3"/><rect x="674" y="506" width="46" height="5" fill="#eef4f7"/><rect x="734" y="462" width="38" height="44" rx="2" fill="#f6bd60" class="luz"/><path d="M753 462v44M734 484h38" fill="none" stroke="#4c2f1e" stroke-width="3"/><rect x="730" y="506" width="46" height="5" fill="#eef4f7"/><rect x="680" y="534" width="36" height="46" rx="2" fill="#3a2316"/></g><g id="p-cafe"><rect x="1080" y="408" width="206" height="176" fill="#2f5a4a"/><path d="M1066 408L1183 332L1300 408z" fill="#1d3a30"/><path d="M1066 408L1183 323L1300 408L1292 410Q1244.8 382.64 1228.32 371Q1207.72 356.28 1183 335Q1158.28 356.28 1137.68 371Q1121.2 382.64 1074 410z" fill="#c9d9e6" opacity=".8"/><rect x="1100" y="456" width="64" height="70" rx="2" fill="#f6bd60" class="luz"/><path d="M1132 456v70M1100 488h64" fill="none" stroke="#1d3a30" stroke-width="4"/><rect x="1212" y="456" width="48" height="128" rx="3" fill="#1d3a30"/><rect x="1219" y="464" width="34" height="60" rx="2" fill="#f6bd60" class="luz"/><path d="M1092 440h110l10 18H1082z" fill="#f3e9d8"/><path d="M1100 440h16l-2 18h-18zM1132 440h16v18h-17zM1164 440h16l4 18h-18z" fill="#a8433f"/><rect x="1220" y="360" width="24" height="46" fill="#1d3a30"/><path d="M1232 352c-10-16 10-22 0-40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".25"/><circle cx="1183" cy="404" r="0" fill="none"/><g><rect x="1284" y="430" width="44" height="34" rx="3" fill="#f3e9d8"/><path d="M1294 440h18v10q0 8-9 8t-9-8zM1312 442h6v8h-6" fill="#7a2a2e"/><path d="M1286 426h44" fill="none" stroke="#1d3a30" stroke-width="4"/></g></g><g id="p-arbol"><path d="M822 596Q893 566 940 430Q987 566 1058 596Q940 618 822 596z" fill="#234a38"/><path d="M844 520Q902 490 940 360Q978 490 1036 520Q940 542 844 520z" fill="#2a5742"/><path d="M866 446Q910 416 940 300Q970 416 1014 446Q940 468 866 446z" fill="#31644c"/><path d="M890 376Q920 346 940 246Q960 346 990 376Q940 398 890 376z" fill="#3a7257"/><rect x="926" y="600" width="28" height="34" fill="#4c2f1e"/><circle cx="922.048" cy="328.797" r="4.4" fill="#f6bd60" class="luz"/><circle cx="957.952" cy="333.648" r="4.4" fill="#f6bd60" class="luz"/><circle cx="914.128" cy="358.619" r="4.4" fill="#f6bd60" class="luz"/><circle cx="965.872" cy="357.268" r="4.4" fill="#a9d6e5" class="luz"/><circle cx="906.208" cy="396.883" r="4.4" fill="#f6bd60" class="luz"/><circle cx="973.792" cy="389.923" r="4.4" fill="#a9d6e5" class="luz"/><circle cx="898.288" cy="421.939" r="4.4" fill="#ffe3ad" class="luz"/><circle cx="940" cy="423.269" r="4.4" fill="#e07a5f" class="luz"/><circle cx="981.712" cy="420.481" r="4.4" fill="#f6bd60" class="luz"/><circle cx="890.368" cy="457.26" r="4.4" fill="#e07a5f" class="luz"/><circle cx="940" cy="453.004" r="4.4" fill="#ffe3ad" class="luz"/><circle cx="989.632" cy="450.619" r="4.4" fill="#e07a5f" class="luz"/><circle cx="882.448" cy="485.874" r="4.4" fill="#e07a5f" class="luz"/><circle cx="920.816" cy="477.402" r="4.4" fill="#a9d6e5" class="luz"/><circle cx="959.184" cy="479.909" r="4.4" fill="#f6bd60" class="luz"/><circle cx="997.552" cy="484.664" r="4.4" fill="#ffe3ad" class="luz"/><circle cx="874.528" cy="512.711" r="4.4" fill="#e07a5f" class="luz"/><circle cx="918.176" cy="507.639" r="4.4" fill="#a9d6e5" class="luz"/><circle cx="961.824" cy="515.151" r="4.4" fill="#f6bd60" class="luz"/><circle cx="1005.47" cy="519.326" r="4.4" fill="#a9d6e5" class="luz"/><circle cx="866.608" cy="547.92" r="4.4" fill="#e07a5f" class="luz"/><circle cx="903.304" cy="546.416" r="4.4" fill="#a9d6e5" class="luz"/><circle cx="940" cy="536.951" r="4.4" fill="#f6bd60" class="luz"/><circle cx="976.696" cy="543.925" r="4.4" fill="#f6bd60" class="luz"/><circle cx="1013.39" cy="545.385" r="4.4" fill="#ffe3ad" class="luz"/><circle cx="858.688" cy="574.556" r="4.4" fill="#f6bd60" class="luz"/><circle cx="899.344" cy="569.063" r="4.4" fill="#f6bd60" class="luz"/><circle cx="940" cy="571.264" r="4.4" fill="#e07a5f" class="luz"/><circle cx="980.656" cy="573.441" r="4.4" fill="#f6bd60" class="luz"/><circle cx="1021.31" cy="578.514" r="4.4" fill="#ffe3ad" class="luz"/><path d="M940.0 212.0L946.9 228.5L964.7 230.0L951.1 241.6L955.3 259.0L940.0 249.7L924.7 259.0L928.9 241.6L915.3 230.0L933.1 228.5z" fill="#f6bd60" class="luz"/></g><g id="p-taller"><rect x="330" y="640" width="180" height="104" fill="#3b6272"/><path d="M316 640L420 586L524 640z" fill="#1a3440"/><path d="M316 640L420 577L524 640L516 642Q474 622.56 459.6 614Q441.6 604.12 420 589Q398.4 604.12 380.4 614Q366 622.56 324 642z" fill="#c9d9e6" opacity=".8"/><rect x="352" y="668" width="40" height="40" rx="2" fill="#f6bd60" class="luz"/><path d="M372 672v32M356 688h32M360 676l24 24M384 676l-24 24" fill="none" stroke="#1a3440" stroke-width="2.5"/><rect x="440" y="668" width="40" height="76" rx="2" fill="#1a3440"/></g><g id="p-calle"><path d="M700 748V636" fill="none" stroke="#16293e" stroke-width="8"/><path d="M684 636h32l-6-36h-20z" fill="#f6bd60" class="luz"/><path d="M680 600h40l-20-16z" fill="#16293e"/><path d="M676 598q24-26 48 0z" fill="#eef4f7"/><ellipse cx="700" cy="748" rx="22" ry="5" fill="#9fb4c6"/><path d="M724 660h66l12 12-12 12h-66z" fill="#7c5237"/><text x="757" y="677" font-size="14" fill="#f3e9d8" text-anchor="middle" font-family="Georgia,serif" font-style="italic">¿Por aquí?</text></g><g id="p-recreativos"><path d="M1100 742V664h210v78z" fill="#7a2a2e"/><path d="M1084 668l122-64 122 64z" fill="#f3e9d8"/><path d="M1084 668l122-64-82 64zM1165 668l41-64 0 64zM1247 668l-41-64 82 64z" fill="#a8433f"/><rect x="1122" y="684" width="54" height="58" rx="4" fill="#16293e"/><rect x="1130" y="692" width="38" height="24" rx="2" fill="#5a90b0" class="luz2"/><circle cx="1140" cy="728" r="4" fill="#f6bd60"/><circle cx="1156" cy="728" r="4" fill="#a8433f"/><circle cx="1244" cy="708" r="28" fill="#f3e9d8"/><path d="M1244 708L1272.0 708.0A28 28 0 0 1 1263.8 727.8z" fill="#a8433f"/><path d="M1244 708L1244.0 736.0A28 28 0 0 1 1224.2 727.8z" fill="#f6bd60"/><path d="M1244 708L1216.0 708.0A28 28 0 0 1 1224.2 688.2z" fill="#a8433f"/><path d="M1244 708L1244.0 680.0A28 28 0 0 1 1263.8 688.2z" fill="#f6bd60"/><circle cx="1244" cy="708" r="5" fill="#2a2320"/></g><path d="M0 760v-14q200-14 420-4t420-6 380 8 380-6v22z" fill="#eef4f7"/></svg><canvas id="nieve-pueblo" aria-hidden="true"></canvas><button type="button" class="punto" data-sitio="correos" style="left:1.3%;top:40.8%;width:15.6%;height:36.2%"><span>Correos</span></button><button type="button" class="punto" data-sitio="cine" style="left:17.5%;top:34.5%;width:18.1%;height:42.1%"><span>El cine</span></button><button type="button" class="punto" data-sitio="ventanas" style="left:36.9%;top:23.7%;width:13.5%;height:52.6%"><span>La casa de las doce ventanas</span></button><button type="button" class="punto" data-sitio="arbol" style="left:51.5%;top:27.1%;width:14.5%;height:56.6%"><span>El árbol de la plaza</span></button><button type="button" class="punto" data-sitio="cafe" style="left:66.6%;top:42.9%;width:16.5%;height:34.2%"><span>El Café de las Tres Horas</span></button><button type="button" class="punto" data-sitio="recreativos" style="left:67.5%;top:79%;width:15.6%;height:19.2%"><span>Los recreativos</span></button><button type="button" class="punto" data-sitio="taller" style="left:19.5%;top:76.3%;width:13.5%;height:21.8%"><span>El taller de copos</span></button><button type="button" class="punto" data-sitio="calle" style="left:41.7%;top:76%;width:8.8%;height:23.2%"><span>La calle de las luces</span></button><button type="button" class="punto" data-sitio="mirador" style="left:86%;top:35%;width:13.4%;height:20%"><span>El mirador</span></button></div></div>
+<div class="bola"><button type="button" class="btn-2" id="agitar">Agitar el pueblo como una bola de nieve</button><p id="bola-txt" aria-live="polite"></p></div>
+<ul class="lugares"><li><button type="button" data-sitio="correos"><b>Correos</b><span>Cartas para cada momento y mensajitos cortos.</span></button></li><li><button type="button" data-sitio="cine"><b>El cine</b><span>Una película corta y una sesión con tus mensajes.</span></button></li><li><button type="button" data-sitio="ventanas"><b>La casa de las doce ventanas</b><span>Doce sorpresas, una detrás de cada ventana.</span></button></li><li><button type="button" data-sitio="arbol"><b>El árbol de la plaza</b><span>Seis adornos con algo escrito detrás.</span></button></li><li><button type="button" data-sitio="cafe"><b>El Café de las Tres Horas</b><span>Donde te pongo a prueba. Con cariño.</span></button></li><li><button type="button" data-sitio="recreativos"><b>Los recreativos</b><span>Una ruleta y una máquina de recuerdos.</span></button></li><li><button type="button" data-sitio="taller"><b>El taller de copos</b><span>Diseña el tuyo y llévatelo en una imagen.</span></button></li><li><button type="button" data-sitio="calle"><b>La calle de las luces</b><span>Una historia corta en la que decides tú.</span></button></li><li><button type="button" data-sitio="mirador"><b>El mirador</b><span>Para cuando me eches de menos.</span></button></li></ul>
+</section>
+
+<section class="cap cap-para-ti" id="para-ti" data-cap="7" aria-labelledby="h-para-ti">
+<header class="cap-cab"><h2 id="h-para-ti">Esto es para ti</h2><p>Un talonario con seis vales de verdad. No caducan, los canjeas escribiéndome.</p></header>
+<ul class="vales" id="vales"></ul>
+<div class="confesiones"><h3>Cosas que nunca te he dicho</h3><p>Las pienso a menudo y en una llamada no me salen. Así que te las dejo dobladas.</p><div id="confesiones"></div></div>
+<div class="razones"><h3>Doce razones, y me dejo muchas fuera</h3><ol id="razones"></ol></div>
+<div class="promesas"><h3>Lo que te prometo</h3><p>Ocho promesas de verdad. Si tocas una, su farolillo se queda encendido en este dispositivo.</p><ul id="promesas"></ul><p class="nota" id="promesas-num" aria-live="polite"></p></div>
+</section>
+
+<section class="cap cap-queda" id="queda" data-cap="8" aria-labelledby="h-queda">
+<header class="cap-cab"><h2 id="h-queda">Lo que todavía nos queda</h2><p>No sé cuándo podremos tachar estas cosas, pero me hace ilusión pensar que algún día sí.</p></header>
+<ul class="planes"><li><h3>Ese primer abrazo</h3><p>Después de tantos años hablando, poder darte uno en persona.</p></li><li><h3>Un viaje juntos</h3><p>Berlín estaría genial, pero también me vale cualquier sitio que te haga ilusión.</p></li><li><h3>Una Navidad cerca</h3><p>Compartir una de estas fechas sin una pantalla de por medio.</p></li><li><h3>Planes sin guion</h3><p>Pasar el día juntos, hacer alguna tontería y crear recuerdos nuevos.</p></li></ul>
+<div class="dos-papeles">
+<form class="deseos" id="deseos"><h3>Tu turno</h3><p>Lo que escribas aquí se queda en este navegador. No me llega a mí ni a nadie.</p>
+<label for="d-0">Un deseo para ti</label><input id="d-0" maxlength="160" autocomplete="off">
+<label for="d-1">Uno para los dos</label><input id="d-1" maxlength="160" autocomplete="off">
+<label for="d-2">Un sueño, el que sea</label><input id="d-2" maxlength="160" autocomplete="off">
+<label for="d-veamos">¿Qué te gustaría que hiciéramos el día que nos veamos?</label><textarea id="d-veamos" rows="3" maxlength="600"></textarea>
+<div class="fila"><button class="btn" type="submit">Guardar mis deseos</button><button class="enlace" type="button" id="deseos-borrar">Borrarlos</button></div><p class="nota" id="deseos-nota" aria-live="polite"></p></form>
+<div class="capsula" id="capsula"><h3>Cápsula para diciembre de 2027</h3>
+<div class="capsula-cerrada" id="cap-cerrada"><div class="bote" aria-hidden="true"><svg viewBox="0 0 200 260"><rect x="52" y="6" width="96" height="30" rx="5" fill="#8a5a3a"/><path d="M58 36h84q26 18 26 48v140q0 30-30 30H62q-30 0-30-30V84q0-30 26-48z" fill="#cfe4ee" opacity=".16"/><path d="M58 36h84q26 18 26 48v140q0 30-30 30H62q-30 0-30-30V84q0-30 26-48z" fill="none" stroke="#cfe4ee" stroke-width="3" opacity=".7"/><g transform="rotate(-9 100 160)"><rect x="58" y="116" width="84" height="86" rx="3" fill="#f3e9d8"/><path d="M58 116l42 40 42-40" fill="none" stroke="#c3ad83" stroke-width="3"/></g><path d="M36 92q64 16 128 0" stroke="#a8433f" stroke-width="7" fill="none"/><circle cx="100" cy="100" r="17" fill="#a8433f"/><text x="100" y="106" font-size="17" fill="#ffe3ad" text-anchor="middle" font-family="Georgia,serif">27</text></svg></div>
+<p id="cap-estado"></p><button type="button" class="btn-2" id="cap-abrir">Romper el sello</button></div>
+<div class="capsula-abierta" id="cap-abierta" hidden><p>Hola, miniña. Si estás leyendo esto es diciembre de 2027 y ha pasado un año entero desde que preparé este regalo.</p><p>Espero que sigamos igual de unidos, o más. Espero que hayas tenido un año con momentos de paz, risas que te duelan en la tripa y personas que te cuiden como te mereces. Espero que sigas siendo tan tú como siempre, porque eso es lo más bonito que tienes.</p><p>Ojalá para cuando leas esto nos hayamos visto por fin y ese abrazo ya no sea una promesa en una pantalla, sino un recuerdo de verdad. Y si todavía no se ha dado el momento, no pasa nada: seguimos esperando con la misma ilusión.</p><p>Espero que seas feliz, peque. Y que nunca se te olvide que tu bestie sigue aquí, exactamente al otro lado del teléfono, para lo que haga falta.</p><p class="firma">Lex, Navidad de 2026</p><button type="button" class="enlace" id="cap-cerrar">Volver a cerrarla</button></div>
+<form id="cap-nota"><label for="nota-2027">¿Quieres dejarle una nota a la Ale de 2027?</label><textarea id="nota-2027" rows="3" maxlength="1200"></textarea><div class="fila"><button type="submit" class="btn-2">Guardarla en la cápsula</button></div><p class="nota" id="nota-estado" aria-live="polite"></p></form></div>
 </div>
 </section>
-<div class="acto" data-acto="VI"><span class="acto-num" aria-hidden="true">VI</span><p class="acto-titulo"><span>Acto VI</span>Para terminar</p><p class="acto-lema mano">Lo he dejado para el final a propósito.</p></div>
-<section id="c8" data-t="Una carta para ti">
-<h2>Una carta para ti</h2>
-<div id="carta" class="carta">
-<button id="sobre" class="sobre" type="button" aria-expanded="false">Abrir la carta</button>
-<article id="papel" class="papel" tabindex="-1">
-<p>Hola, miniña:</p>
+
+<section class="cap cap-carta" id="carta" data-cap="9" aria-labelledby="h-carta">
+<h2 id="h-carta">Una carta para ti</h2>
+<button type="button" class="sobre con-js" id="sobre"><span class="solapa" aria-hidden="true"></span><span class="sobre-txt">Ale</span><span class="lacre" aria-hidden="true">L</span><span class="sobre-abrir">Abrir la carta</span></button>
+<article class="papel" id="papel"><p>Hola, miniña:</p>
 <p>Para tu cumpleaños te hice un quiz y, con las Navidades por delante, me apetecía hacerte algo distinto. Algo que no tuvieras que contestar, que pudieras recorrer a tu ritmo y volver a abrir dentro de unos meses o de unos años. A mí me sale demostrar el cariño con detalles, y esta vez quería uno que pudieras guardar.</p>
 <p>Así que me he puesto a escribirte esta carta, y llevo un buen rato pensando por dónde empezar. Creo que lo más sincero es empezar por lo más sencillo: gracias. Estoy muy agradecido de que aparecieras en mi vida en 2020, cuando ninguno de los dos tenía ni idea de lo que acababa de empezar.</p>
 <p>Porque empezó de la forma más normal del mundo. Primero un amigo tuyo, luego nos seguimos en Instagram y, de repente, estábamos hablando. Éramos unos críos. Con el tiempo nos pasamos a Discord, empezamos a jugar juntos a Fortnite, a Rocket League y a lo que se nos ocurriera, y sin darnos cuenta dejamos de ser dos personas que juegan juntas para ser dos personas que se lo cuentan todo. No sabría decirte el día exacto en que pasó. Fue poco a poco.</p>
@@ -660,103 +220,71 @@
 <p>Ojalá tengas unas Navidades tranquilas, con gente que te quiera, con motivos para reírte y con tiempo para descansar. Y si estas fechas te pillan regular, ya sabes dónde estoy.</p>
 <p>Perdona si me he alargado, neni. Es que tenía seis años de cosas que decirte. Aunque esta Navidad vuelva a tocarnos estar separados por más de 800 kilómetros, quiero que sepas que siempre tienes a tu bestie a un mensaje de distancia. No importa dónde estés, cómo te encuentres ni qué esté pasando. Siempre puedes contar conmigo.</p>
 <p>Mientras tanto te mando un abrazo desde aquí, que ya sé que no cuenta como el primero, pero algo es. Feliz Navidad, miniña. Y sí, yo también te quiero un montón.</p>
-<p class="firma">Con muchísimo cariño,<br>Lex, tu bestie a distancia. :)</p>
-</article></div>
+<p>Con muchísimo cariño,<br>Lex, tu bestie a distancia. :)</p><div class="papel-pie"><button type="button" class="enlace" id="imprimir">Imprimirla o guardarla en PDF</button></div></article>
 </section>
-<section id="c35" data-t="La última sorpresa">
-<h2>La última sorpresa</h2>
-<canvas id="fuegos" class="fuegos-canvas" aria-label="Espectáculo de fuegos artificiales de estrellas doradas" role="img"></canvas>
-<div class="ultima-sorpresa-texto sorpresa-final">
-<p class="final-destacado">Si has llegado hasta aquí es que has recorrido cada rincón que he preparado para ti. Y no te imaginas la sonrisa que tengo sabiendo que lo estás leyendo.</p>
-<p>Llevo días y semanas pensando en cómo hacer algo que estuviera a la altura de lo que significas para mí. No quería frases hechas ni regalos vacíos. Quería que sintieras, en cada botón, en cada palabra y en cada sorpresa, que aunque estemos a más de 800 kilómetros, te tengo presente todos los días.</p>
-<p>No hay nadie como tú en mi vida, miniña. Eres mi hermana elegida, mi cable a tierra cuando todo en la cabeza me va a mil por hora, y la persona con la que puedo compartir risas tontas o silencios de una hora en llamada sin sentirme raro.</p>
-<p>Esto no es un punto y final. Es el recordatorio de que llevamos seis años construyendo algo precioso y de que todavía nos queda un universo entero por vivir juntos.</p>
-<p class="final-despedida">Te quiero un montón, peque. Feliz Navidad de tu bestie a distancia. ✦</p>
+
+<section class="ultima" id="ultima" data-cap="10" aria-labelledby="h-ultima">
+<header><h2 id="h-ultima">La última luz</h2><p>Si has llegado hasta aquí es que has recorrido cada rincón. Y no te imaginas la sonrisa que tengo sabiendo que lo estás leyendo.</p></header>
+<div class="cables" id="cables"></div>
+<p class="cables-num" id="cables-num" aria-live="polite"></p>
+<div class="falta" id="falta">
+<button type="button" class="bombilla-final" id="bombilla-final"><svg viewBox="0 0 120 190" aria-hidden="true"><circle class="aura" cx="60" cy="110" r="60" fill="url(#brillo)"/><path d="M44 0h32v42H44z" fill="#2b3f55"/><path d="M44 12h32M44 24h32M44 36h32" stroke="#0b1624" stroke-width="3"/><path class="cristal" d="M60 186C31 162 16 131 18 99 20 63 37 42 60 42s40 21 42 57c2 32-13 63-42 87z"/><path class="filamento" d="M52 44L44 94l7-15 6 15 6-15 6 15 7-15-8-35" fill="none" stroke-width="2.5"/></svg><span id="bf-txt">Falta una</span></button>
+<div class="falta-txt" id="falta-txt" hidden>
+<p class="grande" id="falta-frase">Esta se enciende el día de nuestro primer abrazo.</p>
+<p id="falta-largo">He puesto una luz por cada recuerdo que tenemos guardado y he dejado sitio para el que nos falta. No es un fallo de la página, es un hueco a propósito. Cuando llegue ese día, vuelve aquí y enciéndela tú.</p>
+<button type="button" class="enlace" id="ya-dia">¿Ya ha llegado el día?</button>
+<form id="form-abrazo" hidden><label for="fecha-abrazo">¿Qué día fue?</label><input type="date" id="fecha-abrazo" required min="2026-12-01"><div class="fila"><button class="btn" type="submit">Encenderla</button><button class="enlace" type="button" id="abrazo-no">Todavía no</button></div><p class="nota" id="abrazo-nota" aria-live="polite"></p></form>
+<button type="button" class="enlace" id="abrazo-deshacer" hidden>Me he equivocado, apágala</button>
+</div></div>
+<div class="despedida" id="despedida">
+<p>No quería frases hechas ni regalos vacíos. Quería que sintieras, en cada rincón de esto, que aunque estemos lejos te tengo presente todos los días.</p>
+<p>Eres mi hermana elegida, mi cable a tierra cuando la cabeza me va a mil por hora, y la persona con la que puedo compartir risas tontas o silencios de una hora en llamada sin sentirme raro.</p>
+<p>Gracias por estos seis años, Ale. Te quiero un montón, miniña. Aquí está tu bestie, a un mensaje de distancia, hoy y siempre.</p>
+<p class="firma">Lex</p>
+<div class="contador"><p>No sé el día exacto en que empezó, fue poco a poco. Contando solo desde que terminó 2020, llevamos como mínimo</p><p class="cifra" id="contador" role="timer" aria-live="off"></p><p class="nota" id="contador-nota"></p></div>
+<div class="fila centro"><button type="button" class="btn-2" id="momento">Guardar este momento</button><a class="enlace" href="#portada" id="volver">Volver al principio</a></div><p class="nota" id="momento-nota" aria-live="polite"></p>
 </div>
-<div class="contador-final">
-<p>No sé el día exacto en que empezó (fue poco a poco, en algún momento de 2020), así que cuento lo seguro: desde que terminó 2020 llevamos, como mínimo:</p>
-<div id="contador-tiempo-amistad" class="contador-tiempo-amistad" aria-live="polite">Contando…</div>
-</div>
-<div class="acciones-finales">
-<button id="guardar-final-fecha" class="btn" type="button">Guardar este momento en el corazón ✦</button>
-<p id="estado-final-guardado" class="estado-deseo" aria-live="polite"></p>
-</div>
-</section>
-<section id="c47" data-t="El final fotográfico" class="ancha">
-<h2>Todos nuestros recuerdos, juntos</h2>
-<p>Para terminar, quería ver todos nuestros recuerdos a la vez. Uno a uno, hasta que no falte ninguno.</p>
-<div id="final-foto" class="final-foto" aria-label="Composición final con todos los recuerdos">
-<div class="final-centro"><span class="mano">Ale &amp; Lex</span><strong>2020 — siempre</strong><small id="final-cuenta">0 de 35</small></div>
-</div>
-<button id="final-repetir" class="btn btn-secundario" type="button">Volver a verlo</button>
-</section>
-<section id="c9" data-t="Hasta siempre, miniña" class="final">
-<h2>Y esto no es el final de lo nuestro</h2>
-<p>Gracias por estos seis años, Ale. Me hace muy feliz tenerte en mi vida y saber que, aunque estemos lejos, siempre nos tenemos.</p>
-<p>Te quiero un montón, miniña. Aquí está tu bestie, a un mensaje de distancia, hoy y siempre.</p>
-<a class="btn volver" href="#c1">Volver a ver el regalo</a>
+<footer><button type="button" class="copo-secreto" id="copo-secreto" aria-label="Copo de nieve"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path id="br" d="M20 20V4M20 9l-4-4M20 9l4-4M20 14l-3-3M20 14l3-3"/><use href="#br" transform="rotate(60 20 20)"/><use href="#br" transform="rotate(120 20 20)"/><use href="#br" transform="rotate(180 20 20)"/><use href="#br" transform="rotate(240 20 20)"/><use href="#br" transform="rotate(300 20 20)"/></g></svg></button>
+<p id="secreto" hidden>Lo has encontrado. Este copo no estaba de adorno: estaba esperando a que lo tocaras tres veces para decirte que, de todas las personas que podía haberme encontrado en internet, me alegro muchísimo de que fueras tú.</p>
+<p>Hecho en Cataluña para Cáceres. Navidad de 2026.</p></footer>
 </section>
 </main>
 
-<footer class="footer-regalo">
-<p>Hecho con todo el cariño del mundo desde Cataluña para Cáceres <button id="copo-secreto" class="copo-secreto" type="button" aria-label="Copo decorativo">✦</button> Navidad 2026</p>
-<p class="contador-footer">Amigos desde 2020 · Más de 800 kilómetros · Un lazo para siempre</p>
-<small class="secreto-footer">Si estás leyendo esto es que has llegado hasta el final de verdad. Eres de las buenas, Ale. Gracias por ser mi persona favorita. :)</small>
-<p id="secreto-encontrado" class="secreto-encontrado mano" aria-live="polite" hidden>Lo has encontrado. Este copo no estaba de adorno: estaba esperando a que lo tocaras tres veces para decirte que, de todas las personas que podía haberme encontrado en internet, me alegro muchísimo de que fueras tú.</p>
-</footer>
+<aside class="reproductor" id="reproductor" aria-label="Música de fondo" hidden><div class="yt"><div id="yt-player"></div></div><div class="rep-ctl"><button type="button" id="rep-play">Pausar</button><label class="solo-lector" for="rep-vol">Volumen</label><input id="rep-vol" type="range" min="0" max="100" value="35"><button type="button" id="rep-cerrar" aria-label="Quitar la música">×</button></div><p class="nota" id="rep-nota" aria-live="polite"></p></aside>
 
-<aside id="widget-logros" class="widget-logros" aria-label="Tus logros en este regalo">
-<button id="btn-abrir-logros" class="btn-abrir-logros" type="button" aria-expanded="false" aria-label="Ver logros y trofeos desbloqueados">🏅 <span id="contador-logros-num">0/11</span></button>
-<div id="modal-logros" class="modal-logros" hidden>
-<div class="cabecera-logros">
-<h3>Tus logros de Navidad</h3>
-<button id="btn-cerrar-logros" class="cerrar-logros" type="button" aria-label="Cerrar ventana de logros">×</button>
-</div>
-<p class="desc-logros">Descubre secretos por la web para desbloquear todas las insignias.</p>
-<ul class="lista-logros">
-<li id="logro-inicio" class="item-logro"><span class="logro-icono">🎁</span><div><strong>Bienvenida</strong><small>Abriste el regalo por primera vez</small></div></li>
-<li id="logro-universo" class="item-logro"><span class="logro-icono">✦</span><div><strong>Astrónoma</strong><small>Exploraste el universo de estrellas</small></div></li>
-<li id="logro-museo" class="item-logro"><span class="logro-icono">🏛</span><div><strong>Curadora de Recuerdos</strong><small>Visitaste las piezas de nuestro museo</small></div></li>
-<li id="logro-quiz" class="item-logro"><span class="logro-icono">🎯</span><div><strong>Mejor Amiga Oficial</strong><small>Completaste el test de nuestra amistad</small></div></li>
-<li id="logro-tesoro" class="item-logro"><span class="logro-icono">🗝</span><div><strong>Cazadora de Estrellas</strong><small>Encontraste las 5 pistas ocultas</small></div></li>
-<li id="logro-cajas" class="item-logro"><span class="logro-icono">🎀</span><div><strong>Coleccionista de Vales</strong><small>Abriste las 6 cajas de regalos</small></div></li>
-<li id="logro-capsula" class="item-logro"><span class="logro-icono">⏳</span><div><strong>Viajera del Tiempo</strong><small>Abriste la cápsula de 2027</small></div></li>
-<li id="logro-final" class="item-logro"><span class="logro-icono">👑</span><div><strong>Amistad Legendaria</strong><small>Llegaste hasta la última sorpresa</small></div></li>
-<li id="logro-album" class="item-logro"><span class="logro-icono">📷</span><div><strong>Guardiana del Álbum</strong><small>Sacaste todos los recuerdos al azar</small></div></li>
-<li id="logro-musica" class="item-logro"><span class="logro-icono">🎧</span><div><strong>Dos Mundos</strong><small>Descubriste nuestra próxima canción</small></div></li>
-<li id="logro-secreto" class="item-logro"><span class="logro-icono">❄</span><div><strong>Ojo de Lince</strong><small>Encontraste la sorpresa escondida</small></div></li>
-</ul>
-</div>
-</aside>
+<dialog class="indice" id="indice" aria-labelledby="t-indice"><div class="sitio-cab"><h2 id="t-indice">Índice</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></div>
+<div class="indice-cuerpo"><nav aria-label="Índice del regalo"><ol class="indice-caps" id="indice-caps"><li><a href="#historia">Empezó en 2020</a></li><li><a href="#distancia">Entre Cataluña y Cáceres</a></li><li><a href="#recuerdos">Lo que hemos guardado</a></li><li><a href="#cosas">Nuestras cosas</a></li><li><a href="#musica">Nuestra música</a></li><li><a href="#pueblo">El pueblo</a></li><li><a href="#para-ti">Para ti</a></li><li><a href="#queda">Lo que nos queda</a></li><li><a href="#carta">La carta</a></li><li><a href="#ultima">La última luz</a></li></ol></nav>
+<div><h3>Luces por encontrar</h3><p class="nota" id="luces-num"></p><ul class="indice-luces" id="indice-luces"></ul></div>
+<div><h3>Cinco estrellas escondidas</h3><p>Hay cinco estrellas repartidas por el regalo. Si las encuentras todas, se abre algo.</p><ol class="indice-pistas" id="indice-pistas"></ol><p class="cofre" id="cofre" hidden></p>
+<div class="fila"><button type="button" class="btn-2" id="ind-musica">Poner música</button><button type="button" class="enlace" id="reabrir">Volver a abrir el regalo</button></div></div></div></dialog>
 
-<dialog id="visor" class="visor" aria-label="Recuerdo a pantalla completa">
-<div class="visor-fondo" aria-hidden="true"></div>
-<figure class="visor-figura"><img id="visor-img" alt=""><figcaption id="visor-pie" class="visor-pie"></figcaption></figure>
-<div class="visor-barra"><span id="visor-cuenta" class="visor-cuenta"></span><a id="visor-original" class="visor-original" href="#" target="_blank" rel="noopener">Ver original</a></div>
-<button id="visor-cerrar" class="visor-btn visor-cerrar" type="button" aria-label="Cerrar">×</button>
-<button id="visor-ant" class="visor-btn visor-ant" type="button" aria-label="Recuerdo anterior">‹</button>
-<button id="visor-sig" class="visor-btn visor-sig" type="button" aria-label="Recuerdo siguiente">›</button>
-</dialog>
+<dialog class="visor" id="visor" aria-label="Recuerdo en grande"><div class="visor-barra"><p id="vi-num"></p><div><button type="button" id="vi-zoom">Ver entera</button><a id="vi-orig" href="#" target="_blank" rel="noopener">Original</a><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></div></div>
+<div class="visor-lienzo" id="vi-lienzo" tabindex="0"><img id="vi-img" alt=""></div>
+<button type="button" class="flecha" id="vi-ant" aria-label="Anterior">‹</button><button type="button" class="flecha" id="vi-sig" aria-label="Siguiente">›</button><p class="visor-pie" id="vi-pie" aria-live="polite"></p></dialog>
 
-<dialog id="proyector" class="proyector" aria-label="Recuerdos a pantalla completa">
-<div id="proyector-fondo" class="proyector-escena-fondo" aria-hidden="true"></div>
-<div class="proyector-escena"><img id="proyector-foto" alt=""><div class="proyector-frase"><p id="proyector-frase" class="mano"></p><small id="proyector-dato"></small></div></div>
-<div class="proyector-controles"><button id="proyector-ant" class="visor-btn" type="button" aria-label="Anterior">‹</button><button id="proyector-pausa" class="visor-btn" type="button" aria-label="Pausar">Ⅱ</button><button id="proyector-sig" class="visor-btn" type="button" aria-label="Siguiente">›</button><span id="proyector-cuenta" class="visor-cuenta"></span></div>
-<button id="proyector-cerrar" class="visor-btn visor-cerrar" type="button" aria-label="Cerrar la proyección">×</button>
-</dialog>
+<dialog class="sitio " id="s-correos" aria-labelledby="t-correos"><div class="sitio-cab"><h2 id="t-correos">Correos</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="sitio-cuerpo"><p>Aquí las cartas no caducan. Abre la que te pida el día, y si alguna te hace falta más de una vez, guárdala en tu casillero.</p><ul class="sobres" id="cartas"></ul><article class="carta-corta" id="carta-corta" tabindex="-1" hidden><h3 id="cc-t"></h3><p id="cc-p"></p><button type="button" class="enlace" id="cc-fav">Guardarla en mi casillero</button></article><div class="ventanilla"><h3>Ventanilla de mensajitos</h3><p>Para cuando solo quieras una frase.</p><button type="button" class="btn" id="mensajito">Dame uno</button><p class="papelito" id="mensajito-txt" aria-live="polite"></p></div></div></dialog>
+<dialog class="sitio sala" id="s-cine" aria-labelledby="t-cine"><div class="sitio-cab"><h2 id="t-cine">El cine</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="sitio-cuerpo"><div class="cartelera" id="cartelera"><button type="button" data-peli="diciembre"><b>Una noche de diciembre</b><span>Cinco escenas dibujadas</span></button><button type="button" data-peli="sesion"><b>Lo que me dijiste, en grande</b><span>Una sesión con diez recuerdos</span></button></div><div class="pantalla-cine" id="pantalla" hidden><div class="cuadro" id="cuadro"></div><p class="subtitulo" id="subtitulo" aria-live="polite"></p><div class="cine-ctl"><button type="button" id="ci-ant" aria-label="Escena anterior">‹</button><button type="button" id="ci-play">Pausar</button><button type="button" id="ci-sig" aria-label="Escena siguiente">›</button><span id="ci-num"></span><button type="button" class="enlace" id="ci-salir">Ver la cartelera</button></div></div><button type="button" class="pista" data-pista="5" aria-label="Una estrella escondida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.7 6.6 7.1.5-5.4 4.6 1.7 6.9L12 16.9l-6.1 3.7 1.7-6.9L2.2 9.1l7.1-.5z"/></svg></button></div></dialog>
+<dialog class="sitio " id="s-ventanas" aria-labelledby="t-ventanas"><div class="sitio-cab"><h2 id="t-ventanas">La casa de las doce ventanas</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="sitio-cuerpo"><p>Detrás de cada ventana te he dejado una cosita. Ábrelas como quieras.</p><div class="doce" id="doce"></div><div class="doce-txt" id="doce-txt" aria-live="polite"></div><p class="nota" id="doce-num"></p></div></dialog>
+<dialog class="sitio " id="s-arbol" aria-labelledby="t-arbol"><div class="sitio-cab"><h2 id="t-arbol">El árbol de la plaza</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="sitio-cuerpo"><div class="arbol-g"><div class="arbol-d" id="arbol-d"></div><div><p id="arbol-txt" class="grande" aria-live="polite">Seis adornos, uno por cada cosa que nos ha traído hasta aquí.</p></div></div><button type="button" class="pista" data-pista="4" aria-label="Una estrella escondida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.7 6.6 7.1.5-5.4 4.6 1.7 6.9L12 16.9l-6.1 3.7 1.7-6.9L2.2 9.1l7.1-.5z"/></svg></button></div></dialog>
+<dialog class="sitio " id="s-cafe" aria-labelledby="t-cafe"><div class="sitio-cab"><h2 id="t-cafe">El Café de las Tres Horas</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="sitio-cuerpo"><div id="quiz"></div></div></dialog>
+<dialog class="sitio " id="s-recreativos" aria-labelledby="t-recreativos"><div class="sitio-cab"><h2 id="t-recreativos">Los recreativos</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="sitio-cuerpo"><div class="recre"><div class="rec-r"><h3>La ruleta</h3><div class="ruleta" id="ruleta"><svg id="ruleta-svg" viewBox="-110 -110 220 220" aria-hidden="true"></svg></div><button type="button" class="btn" id="girar">Girar</button><p id="ruleta-txt" aria-live="polite"></p></div><div class="rec-m"><h3>La máquina de recuerdos</h3><div class="rodillos" id="rodillos" aria-hidden="true"><span></span><span></span><span></span></div><button type="button" class="btn" id="palanca">Tirar de la palanca</button><p id="maquina-txt" aria-live="polite"></p></div></div></div></dialog>
+<dialog class="sitio " id="s-taller" aria-labelledby="t-taller"><div class="sitio-cab"><h2 id="t-taller">El taller de copos</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="sitio-cuerpo"><div class="taller-g"><canvas id="copo-lienzo" width="600" height="600" role="img" aria-label="Vista previa de tu copo"></canvas><div><p>No hay dos iguales. Este lo haces tú.</p><label for="copo-brazos">Brazos</label><input type="range" id="copo-brazos" min="4" max="12" value="6"><label for="copo-detalle">Detalles</label><input type="range" id="copo-detalle" min="1" max="5" value="3"><label for="copo-color">Color</label><input type="color" id="copo-color" value="#dfe9f0"><div class="fila"><button type="button" class="btn" id="copo-guardar">Guardar mi copo</button><button type="button" class="btn-2" id="copo-bajar">Descargarlo</button></div><p class="nota" id="copo-nota" aria-live="polite"></p></div></div></div></dialog>
+<dialog class="sitio " id="s-mirador" aria-labelledby="t-mirador"><div class="sitio-cab"><h2 id="t-mirador">El mirador</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="sitio-cuerpo"><p>No puedo abrazarte de golpe cruzando España, pero aquí arriba se acumulan los que te voy mandando.</p><div class="abrazo-esc" id="abrazo-esc" aria-hidden="true"><i class="ale"></i><i class="lex"></i></div><div class="centro"><button type="button" class="btn" id="abrazar">Recibir un abrazo</button><p class="grande" id="abrazo-txt" aria-live="polite"></p><p class="nota" id="abrazo-num"></p></div></div></dialog>
+<dialog class="sitio " id="s-calle" aria-labelledby="t-calle"><div class="sitio-cab"><h2 id="t-calle">La calle de las luces</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="sitio-cuerpo"><div class="relato" id="relato" aria-live="polite"></div></div></dialog>
 
-<div id="abrazo-escena" class="abrazo-escena" hidden aria-live="polite">
-<div class="abrazo-lado izq"><span class="abrazo-orbe"></span><small>Cáceres</small></div>
-<div class="abrazo-lado der"><span class="abrazo-orbe"></span><small>Cataluña</small></div>
-<p class="abrazo-texto">Este cuenta como adelanto.<br><span class="mano">El de verdad llegará, con seis años de retraso y todo incluido.</span></p>
-<button id="abrazo-cerrar" class="btn btn-secundario" type="button">Volver</button>
-</div>
-
-<script src="assets/fotos/fotos.js?v=2026121803" defer></script>
-<script src="script.js?v=2026121803" defer></script>
-<script src="js/recuerdos.js?v=2026121803" defer></script>
-<script src="js/extras.js?v=2026121803" defer></script>
-<script src="js/magia.js?v=2026121803" defer></script>
-<script>/* Red de seguridad: si algún script no llega a cargar (p. ej. una versión vieja en caché), el regalo se abre igualmente. */
-document.addEventListener('DOMContentLoaded',function(){if(window.regaloListo)return;var a=document.getElementById('abrir');if(!a)return;a.addEventListener('click',function(){var b=document.body;b.classList.remove('cerrado','abriendo');b.classList.add('abierto');var c=document.getElementById('c2');if(c)c.scrollIntoView();})});</script>
-</body></html>
+<div class="avisos" id="avisos" role="status" aria-live="polite"></div>
+<script src="assets/fotos/fotos.js?v=2" defer></script>
+<script src="js/textos.js?v=1" defer></script>
+<script src="js/arte.js?v=1" defer></script>
+<script src="js/mapa.js?v=1" defer></script>
+<script src="js/nucleo.js?v=1" defer></script>
+<script src="js/portada.js?v=1" defer></script>
+<script src="js/historia.js?v=1" defer></script>
+<script src="js/album.js?v=1" defer></script>
+<script src="js/cuarto.js?v=1" defer></script>
+<script src="js/musica.js?v=1" defer></script>
+<script src="js/pueblo.js?v=1" defer></script>
+<script src="js/regalos.js?v=1" defer></script>
+<script src="js/final.js?v=1" defer></script>
+</body>
+</html>

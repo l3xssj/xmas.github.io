@@ -1,459 +1,251 @@
 'use strict';
-
+/* Pruebas del regalo en un navegador real. Uso: npm install && npm test
+   (CHROMIUM_PATH permite indicar otro Chromium). */
 const assert = require('node:assert/strict');
-const { execFileSync, spawn } = require('node:child_process');
-const { after, before, test } = require('node:test');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const { after, before, describe, test } = require('node:test');
 const { chromium } = require('playwright');
 
-let server;
-let browser;
-let baseUrl;
-
-function findChromium() {
-  if (process.env.CHROMIUM_PATH) return process.env.CHROMIUM_PATH;
-
-  try {
-    return execFileSync(process.platform === 'win32' ? 'where' : 'which', ['chromium'], {
-      encoding: 'utf8',
-    }).trim().split(/\r?\n/)[0];
-  } catch {
-    return undefined;
-  }
-}
-
-async function startServer() {
-  server = spawn('python3', ['-u', '-m', 'http.server', '0', '--bind', '127.0.0.1'], {
-    cwd: process.cwd(),
-    stdio: ['ignore', 'pipe', 'ignore'],
-  });
-
-  const port = await new Promise((resolve, reject) => {
-    let output = '';
-    const timeout = setTimeout(() => {
-      reject(new Error(`Static test server did not start: ${output}`));
-    }, 8000);
-
-    server.stdout.setEncoding('utf8');
-    server.stdout.on('data', (chunk) => {
-      output += chunk;
-      const match = output.match(/port (\d+)/);
-      if (match) {
-        clearTimeout(timeout);
-        resolve(match[1]);
-      }
-    });
-    server.once('error', (error) => {
-      clearTimeout(timeout);
-      reject(error);
-    });
-    server.once('exit', (code) => {
-      clearTimeout(timeout);
-      reject(new Error(`Static test server exited before starting (${code}).`));
-    });
-  });
-
-  baseUrl = `http://127.0.0.1:${port}/`;
-}
-
-async function createPage() {
-  const context = await browser.newContext({ reducedMotion: 'reduce' });
-  const page = await context.newPage();
-  await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
-  return { context, page };
-}
-
-async function focusIsVisible(locator) {
-  return locator.evaluate((element) => ({
-    active: element === document.activeElement,
-    visible: element.matches(':focus-visible'),
-    outlineStyle: getComputedStyle(element).outlineStyle,
-    outlineWidth: getComputedStyle(element).outlineWidth,
-  }));
-}
-
-async function assertVisibleKeyboardFocus(locator) {
-  const focus = await focusIsVisible(locator);
-  assert.equal(focus.active, true, 'the activated control should retain keyboard focus');
-  assert.equal(focus.visible, true, 'the control should match :focus-visible');
-  assert.equal(focus.outlineStyle, 'solid', 'the control should show a focus outline');
-  assert.notEqual(focus.outlineWidth, '0px', 'the focus outline should have visible width');
-}
-
-async function openGiftWithKey(page, key) {
-  await page.keyboard.press('Tab');
-  await assertVisibleKeyboardFocus(page.locator('#abrir'));
-  await page.keyboard.press(key);
-  await page.waitForFunction(() => !document.body.classList.contains('cerrado'));
-  assert.equal(await page.locator('#c2').isVisible(), true);
-  assert.equal(
-    await page.locator('#c2 h2').evaluate((heading) => heading === document.activeElement),
-    true,
-    'opening the gift should move focus to the first chapter heading',
-  );
-}
-
-async function openGift(page) {
-  await page.getByRole('button', { name: 'Abrir mi regalo', exact: true }).click();
-  await page.waitForFunction(() => !document.body.classList.contains('cerrado'));
-}
+const RAIZ = path.resolve(__dirname, '..');
+const SUB = '/xmas.github.io/'; // igual que en GitHub Pages
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2', '.json': 'application/json' };
+let servidor; let navegador; let url;
 
 before(async () => {
-  await startServer();
-  const executablePath = findChromium();
-  browser = await chromium.launch({
-    headless: true,
-    args: ['--no-sandbox'],
-    ...(executablePath ? { executablePath } : {}),
+  servidor = http.createServer((q, r) => {
+    const ruta = decodeURIComponent(q.url.split('?')[0]);
+    if (!ruta.startsWith(SUB)) { r.writeHead(404).end(); return; }
+    const f = path.join(RAIZ, ruta.slice(SUB.length) || 'index.html');
+    if (!f.startsWith(RAIZ) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404).end(); return; }
+    r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
   });
+  await new Promise((ok) => { servidor.listen(0, '127.0.0.1', ok); });
+  url = `http://127.0.0.1:${servidor.address().port}${SUB}`;
+  navegador = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+});
+after(async () => { await navegador?.close(); servidor?.close(); });
+
+/* Abre la página apuntando cada error de consola, excepción o recurso roto propio */
+async function abrir(t, { guardado = {}, hash = '', ...opciones } = {}) {
+  const ctx = await navegador.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', ...opciones });
+  t.after(() => ctx.close());
+  await ctx.route((u) => u.hostname !== '127.0.0.1', (r) => r.abort());
+  await ctx.addInitScript((g) => { if (window !== top || sessionStorage.sembrado) return; sessionStorage.sembrado = '1'; Object.entries(g).forEach(([k, v]) => localStorage.setItem(`regaloAle.${k}`, v)); }, guardado);
+  const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.fallos = [];
+  p.on('pageerror', (e) => p.fallos.push(`excepción: ${e.message}`));
+  p.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) p.fallos.push(`consola: ${m.text()}`); });
+  p.on('response', (r) => { if (r.status() >= 400) p.fallos.push(`${r.status()} ${r.url()}`); });
+  await p.goto(url + hash, { waitUntil: 'load' });
+  return p;
+}
+const dentro = (t, o = {}) => abrir(t, { hash: '#historia', ...o });
+const leer = (p, k) => p.evaluate((c) => localStorage.getItem(`regaloAle.${c}`), k);
+const lista = async (p, k) => JSON.parse((await leer(p, k)) || '[]');
+const texto = (p, s) => p.locator(s).innerText();
+const sitio = async (p, n) => { await p.locator(`button[data-sitio="${n}"]:not(.punto)`).click(); await p.locator(`#s-${n}[open]`).waitFor(); };
+
+describe('regalo', { concurrency: 4 }, () => {
+test('el regalo se abre, recuerda que está abierto y no suena si no quiere', async (t) => {
+  const p = await abrir(t);
+  assert.equal(await p.evaluate(() => document.body.classList.contains('cerrado')), true);
+  assert.equal(await p.locator('iframe').count(), 0, 'nada suena antes de tocar');
+  await p.locator('#con-musica').uncheck(); await p.locator('#abrir').click();
+  await p.locator('#empezar').waitFor(); assert.equal(await p.locator('iframe').count(), 0);
+  assert.equal(await leer(p, 'abierto'), 'true');
+  await p.locator('#empezar').click(); await p.waitForFunction(() => scrollY > 300);
+  await p.reload(); assert.equal(await p.evaluate(() => document.body.classList.contains('cerrado')), false);
+  assert.deepEqual(p.fallos, []);
 });
 
-after(async () => {
-  if (browser) await browser.close();
-  if (server && server.exitCode === null) server.kill('SIGTERM');
+test('la portada se abre también sin reducir movimiento', async (t) => {
+  const p = await abrir(t, { reducedMotion: 'no-preference' });
+  await p.evaluate(() => { document.getElementById('con-musica').checked = false; document.getElementById('abrir').click(); });
+  await p.waitForFunction(() => !document.body.classList.contains('cerrado') && document.getElementById('empezar').offsetWidth > 0, null, { timeout: 15000 });
+  assert.deepEqual(p.fallos, []);
 });
 
-test('opening the gift reveals chapters and generates working navigation', async () => {
-  const { context, page } = await createPage();
-  try {
-    assert.equal(await page.locator('#nav a').count(), 0, 'chapter navigation starts hidden');
-    assert.equal(await page.locator('#c2').isVisible(), false, 'later chapters start hidden');
+test('un enlace a un capítulo abre el regalo por ese capítulo', async (t) => {
+  const p = await abrir(t); await p.evaluate(() => { location.hash = '#musica'; });
+  await p.waitForFunction(() => !document.body.classList.contains('cerrado') && Math.abs(document.getElementById('musica').getBoundingClientRect().top) < 200);
+});
 
-    await openGift(page);
+test('están los 35 recuerdos y todas sus imágenes, y la página no referencia nada que falte', async (t) => {
+  const p = await dentro(t); const fotos = await p.evaluate(() => R.FOTOS.map((f) => [f.web, f.mini]));
+  assert.equal(fotos.length, 35);
+  assert.equal(fs.readdirSync(path.join(RAIZ, 'assets/fotos/originales')).length, 35);
+  const malas = await p.evaluate(async (us) => (await Promise.all(us.map((u) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(null); i.onerror = () => ok(u); i.src = u; })))).filter(Boolean), fotos.flat());
+  assert.deepEqual(malas, []);
+  const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
+  for (const [, r] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) if (!/^(https?:|data:|mailto:)/.test(r)) { assert.ok(!r.startsWith('/'), `ruta absoluta: ${r}`); assert.ok(fs.existsSync(path.join(RAIZ, r.split('?')[0])), `falta ${r}`); }
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), `ancla rota #${id}`);
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); assert.equal(new Set(ids).size, ids.length, 'ids repetidos');
+  const alturas = await p.evaluate(() => document.body.scrollHeight);
+  for (let y = 0; y < alturas; y += 700) { await p.evaluate((v) => scrollTo(0, v), y); await p.waitForTimeout(25); }
+  await p.waitForLoadState('networkidle');
+  assert.deepEqual(await p.evaluate(() => [...document.images].filter((i) => i.getAttribute('src') && i.complete && !i.naturalWidth).map((i) => i.src)), []);
+  assert.deepEqual(p.fallos, []);
+});
 
-    assert.equal(await page.locator('#c2').isVisible(), true);
-    assert.equal(await page.locator('#c3').isVisible(), true);
-    assert.equal(await page.locator('#c4').isVisible(), true);
+test('línea del tiempo: siete años, y cada uno abre sus capturas', async (t) => {
+  const p = await dentro(t); assert.equal(await p.locator('#anios > *').count(), 7);
+  const abre = p.locator('#anios button', { hasText: 'capturas de' }); assert.equal(await abre.count(), 3);
+  await abre.last().click(); assert.match(await texto(p, '#vi-num'), /^1 de 18$/);
+  await p.keyboard.press('Escape'); await p.locator('#visor').waitFor({ state: 'hidden' });
+  await p.locator('#bombilla-rota').click(); assert.ok((await texto(p, '#rota-txt')).length > 20);
+});
 
-    const navigation = await page.locator('#nav a').evaluateAll((links) =>
-      links.map((link) => ({
-        hash: new URL(link.href).hash,
-        label: link.getAttribute('aria-label'),
-      })),
-    );
-    const chapters = await page.locator('main > section[data-t]').evaluateAll((sections) =>
-      sections.map((section) => ({
-        hash: `#${section.id}`,
-        label: section.dataset.t,
-      })),
-    );
-    assert.deepEqual(navigation, chapters);
+test('álbum: flechas, filtros, mesa y visor con teclado', async (t) => {
+  const p = await dentro(t, { hash: '#recuerdos' }); await p.locator('#tira button').first().waitFor(); assert.match(await texto(p, '#al-num'), /1 de 35/);
+  await p.locator('#al-sig').click(); assert.match(await texto(p, '#al-num'), /2 de 35/);
+  await p.keyboard.press('ArrowRight'); assert.match(await texto(p, '#al-num'), /3 de 35/);
+  await p.locator('#filtros button', { hasText: '2025' }).click(); assert.match(await texto(p, '#al-num'), /1 de 6/);
+  await p.locator('#filtros button', { hasText: 'Imaginadas' }).click(); assert.match(await texto(p, '#al-num'), /1 de 4/);
+  await p.locator('#filtros button', { hasText: 'Todas' }).click();
+  await p.locator('#mesa-btn').click(); assert.equal(await p.locator('#mesa button').count(), 35);
+  await p.locator('#al-ver').click(); await p.locator('#visor[open]').waitFor(); const antes = await texto(p, '#vi-num');
+  await p.keyboard.press('ArrowRight'); assert.notEqual(await texto(p, '#vi-num'), antes);
+  await p.locator('#vi-zoom').click(); assert.match(await p.locator('#vi-orig').getAttribute('href'), /assets\/fotos\/originales\//);
+  await p.keyboard.press('Escape'); assert.equal(await p.evaluate(() => document.activeElement.id), 'al-ver', 'el foco vuelve a su sitio');
+  assert.deepEqual(p.fallos, []);
+});
 
-    await page.locator('#btn-indice').click();
-    await page.locator('#nav a[href="#c4"]').click();
-    await page.waitForFunction(() => location.hash === '#c4');
-    await page.waitForFunction(() =>
-      document.querySelector('#nav a[href="#c4"]')?.classList.contains('act'),
-    );
-  } finally {
-    await context.close();
+test('la caja saca los 35 recuerdos sin repetir ninguno', async (t) => {
+  const p = await dentro(t); const vistos = new Set();
+  for (let i = 0; i < 35; i++) { await p.evaluate(() => document.getElementById('sacar').click()); vistos.add(await p.locator('#azar-foto img').getAttribute('src')); }
+  assert.equal(vistos.size, 35); assert.ok((await lista(p, 'logros')).includes('logro-album'));
+});
+
+test('distancia, museo, habitación y música responden', async (t) => {
+  const p = await dentro(t); const luz = p.locator('#mandar-luz');
+  for (let i = 0; i < 6 && await luz.isVisible() && await luz.isEnabled(); i++) await luz.click();
+  assert.ok((await texto(p, '#luces-lista')).length > 100);
+  const piezas = p.locator('#piezas button'); const titulos = new Set();
+  for (let i = 0; i < await piezas.count(); i++) { await piezas.nth(i).click(); titulos.add(await texto(p, '#pz-t')); }
+  assert.equal(titulos.size, 8);
+  const cosas = await p.locator('#cuarto [data-cosa]').evaluateAll((b) => b.map((x) => x.dataset.cosa)); const frases = new Set();
+  for (const c of cosas.filter((x) => x !== 'lampara')) { await p.locator(`#cuarto [data-cosa="${c}"]`).click(); frases.add(await texto(p, '#cuarto-txt')); }
+  assert.equal(frases.size, cosas.length - 1);
+  await p.locator('[data-cosa="lampara"]').click(); await p.locator('.estrella').first().click(); assert.ok((await lista(p, 'logros')).includes('logro-universo'));
+  await p.locator('#ver-spotify').click(); assert.match(await p.locator('#spotify iframe').getAttribute('src'), /2tiBGuddUG7QdufzGYtGxS/);
+  assert.equal(await p.locator('#canciones details').count(), 7); await p.locator('#canciones summary').first().click();
+  await p.locator('#proxima').click(); assert.match(await texto(p, '#proxima-txt'), /juntos/);
+  assert.deepEqual(p.fallos, []);
+});
+
+test('el pueblo: los nueve sitios se abren y hacen lo suyo', async (t) => {
+  const p = await dentro(t); await p.locator('#agitar').click(); assert.ok((await texto(p, '#bola-txt')).length > 5);
+  await sitio(p, 'correos'); const cartas = p.locator('#cartas button'); assert.equal(await cartas.count(), 7);
+  for (let i = 0; i < 7; i++) { await cartas.nth(i).click(); assert.ok((await texto(p, '#cc-p')).length > 60); }
+  await p.locator('#cc-fav').click(); assert.deepEqual(await lista(p, 'cartasFavoritas'), [6]);
+  await p.locator('#mensajito').click(); assert.ok((await texto(p, '#mensajito-txt')).length > 5); await p.keyboard.press('Escape');
+  await sitio(p, 'cine');
+  for (const [n, total] of [[0, 5], [1, 10]]) { await p.locator('[data-peli]').nth(n).click(); for (let i = 1; i < total; i++) await p.locator('#ci-sig').click(); assert.equal(await texto(p, '#ci-num'), `${total} de ${total}`); await p.locator('#ci-salir').click(); }
+  await p.keyboard.press('Escape');
+  await sitio(p, 'ventanas'); for (let i = 0; i < 12; i++) await p.locator('#doce button').nth(i).click(); assert.match(await texto(p, '#doce-num'), /Las doce/); await p.keyboard.press('Escape');
+  await sitio(p, 'arbol'); for (let i = 0; i < 6; i++) await p.locator('.adorno').nth(i).click(); assert.ok((await texto(p, '#arbol-txt')).length > 40); await p.keyboard.press('Escape');
+  await sitio(p, 'recreativos'); await p.locator('#girar').click(); await p.waitForFunction(() => document.getElementById('ruleta-txt').textContent.length > 5); await p.locator('#palanca').click(); assert.ok((await texto(p, '#maquina-txt')).length > 5); await p.keyboard.press('Escape');
+  await sitio(p, 'taller'); await p.locator('#copo-brazos').fill('9'); await p.locator('#copo-guardar').click(); assert.equal(JSON.parse(await leer(p, 'copo')).brazos, 9);
+  const [baja] = await Promise.all([p.waitForEvent('download'), p.locator('#copo-bajar').click()]); assert.equal(baja.suggestedFilename(), 'copo-de-ale.png'); await p.keyboard.press('Escape');
+  await sitio(p, 'mirador'); await p.locator('#abrazar').click(); await p.locator('#abrazar').click(); assert.equal(await leer(p, 'contadorAbrazos'), '2'); await p.keyboard.press('Escape');
+  await sitio(p, 'calle'); for (let i = 0; i < 12 && !/primera esquina/.test(await texto(p, '#relato')); i++) await p.locator('#relato button').first().click(); assert.match(await texto(p, '#relato'), /primera esquina/); await p.keyboard.press('Escape');
+  assert.deepEqual(p.fallos, []);
+});
+
+test('los nueve edificios se pueden tocar en el dibujo', async (t) => {
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    const p = await dentro(t, { viewport }); const ids = await p.locator('.punto[data-sitio]').evaluateAll((b) => b.map((x) => x.dataset.sitio)); assert.equal(ids.length, 9);
+    for (const id of ids) { await p.locator(`.punto[data-sitio="${id}"]`).click(); assert.equal(await p.locator(`#s-${id}[open]`).count(), 1, id); await p.keyboard.press('Escape'); }
   }
 });
 
-test('the hidden lightbulb message appears when the bulb is clicked', async () => {
-  const { context, page } = await createPage();
-  try {
-    await openGift(page);
-    assert.equal(await page.locator('#secreto').textContent(), '');
-
-    await page.locator('#foco').click();
-
-    assert.equal(
-      await page.locator('#secreto').textContent(),
-      'Esta se enciende el día de nuestro primer abrazo.',
-    );
-    assert.equal(await page.locator('#foco').evaluate((bulb) => bulb.classList.contains('on')), true);
-    assert.equal(await page.locator('#foco').getAttribute('aria-pressed'), 'true');
-  } finally {
-    await context.close();
-  }
+test('test de amistad completo', async (t) => {
+  const p = await dentro(t); await sitio(p, 'cafe'); await p.locator('#quiz .btn').click();
+  const buenas = await p.evaluate(() => TEXTOS.quiz.map((q) => q[2])); assert.equal(buenas.length, 10);
+  for (const b of buenas) { await p.locator('.opciones button').nth(b).click(); await p.locator('#quiz .btn').click(); }
+  assert.match(await texto(p, '#quiz'), /10 de 10/); assert.ok((await lista(p, 'logros')).includes('logro-quiz'));
 });
 
-test('constellation buttons update the message and move the selected state', async () => {
-  const { context, page } = await createPage();
-  try {
-    await openGift(page);
-    assert.equal(await page.locator('#cons .est').count(), 10);
-    assert.equal(
-      await page.locator('#nota').textContent(),
-      'Elige una estrella y te cuento por qué la he puesto aquí.',
-    );
-
-    await page.getByRole('button', { name: 'Rocket League', exact: true }).click();
-    assert.equal(
-      await page.locator('#nota').textContent(),
-      'Otro juego que nos dio un montón de buenos ratos.',
-    );
-    assert.equal(
-      await page.getByRole('button', { name: 'Rocket League', exact: true }).getAttribute('aria-pressed'),
-      'true',
-    );
-
-    await page.getByRole('button', { name: 'Instagram', exact: true }).click();
-    assert.equal(await page.locator('#nota').textContent(), 'Por aquí empezó todo entre nosotros.');
-    assert.equal(
-      await page.getByRole('button', { name: 'Instagram', exact: true }).getAttribute('aria-pressed'),
-      'true',
-    );
-    assert.equal(
-      await page.getByRole('button', { name: 'Rocket League', exact: true }).getAttribute('aria-pressed'),
-      'false',
-    );
-  } finally {
-    await context.close();
-  }
+test('búsqueda del tesoro: cinco estrellas y premio', async (t) => {
+  const p = await dentro(t);
+  for (const n of [1, 2, 3]) await p.locator(`[data-pista="${n}"]`).click();
+  await sitio(p, 'arbol'); await p.locator('[data-pista="4"]').click(); await p.keyboard.press('Escape');
+  await sitio(p, 'cine'); await p.locator('[data-pista="5"]').click();
+  await p.locator('#cofre').waitFor(); assert.match(await texto(p, '#cofre'), /Tu verdadero premio/); assert.ok((await lista(p, 'logros')).includes('logro-tesoro'));
 });
 
-test('chapter content and controls fit a mobile viewport', async () => {
-  const context = await browser.newContext({
-    viewport: { width: 375, height: 812 },
-    reducedMotion: 'reduce',
-  });
-  const page = await context.newPage();
-  try {
-    await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
-    await openGift(page);
+test('vales, notas, promesas, deseos y cápsula se guardan en el dispositivo', async (t) => {
+  const p = await dentro(t); p.on('dialog', (d) => d.accept());
+  for (let i = 0; i < 6; i++) await p.locator('.talon').nth(i).click({ force: true });
+  assert.equal((await lista(p, 'cajasAbiertas')).length, 6); await p.locator('.vale .enlace').first().click(); assert.deepEqual(await lista(p, 'valesUsados'), ['0']);
+  await p.locator('#confesiones summary').first().click(); assert.equal(await p.locator('#confesiones details[open]').count(), 1);
+  await p.locator('#promesas button').first().click(); assert.deepEqual(await lista(p, 'promesasGuardadas'), ['0']);
+  await p.fill('#d-0', 'uno'); await p.fill('#d-veamos', 'pasear'); await p.locator('#deseos [type=submit]').click(); assert.deepEqual(await lista(p, 'deseos2027'), ['uno', '', '']);
+  await p.locator('#cap-abrir').click(); await p.locator('#cap-abierta').waitFor(); await p.fill('#nota-2027', 'hola'); await p.locator('#cap-nota [type=submit]').click();
+  await p.reload(); assert.equal(await p.inputValue('#d-0'), 'uno'); assert.equal(await p.inputValue('#d-veamos'), 'pasear'); assert.equal(await p.inputValue('#nota-2027'), 'hola'); assert.equal(await p.locator('.vale.abierto').count(), 6);
+  await p.locator('#deseos-borrar').click(); assert.equal(await leer(p, 'deseos2027'), null); assert.equal(await p.inputValue('#d-0'), '');
+  assert.deepEqual(p.fallos, []);
+});
 
-    const layout = await page.evaluate(() => {
-      const controls = [
-        ...document.querySelectorAll('#abrir, #foco, #nav a, #cons .est'),
-      ];
-      return {
-        viewport: innerWidth,
-        documentWidth: document.documentElement.scrollWidth,
-        outOfBoundsControls: controls
-          .map((control) => control.getBoundingClientRect())
-          .filter((rect) => rect.left < 0 || rect.right > innerWidth).length,
-        sectionWidths: [...document.querySelectorAll('main > section')].map(
-          (section) => section.getBoundingClientRect().width,
-        ),
-      };
+test('lo guardado con la página anterior sigue ahí', async (t) => {
+  const p = await dentro(t, { guardado: { deseos2027: '["a","b","c"]', deseo: 'reírnos', notaCapsula: 'nota vieja', logros: '["logro-inicio","logro-quiz"]', cajasAbiertas: '[0,2]', promesasGuardadas: '["1"]', pistasTesoro: '[1,2]', contadorAbrazos: '7', capsulaAbierta: 'true', copo: '{"brazos":8,"color":"#ff0000","detalles":2}', recuerdosVistos: '["no-existe"]' } });
+  assert.equal(await p.inputValue('#d-1'), 'b'); assert.equal(await p.inputValue('#nota-2027'), 'nota vieja'); assert.equal(await p.locator('.vale.abierto').count(), 2); assert.equal(await p.locator('#cap-abierta').isVisible(), true);
+  assert.equal(await p.inputValue('#copo-brazos'), '8'); await p.locator('#abrir-indice').click(); assert.equal(await p.locator('#indice-pistas .si').count(), 2); assert.match(await texto(p, '#luces-num'), /encontrado \d+ de 11/);
+  assert.deepEqual(p.fallos, []);
+});
+
+test('datos guardados ilegibles no rompen la página', async (t) => {
+  const p = await dentro(t, { guardado: { deseos2027: '{mal', logros: '5', cajasAbiertas: 'null', copo: 'x', contadorAbrazos: 'abc', abrazo: 'ayer', ultimo: 'no-existe' } });
+  assert.equal(await p.locator('.vale').count(), 6); assert.deepEqual(p.fallos, []);
+});
+
+test('la carta se abre entera y se puede imprimir', async (t) => {
+  const p = await dentro(t); await p.evaluate(() => { window.print = () => { window.impreso = document.body.className; }; });
+  await p.locator('#sobre').click(); await p.locator('#papel').waitFor(); assert.ok((await texto(p, '#papel')).length > 1500);
+  await p.locator('#imprimir').click(); assert.match(await p.evaluate(() => window.impreso), /imprimir-carta/);
+});
+
+test('final: 35 luces, la que falta y el día del abrazo', async (t) => {
+  const p = await dentro(t); await p.locator('#falta').scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelectorAll('.colgada.si').length === 35);
+  await p.locator('#bombilla-final').click(); assert.match(await texto(p, '#falta-frase'), /primer abrazo/);
+  await p.locator('#ya-dia').click(); await p.fill('#fecha-abrazo', await p.locator('#fecha-abrazo').getAttribute('max')); await p.locator('#form-abrazo [type=submit]').click();
+  assert.match(await texto(p, '#bf-txt'), /Ya no falta ninguna/); await p.reload(); assert.match(await p.locator('#bf-txt').textContent(), /Ya no falta/);
+  await p.locator('#abrazo-deshacer').click(); assert.equal(await leer(p, 'abrazo'), null);
+  await p.locator('#momento').click(); assert.equal(await leer(p, 'momentoGuardado'), 'true');
+  for (let i = 0; i < 3; i++) await p.locator('#copo-secreto').click(); await p.locator('#secreto').waitFor();
+  assert.deepEqual(p.fallos, []);
+});
+
+test('índice con teclado y foco visible', async (t) => {
+  const p = await dentro(t); await p.locator('#abrir-indice').focus(); await p.keyboard.press('Enter'); await p.locator('#indice[open]').waitFor();
+  assert.equal(await p.locator('#indice-caps a').count(), 10); await p.keyboard.press('Tab');
+  const foco = await p.evaluate(() => { const e = document.activeElement; const c = getComputedStyle(e); return { dentro: Boolean(e.closest('#indice')), visible: c.outlineStyle !== 'none' && c.outlineWidth !== '0px' }; }); assert.deepEqual(foco, { dentro: true, visible: true });
+  await p.keyboard.press('Escape'); assert.equal(await p.evaluate(() => document.activeElement.id), 'abrir-indice');
+  await p.locator('#abrir-indice').click(); await p.locator('#indice-caps a[href="#carta"]').click(); await p.waitForFunction(() => Math.abs(document.getElementById('carta').getBoundingClientRect().top) < 120);
+});
+
+test('nada se sale de la pantalla y todo control tiene nombre', async (t) => {
+  for (const width of [320, 375, 430, 768, 1024, 1366, 1920]) {
+    const p = await dentro(t, { viewport: { width, height: 800 } });
+    const m = await p.evaluate(() => {
+      const nombre = (e) => (e.getAttribute('aria-label') || e.textContent || e.title || '').trim() || (e.labels && [...e.labels].map((l) => l.textContent).join('').trim()) || (e.getAttribute('aria-labelledby') && document.getElementById(e.getAttribute('aria-labelledby'))?.textContent);
+      const ancho = document.documentElement.clientWidth; const dialogos = [];
+      document.querySelectorAll('dialog').forEach((d) => { d.showModal(); if (d.scrollWidth > d.clientWidth + 1 || d.getBoundingClientRect().right > innerWidth + 1) dialogos.push(d.id); d.close(); });
+      return { sobra: Math.max(0, document.documentElement.scrollWidth - ancho), dialogos, mudos: [...document.querySelectorAll('button,a,input,textarea,summary')].filter((e) => !nombre(e)).map((e) => e.outerHTML.slice(0, 80)), sinAlt: [...document.images].filter((i) => !i.hasAttribute('alt')).length };
     });
-
-    assert.ok(layout.documentWidth <= layout.viewport, 'page should not scroll horizontally');
-    assert.equal(layout.outOfBoundsControls, 0, 'interactive controls should stay on screen');
-    assert.ok(
-      layout.sectionWidths.every((width) => width <= layout.viewport),
-      'chapters should not exceed the mobile viewport',
-    );
-  } finally {
-    await context.close();
+    assert.deepEqual(m, { sobra: 0, dialogos: [], mudos: [], sinAlt: 0 }, `ancho ${width}`);
   }
 });
 
-test('reduced-motion preference disables transitions and opens without a delay', async () => {
-  const { context, page } = await createPage();
-  try {
-    const motionStyles = await page.evaluate(() => ({
-      preference: matchMedia('(prefers-reduced-motion: reduce)').matches,
-      scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
-      buttonTransition: getComputedStyle(document.querySelector('#abrir')).transitionDuration,
-      flashAnimation: getComputedStyle(document.querySelector('.flash')).animationName,
-    }));
-    assert.equal(motionStyles.preference, true);
-    assert.equal(motionStyles.scrollBehavior, 'auto');
-    assert.equal(motionStyles.buttonTransition, '0s');
-    assert.equal(motionStyles.flashAnimation, 'none');
-
-    await openGift(page);
-    assert.equal(
-      await page.locator('body').evaluate((body) => body.classList.contains('abriendo')),
-      false,
-    );
-    assert.equal(
-      await page.locator('#c2 h2').evaluate((heading) => heading === document.activeElement),
-      true,
-    );
-  } finally {
-    await context.close();
-  }
+test('también funciona abriendo el archivo directamente', async (t) => {
+  const ctx = await navegador.newContext({ reducedMotion: 'reduce' }); t.after(() => ctx.close()); const p = await ctx.newPage(); const fallos = [];
+  p.on('pageerror', (e) => fallos.push(e.message)); await p.goto(`file://${path.join(RAIZ, 'index.html')}#recuerdos`);
+  assert.equal(await p.locator('#al-img').evaluate((i) => i.decode().then(() => i.naturalWidth > 0)), true); assert.deepEqual(fallos, []);
 });
 
-for (const key of ['Enter', 'Space']) {
-  test(`the gift opens with ${key} when focused`, async () => {
-    const { context, page } = await createPage();
-    try {
-      await openGiftWithKey(page, key);
-    } finally {
-      await context.close();
-    }
-  });
-}
-
-test('the hidden bulb activates from the keyboard with focus and state cues', async () => {
-  const { context, page } = await createPage();
-  try {
-    await openGiftWithKey(page, 'Enter');
-    await page.keyboard.press('Tab');
-    await assertVisibleKeyboardFocus(page.locator('#foco'));
-    assert.equal(await page.locator('#foco').getAttribute('aria-pressed'), 'false');
-
-    await page.keyboard.press('Space');
-
-    assert.equal(
-      await page.locator('#secreto').textContent(),
-      'Esta se enciende el día de nuestro primer abrazo.',
-    );
-    assert.equal(await page.locator('#foco').getAttribute('aria-pressed'), 'true');
-    assert.equal(
-      await page.locator('#foco').getAttribute('aria-label'),
-      'Bombilla encendida. Sorpresa descubierta',
-    );
-    await assertVisibleKeyboardFocus(page.locator('#foco'));
-  } finally {
-    await context.close();
-  }
+test('sin JavaScript queda la carta', async (t) => {
+  const ctx = await navegador.newContext({ javaScriptEnabled: false }); t.after(() => ctx.close()); const p = await ctx.newPage(); await p.goto(url);
+  assert.match(await p.locator('body').innerText(), /miniña/);
 });
-
-test('constellation points are keyboard-operable with visible focus and selection', async () => {
-  const { context, page } = await createPage();
-  try {
-    await openGiftWithKey(page, 'Enter');
-    const instagram = page.getByRole('button', { name: 'Instagram', exact: true });
-    await instagram.focus();
-    await assertVisibleKeyboardFocus(instagram);
-    assert.equal(await instagram.getAttribute('aria-pressed'), 'false');
-
-    await page.keyboard.press('Enter');
-
-    assert.equal(await instagram.getAttribute('aria-pressed'), 'true');
-    assert.equal(
-      await page.locator('#nota').textContent(),
-      'Por aquí empezó todo entre nosotros.',
-    );
-    await assertVisibleKeyboardFocus(instagram);
-
-    const discord = page.getByRole('button', { name: 'Discord', exact: true });
-    await discord.focus();
-    await assertVisibleKeyboardFocus(discord);
-    await page.keyboard.press('Space');
-
-    assert.equal(await discord.getAttribute('aria-pressed'), 'true');
-    assert.equal(await instagram.getAttribute('aria-pressed'), 'false');
-    assert.equal(
-      await page.locator('#nota').textContent(),
-      'Ahí empezamos a hablar cada vez más.',
-    );
-    await assertVisibleKeyboardFocus(discord);
-  } finally {
-    await context.close();
-  }
-});
-
-async function scrollAll(page) {
-  await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
-      scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 25));
-    }
-  });
-}
-
-test('every photograph in fotos.js is shown and loads in each photo experience', async () => {
-  const { context, page } = await createPage();
-  const failed = [];
-  page.on('requestfailed', (r) => failed.push(r.url()));
-  page.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(baseUrl)) failed.push(`${r.status()} ${r.url()}`); });
-  try {
-    await openGift(page);
-    const total = await page.evaluate(() => window.FOTOS.length);
-    assert.equal(total, 35, 'fotos.js should list 31 captures plus 4 imagined polaroids');
-    const ids = await page.evaluate(() => window.FOTOS.map((f) => f.mini));
-    assert.equal(new Set(ids).size, total, 'no photo is repeated');
-    for (const sel of ['#album .foto-album img', '#pared-museo .cuadro img', '#final-foto .final-tile img']) {
-      assert.equal(await page.locator(sel).count(), total, `${sel} should contain every photo`);
-    }
-    // Force every lazy image to load, then check one by one.
-    await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; }));
-    await scrollAll(page);
-    await page.waitForFunction(() => [...document.querySelectorAll('#album img, #pared-museo img, #final-foto img')].every((i) => i.complete), null, { timeout: 20000 });
-    const broken = await page.evaluate(() => [...document.querySelectorAll('#album img, #pared-museo img, #final-foto img')].filter((i) => !i.naturalWidth).map((i) => i.src));
-    assert.deepEqual(broken, []);
-    const albumSrcs = await page.evaluate(() => [...document.querySelectorAll('#album img')].map((i) => new URL(i.src).pathname.replace(/^\//, '')));
-    assert.deepEqual(new Set(albumSrcs), new Set(ids), 'the album shows exactly the photos in fotos.js');
-    assert.equal(await page.locator('#album-control').textContent().then((t) => t.includes('35 de 35')), true);
-    // Originals and web versions are reachable too.
-    const statuses = await page.evaluate(async () => Promise.all(window.FOTOS.flatMap((f) => [f.original, f.web]).map((u) => fetch(u, { method: 'HEAD' }).then((r) => r.status))));
-    assert.ok(statuses.every((s) => s === 200), 'every original and optimized file answers 200');
-    assert.deepEqual(failed.filter((u) => u.startsWith(baseUrl) || u.includes(baseUrl)), []);
-  } finally {
-    await context.close();
-  }
-});
-
-test('the lightbox opens a photo, navigates and closes', async () => {
-  const { context, page } = await createPage();
-  try {
-    await openGift(page);
-    await page.locator('#album .foto-boton').first().click();
-    await page.waitForFunction(() => document.querySelector('#visor').open);
-    const first = await page.locator('#visor img').getAttribute('src');
-    await page.keyboard.press('ArrowRight');
-    await page.waitForFunction((f) => document.querySelector('#visor img').getAttribute('src') !== f, first);
-    await page.keyboard.press('Escape');
-    await page.waitForFunction(() => !document.querySelector('#visor').open);
-  } finally {
-    await context.close();
-  }
-});
-
-test('the random memory does not repeat until all have been seen', async () => {
-  const { context, page } = await createPage();
-  try {
-    await openGift(page);
-    const total = await page.evaluate(() => window.FOTOS.length);
-    const seen = [];
-    for (let k = 0; k < total; k++) {
-      await page.locator('#azar-boton').click();
-      seen.push(await page.locator('#azar-img').getAttribute('src'));
-    }
-    assert.equal(new Set(seen).size, total);
-    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('regaloAle.recuerdosVistos')).length);
-    assert.equal(stored, total);
-  } finally {
-    await context.close();
-  }
-});
-
-test('the Wrapped section shows the exact data for both of us', async () => {
-  const { context, page } = await createPage();
-  try {
-    await openGift(page);
-    const text = await page.locator('#c45').innerText();
-    for (const t of ['DOS MUNDOS, UNA MISMA BANDA SONORA', 'YSY A', 'Boards of Canada', '883', 'Duki', 'Xina Mora', 'MISS UUU', 'POLIPROPILENO', 'Spijt Komt Later', 'Goodbye, Goodbye', 'IDM', 'Quevedo', 'Lucho RK', 'mvrk', 'Chiara Oliver', 'D.Valentino', 'puzzle', 'Uh Ma BB', 'ALGO VA A PASAR', 'iloveitiloveitiloveit', 'Reggaetón', '180']) {
-      assert.ok(text.toUpperCase().includes(t.toUpperCase()), `Wrapped should mention ${t}`);
-    }
-    await page.locator('#c45').scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => /14\.704/.test(document.querySelector('#c45').innerText) && /14\.884/.test(document.querySelector('#c45').innerText), null, { timeout: 8000 });
-    const order = await page.locator('#c45 .wrapped-card').evaluateAll((c) => c.map((x) => x.dataset.persona));
-    assert.deepEqual(order, ['lex', 'ale'], 'Lex goes first (also on mobile)');
-    assert.equal(await page.locator('#proxima-cancion-texto').isVisible(), false);
-    await page.getByRole('button', { name: 'Nuestra próxima canción juntos' }).click();
-    assert.match(await page.locator('#proxima-cancion-texto').innerText(), /La escucharemos juntos/);
-  } finally {
-    await context.close();
-  }
-});
-
-test('the page loads without console errors or broken local assets', async () => {
-  const context = await browser.newContext({ reducedMotion: 'reduce' });
-  const page = await context.newPage();
-  const errors = [];
-  const bad = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error' && !/youtube|google|doubleclick|ytimg|spotify/i.test(m.text() + (m.location().url || ''))) errors.push(m.text()); });
-  page.on('response', (r) => { if (r.url().startsWith(baseUrl) && r.status() >= 400) bad.push(`${r.status()} ${r.url()}`); });
-  try {
-    await page.goto(baseUrl, { waitUntil: 'load' });
-    await openGift(page);
-    await scrollAll(page);
-    const locals = await page.evaluate(() => [...document.querySelectorAll('[src],[href]')].map((e) => e.getAttribute('src') || e.getAttribute('href')).filter((u) => u && !/^(https?:|#|mailto:|data:|javascript:)/.test(u)));
-    const statuses = await page.evaluate(async (us) => Promise.all(us.map((u) => fetch(u, { method: 'HEAD' }).then((r) => [u, r.status]))), [...new Set(locals)]);
-    assert.deepEqual(statuses.filter(([, s]) => s !== 200), []);
-    const anchors = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href')).filter((h) => h.length > 1 && !document.querySelector(h)));
-    assert.deepEqual(anchors, [], 'internal links point to existing ids');
-    assert.deepEqual(bad, []);
-    assert.deepEqual(errors, []);
-  } finally {
-    await context.close();
-  }
 });
