@@ -43,8 +43,8 @@ async function abrir(t, { guardado = {}, hash = '', ...opciones } = {}) {
 const dentro = (t, o = {}) => abrir(t, { hash: '#historia', ...o });
 const leer = (p, k) => p.evaluate((c) => localStorage.getItem(`regaloAle.${c}`), k);
 const lista = async (p, k) => JSON.parse((await leer(p, k)) || '[]');
+const cosa = (p, n) => p.locator(`#objetos [data-cosa="${n}"]`).click();
 const texto = (p, s) => p.locator(s).innerText();
-const sitio = async (p, n) => { await p.locator(`button[data-sitio="${n}"]:not(.punto)`).click(); await p.locator(`#s-${n}[open]`).waitFor(); };
 
 describe('regalo', { concurrency: 4 }, () => {
 test('el regalo se abre, recuerda que está abierto y no suena si no quiere', async (t) => {
@@ -72,7 +72,7 @@ test('un enlace a un capítulo abre el regalo por ese capítulo', async (t) => {
 });
 
 test('están los 35 recuerdos y todas sus imágenes, y la página no referencia nada que falte', async (t) => {
-  const p = await dentro(t); const fotos = await p.evaluate(() => R.FOTOS.map((f) => [f.web, f.mini]));
+  const p = await dentro(t); const fotos = await p.evaluate(() => [...R.FOTOS, ...R.IMAGINADAS].map((f) => [f.web, f.mini]));
   assert.equal(fotos.length, 35);
   assert.equal(fs.readdirSync(path.join(RAIZ, 'assets/fotos/originales')).length, 35);
   const malas = await p.evaluate(async (us) => (await Promise.all(us.map((u) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(null); i.onerror = () => ok(u); i.src = u; })))).filter(Boolean), fotos.flat());
@@ -88,115 +88,126 @@ test('están los 35 recuerdos y todas sus imágenes, y la página no referencia 
   assert.deepEqual(p.fallos, []);
 });
 
-test('línea del tiempo: siete años, y cada uno abre sus capturas', async (t) => {
-  const p = await dentro(t); assert.equal(await p.locator('#anios > *').count(), 7);
-  const abre = p.locator('#anios button', { hasText: 'capturas de' }); assert.equal(await abre.count(), 3);
-  await abre.last().click(); assert.match(await texto(p, '#vi-num'), /^1 de 18$/);
-  await p.keyboard.press('Escape'); await p.locator('#visor').waitFor({ state: 'hidden' });
-  await p.locator('#bombilla-rota').click(); assert.ok((await texto(p, '#rota-txt')).length > 20);
-});
-
-test('álbum: flechas, filtros, mesa y visor con teclado', async (t) => {
-  const p = await dentro(t, { hash: '#recuerdos' }); await p.locator('#tira button').first().waitFor(); assert.match(await texto(p, '#al-num'), /1 de 35/);
-  await p.locator('#al-sig').click(); assert.match(await texto(p, '#al-num'), /2 de 35/);
-  await p.keyboard.press('ArrowRight'); assert.match(await texto(p, '#al-num'), /3 de 35/);
-  await p.locator('#filtros button', { hasText: '2025' }).click(); assert.match(await texto(p, '#al-num'), /1 de 6/);
-  await p.locator('#filtros button', { hasText: 'Imaginadas' }).click(); assert.match(await texto(p, '#al-num'), /1 de 4/);
-  await p.locator('#filtros button', { hasText: 'Todas' }).click();
-  await p.locator('#mesa-btn').click(); assert.equal(await p.locator('#mesa button').count(), 35);
-  await p.locator('#al-ver').click(); await p.locator('#visor[open]').waitFor(); const antes = await texto(p, '#vi-num');
-  await p.keyboard.press('ArrowRight'); assert.notEqual(await texto(p, '#vi-num'), antes);
-  await p.locator('#vi-zoom').click(); assert.match(await p.locator('#vi-orig').getAttribute('href'), /assets\/fotos\/originales\//);
-  await p.keyboard.press('Escape'); assert.equal(await p.evaluate(() => document.activeElement.id), 'al-ver', 'el foco vuelve a su sitio');
-  assert.deepEqual(p.fallos, []);
-});
-
-test('la caja saca los 35 recuerdos sin repetir ninguno', async (t) => {
-  const p = await dentro(t); const vistos = new Set();
-  for (let i = 0; i < 35; i++) { await p.evaluate(() => document.getElementById('sacar').click()); vistos.add(await p.locator('#azar-foto img').getAttribute('src')); }
-  assert.equal(vistos.size, 35); assert.ok((await lista(p, 'logros')).includes('logro-album'));
-});
-
-test('distancia, museo, habitación y música responden', async (t) => {
-  const p = await dentro(t); const luz = p.locator('#mandar-luz');
-  for (let i = 0; i < 6 && await luz.isVisible() && await luz.isEnabled(); i++) await luz.click();
-  assert.ok((await texto(p, '#luces-lista')).length > 100);
-  const piezas = p.locator('#piezas button'); const titulos = new Set();
-  for (let i = 0; i < await piezas.count(); i++) { await piezas.nth(i).click(); titulos.add(await texto(p, '#pz-t')); }
-  assert.equal(titulos.size, 8);
-  const cosas = await p.locator('#cuarto [data-cosa]').evaluateAll((b) => b.map((x) => x.dataset.cosa)); const frases = new Set();
-  for (const c of cosas.filter((x) => x !== 'lampara')) { await p.locator(`#cuarto [data-cosa="${c}"]`).click(); frases.add(await texto(p, '#cuarto-txt')); }
-  assert.equal(frases.size, cosas.length - 1);
-  await p.locator('[data-cosa="lampara"]').click(); await p.locator('.estrella').first().click(); assert.ok((await lista(p, 'logros')).includes('logro-universo'));
-  await p.locator('#ver-spotify').click(); assert.match(await p.locator('#spotify iframe').getAttribute('src'), /2tiBGuddUG7QdufzGYtGxS/);
-  assert.equal(await p.locator('#canciones details').count(), 7); await p.locator('#canciones summary').first().click();
-  await p.locator('#proxima').click(); assert.match(await texto(p, '#proxima-txt'), /juntos/);
-  assert.deepEqual(p.fallos, []);
-});
-
-test('el pueblo: los nueve sitios se abren y hacen lo suyo', async (t) => {
-  const p = await dentro(t); await p.locator('#agitar').click(); assert.ok((await texto(p, '#bola-txt')).length > 5);
-  await sitio(p, 'correos'); const cartas = p.locator('#cartas button'); assert.equal(await cartas.count(), 7);
-  for (let i = 0; i < 7; i++) { await cartas.nth(i).click(); assert.ok((await texto(p, '#cc-p')).length > 60); }
-  await p.locator('#cc-fav').click(); assert.deepEqual(await lista(p, 'cartasFavoritas'), [6]);
-  await p.locator('#mensajito').click(); assert.ok((await texto(p, '#mensajito-txt')).length > 5); await p.keyboard.press('Escape');
-  await sitio(p, 'cine');
-  for (const [n, total] of [[0, 5], [1, 10]]) { await p.locator('[data-peli]').nth(n).click(); for (let i = 1; i < total; i++) await p.locator('#ci-sig').click(); assert.equal(await texto(p, '#ci-num'), `${total} de ${total}`); await p.locator('#ci-salir').click(); }
-  await p.keyboard.press('Escape');
-  await sitio(p, 'ventanas'); for (let i = 0; i < 12; i++) await p.locator('#doce button').nth(i).click(); assert.match(await texto(p, '#doce-num'), /Las doce/); await p.keyboard.press('Escape');
-  await sitio(p, 'arbol'); for (let i = 0; i < 6; i++) await p.locator('.adorno').nth(i).click(); assert.ok((await texto(p, '#arbol-txt')).length > 40); await p.keyboard.press('Escape');
-  await sitio(p, 'recreativos'); await p.locator('#girar').click(); await p.waitForFunction(() => document.getElementById('ruleta-txt').textContent.length > 5); await p.locator('#palanca').click(); assert.ok((await texto(p, '#maquina-txt')).length > 5); await p.keyboard.press('Escape');
-  await sitio(p, 'taller'); await p.locator('#copo-brazos').fill('9'); await p.locator('#copo-guardar').click(); assert.equal(JSON.parse(await leer(p, 'copo')).brazos, 9);
-  const [baja] = await Promise.all([p.waitForEvent('download'), p.locator('#copo-bajar').click()]); assert.equal(baja.suggestedFilename(), 'copo-de-ale.png'); await p.keyboard.press('Escape');
-  await sitio(p, 'mirador'); await p.locator('#abrazar').click(); await p.locator('#abrazar').click(); assert.equal(await leer(p, 'contadorAbrazos'), '2'); await p.keyboard.press('Escape');
-  await sitio(p, 'calle'); for (let i = 0; i < 12 && !/primera esquina/.test(await texto(p, '#relato')); i++) await p.locator('#relato button').first().click(); assert.match(await texto(p, '#relato'), /primera esquina/); await p.keyboard.press('Escape');
-  assert.deepEqual(p.fallos, []);
-});
-
-test('los nueve edificios se pueden tocar en el dibujo', async (t) => {
-  for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
-    const p = await dentro(t, { viewport }); const ids = await p.locator('.punto[data-sitio]').evaluateAll((b) => b.map((x) => x.dataset.sitio)); assert.equal(ids.length, 9);
-    for (const id of ids) { await p.locator(`.punto[data-sitio="${id}"]`).click(); assert.equal(await p.locator(`#s-${id}[open]`).count(), 1, id); await p.keyboard.press('Escape'); }
+test('enlaces de la versión anterior llevan al capítulo que los sustituye', async (t) => {
+  for (const [viejo, nuevo] of [['pueblo', 'universo'], ['para-ti', 'cartas'], ['distancia', 'universo']]) {
+    const p = await abrir(t, { hash: `#${viejo}` });
+    await p.waitForFunction((id) => !document.body.classList.contains('cerrado') && Math.abs(document.getElementById(id).getBoundingClientRect().top) < 200, nuevo);
   }
 });
 
-test('test de amistad completo', async (t) => {
-  const p = await dentro(t); await sitio(p, 'cafe'); await p.locator('#quiz .btn').click();
-  const buenas = await p.evaluate(() => TEXTOS.quiz.map((q) => q[2])); assert.equal(buenas.length, 10);
-  for (const b of buenas) { await p.locator('.opciones button').nth(b).click(); await p.locator('#quiz .btn').click(); }
-  assert.match(await texto(p, '#quiz'), /10 de 10/); assert.ok((await lista(p, 'logros')).includes('logro-quiz'));
+test('álbum: las 31 capturas y las 2 copias, enteras, en orden y sin nada imaginado', async (t) => {
+  const p = await dentro(t); assert.equal(await p.locator('#momentos figure').count(), 33);
+  const d = await p.evaluate(() => ({ faltan: R.FOTOS.filter((f) => !document.querySelector(`#momentos img[src="${f.web}"]`)).map((f) => f.archivo), imaginadas: document.querySelectorAll('#momentos img[src*="imaginada"]').length }));
+  assert.deepEqual(d, { faltan: [], imaginadas: 0 });
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    await p.setViewportSize(viewport); await p.locator('#momentos img').evaluateAll((is) => Promise.all(is.map((i) => { i.loading = 'eager'; return i.decode(); })));
+    const cortadas = await p.locator('#momentos img').evaluateAll((is) => is.filter((i) => Math.abs(i.offsetWidth / i.offsetHeight - i.naturalWidth / i.naturalHeight) > 0.02).map((i) => i.src));
+    assert.deepEqual(cortadas, [], `recortadas a ${viewport.width}`);
+  }
 });
 
-test('búsqueda del tesoro: cinco estrellas y premio', async (t) => {
-  const p = await dentro(t);
-  for (const n of [1, 2, 3]) await p.locator(`[data-pista="${n}"]`).click();
-  await sitio(p, 'arbol'); await p.locator('[data-pista="4"]').click(); await p.keyboard.press('Escape');
-  await sitio(p, 'cine'); await p.locator('[data-pista="5"]').click();
-  await p.locator('#cofre').waitFor(); assert.match(await texto(p, '#cofre'), /Tu verdadero premio/); assert.ok((await lista(p, 'logros')).includes('logro-tesoro'));
+test('visor: teclado, zoom y pase automático', async (t) => {
+  const p = await dentro(t); await p.locator('#momentos figure button').nth(1).click(); assert.equal(await texto(p, '#vi-num'), '2 de 33');
+  await p.keyboard.press('ArrowRight'); assert.equal(await texto(p, '#vi-num'), '3 de 33'); await p.keyboard.press('Home'); await p.keyboard.press('ArrowLeft'); assert.equal(await texto(p, '#vi-num'), '33 de 33');
+  await p.locator('#vi-zoom').click(); await p.keyboard.press('Escape'); await p.locator('#visor').waitFor({ state: 'hidden' });
+  await p.clock.install(); await p.locator('#ver-solas').click(); assert.equal(await texto(p, '#vi-num'), '1 de 33'); await p.clock.runFor(12000); assert.notEqual(await texto(p, '#vi-num'), '1 de 33');
+  await p.locator('#vi-solo').click(); const n = await texto(p, '#vi-num'); await p.clock.runFor(20000); assert.equal(await texto(p, '#vi-num'), n);
+  assert.deepEqual(p.fallos, []);
 });
 
-test('vales, notas, promesas, deseos y cápsula se guardan en el dispositivo', async (t) => {
-  const p = await dentro(t); p.on('dialog', (d) => d.accept());
-  for (let i = 0; i < 6; i++) await p.locator('.talon').nth(i).click({ force: true });
-  assert.equal((await lista(p, 'cajasAbiertas')).length, 6); await p.locator('.vale .enlace').first().click(); assert.deepEqual(await lista(p, 'valesUsados'), ['0']);
-  await p.locator('#confesiones summary').first().click(); assert.equal(await p.locator('#confesiones details[open]').count(), 1);
-  await p.locator('#promesas button').first().click(); assert.deepEqual(await lista(p, 'promesasGuardadas'), ['0']);
-  await p.fill('#d-0', 'uno'); await p.fill('#d-veamos', 'pasear'); await p.locator('#deseos [type=submit]').click(); assert.deepEqual(await lista(p, 'deseos2027'), ['uno', '', '']);
-  await p.locator('#cap-abrir').click(); await p.locator('#cap-abierta').waitFor(); await p.fill('#nota-2027', 'hola'); await p.locator('#cap-nota [type=submit]').click();
-  await p.reload(); assert.equal(await p.inputValue('#d-0'), 'uno'); assert.equal(await p.inputValue('#d-veamos'), 'pasear'); assert.equal(await p.inputValue('#nota-2027'), 'hola'); assert.equal(await p.locator('.vale.abierto').count(), 6);
-  await p.locator('#deseos-borrar').click(); assert.equal(await leer(p, 'deseos2027'), null); assert.equal(await p.inputValue('#d-0'), '');
+test('la caja de los días no repite nada hasta vaciarse', async (t) => {
+  const p = await dentro(t); const total = await p.evaluate(() => R.FOTOS.length + TEXTOS.caja.length); assert.ok(total > 40);
+  await p.evaluate((n) => { for (let i = 0; i < n; i++) document.getElementById('sacar').click(); }, total);
+  const v = await lista(p, 'recuerdosVistos'); assert.equal(new Set(v).size, total); assert.match(await texto(p, '#azar-num'), /vacía/i);
+  await p.locator('#sacar').click(); assert.equal((await lista(p, 'recuerdosVistos')).length, 1);
+});
+
+test('los cuartos: pared, lámpara, gato, mapa, corcho y maleta', async (t) => {
+  const p = await dentro(t); const quitada = () => p.evaluate(() => document.getElementById('cuarto').classList.contains('sin-pared'));
+  await p.locator('#pared-btn').click(); assert.equal(await quitada(), true); await p.locator('#pared-btn').click(); assert.equal(await quitada(), false);
+  await p.locator('.punto[data-cosa=pared]').click(); assert.equal(await quitada(), true);
+  await cosa(p, 'lampara'); await p.locator('.estrella').first().click(); assert.match(await texto(p, '#cuarto-txt'), /^Instagram/); await cosa(p, 'lampara');
+  for (let i = 0; i < 4; i++) await cosa(p, 'gato'); assert.match(await texto(p, '#cuarto-txt'), /247/);
+  await cosa(p, 'ventana'); for (let i = 0; i < 5; i++) await p.locator('#mandar-luz').click(); assert.equal(await p.locator('#luces-lista li').count(), 5); await p.locator('#mandar-luz').click(); await p.locator('#s-mapa').waitFor({ state: 'hidden' });
+  await cosa(p, 'fotos'); assert.equal(await p.locator('#polas li').count(), 4); assert.match(await texto(p, '#s-fotos'), /imaginad/i); await p.locator('#polas button').first().click(); assert.match(await texto(p, '#vi-pie'), /imaginada/i); await p.keyboard.press('Escape'); await p.keyboard.press('Escape');
+  await cosa(p, 'maleta'); const b = p.locator('#maleta-l button'); for (let i = 0; i < 7; i++) await b.nth(i).click(); assert.equal((await lista(p, 'maleta')).length, 6); assert.match(await texto(p, '#maleta-txt'), /No cabe/);
+  assert.deepEqual(p.fallos, []);
+});
+
+test('todos los objetos se pueden tocar en el dibujo', async (t) => {
+  const p = await dentro(t, { viewport: { width: 1500, height: 900 } }); await p.locator('#paneo').scrollIntoViewIfNeeded();
+  const mal = await p.evaluate(() => { document.getElementById('cuarto').scrollIntoView({ block: 'center' }); return [...document.querySelectorAll('.punto')].filter((x) => { const r = x.getBoundingClientRect(); const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !e || e.closest('.punto') !== x; }).map((x) => x.dataset.cosa); });
+  assert.deepEqual(mal, []);
+});
+
+test('la partida termina, hay resultado y se guarda', async (t) => {
+  const p = await dentro(t); await cosa(p, 'tele');
+  for (let i = 0; i < 5; i++) { await p.locator('#chutar').click(); await p.waitForFunction((n) => { const b = document.getElementById('chutar'); return !b.disabled && document.getElementById('juego-txt').textContent && (n < 4 || b.textContent === 'Ver el resultado'); }, i); await p.waitForTimeout(850); }
+  await p.locator('#chutar').click(); assert.equal(await texto(p, '#chutar'), 'Otra partida'); assert.match(await texto(p, '#juego-txt'), /Has ganado|Empate|He ganado/);
+  await p.locator('#chutar').click(); assert.match(await texto(p, '#marcador'), /Ale 0, Lex 0/); assert.deepEqual(p.fallos, []);
+});
+
+test('la llamada cuenta, bromea y se cuelga', async (t) => {
+  const p = await dentro(t); await cosa(p, 'llamada'); assert.match(await texto(p, '#contador'), /^\d+ años, \d+ días y \d\d:\d\d:\d\d$/);
+  await p.locator('#ds-mic').click(); assert.equal(await p.locator('#ds-mic').getAttribute('aria-pressed'), 'true');
+  for (let i = 0; i < 6; i++) await p.locator('#ds-colgar').click(); await p.locator('#s-llamada').waitFor({ state: 'hidden' });
+  assert.equal(await p.locator('#ds-chat li').count(), 6); assert.deepEqual(p.fallos, []);
+});
+
+test('examen, diploma y deberes de Lex', async (t) => {
+  const p = await dentro(t, { acceptDownloads: true }); await cosa(p, 'dicc');
+  for (let i = 0; i < 8; i++) { const bien = await p.evaluate((n) => TEXTOS.examen.preguntas[n][2], i); await p.locator('.opciones button').nth(bien).click(); await p.locator('#examen .btn').click(); }
+  assert.match(await texto(p, '#examen h3 >> nth=0'), /Matrícula/); const [d] = await Promise.all([p.waitForEvent('download'), p.getByText('Descargar mi diploma').click()]); assert.equal(d.suggestedFilename(), 'diploma-c7.png');
+  await p.fill('#pal-3', 'cualquier cosa'); await p.getByText('Guardar mis deberes').click(); assert.equal(JSON.parse(await leer(p, 'diccionario')).pejiguera, 'cualquier cosa'); assert.deepEqual(p.fallos, []);
+});
+
+test('archivo secreto: se encuentra o se enseña, nunca se bloquea', async (t) => {
+  const p = await dentro(t); assert.equal(await p.locator('.maduixa').count(), 5);
+  await p.locator('.m-1').click(); await p.locator('#s-archivo[open]').waitFor(); assert.equal(await p.locator('#fichas .abierta').count(), 1);
+  for (let i = 0; i < 4; i++) await p.getByText('Enséñamela ya').first().click(); assert.equal(await p.locator('#fichas .abierta').count(), 5); assert.equal((await lista(p, 'pistasTesoro')).length, 5);
+  const q = await dentro(t); await cosa(q, 'cajon');
+  for (const i of [0, 1, 2, 3, 4]) { await q.getByText('Llévame cerca').nth(i).click(); await q.waitForFunction((n) => { const r = document.querySelector(`[data-maduixa="${n}"]`).getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }, i + 1); await q.evaluate(() => R.abrir(document.getElementById('s-archivo'))); }
+});
+
+test('cartas cortas, favoritas y vales', async (t) => {
+  const p = await dentro(t); assert.equal(await p.locator('.sobrecito').count(), 6);
+  for (let i = 0; i < 6; i++) { await p.locator('.sobrecito').nth(i).click(); assert.ok((await texto(p, '#cc')).length > 180); await p.keyboard.press('Escape'); }
+  await p.locator('.sobrecito').first().click(); await p.getByText('Guardármela').click(); assert.deepEqual(await lista(p, 'cartasFavoritas'), ['0']); await p.keyboard.press('Escape');
+  await p.locator('.sobrecito').nth(3).click(); await p.getByText('Sacar uno sin mirar').click(); assert.equal((await lista(p, 'recuerdosVistos')).length, 1);
+  await p.locator('.talon').first().click(); await p.getByText('Marcar como canjeado').first().click(); assert.equal((await lista(p, 'valesUsados')).length, 1); assert.deepEqual(p.fallos, []);
+});
+
+test('las cartas con fecha esperan a su día', async (t) => {
+  const p = await abrir(t); await p.clock.setFixedTime(new Date(2026, 11, 29, 12)); await p.goto(`${url}?a#cartas`); assert.equal(await p.locator('#fechas .lista').count(), 0);
+  await p.clock.setFixedTime(new Date(2027, 5, 14, 0, 1)); await p.goto(`${url}?b#cartas`); assert.equal(await p.locator('#fechas .lista').count(), 2);
+  await p.locator('#fechas .lista .btn').first().click(); assert.match(await texto(p, '#cc'), /Feliz año/);
+  await p.clock.setFixedTime(new Date(2027, 11, 2)); await p.goto(`${url}?c#cartas`); assert.match(await texto(p, '#cap-estado'), /Ya es la hora/);
+});
+
+test('cartelito, deseos, cápsula y copia de seguridad', async (t) => {
+  const p = await dentro(t, { acceptDownloads: true }); await p.fill('#cartel-txt', 'el de la t final'); assert.equal(await p.locator('#cartel').textContent(), 'EL DE LA T FINAL');
+  const baja = async (sel) => { const [d] = await Promise.all([p.waitForEvent('download'), p.locator(sel).click()]); return d; };
+  assert.equal((await baja('#cartel-bajar')).suggestedFilename(), 'cartelito.png');
+  await p.fill('#d-0', 'uno'); await p.locator('#deseos [type=submit]').click(); assert.deepEqual(await lista(p, 'deseos2027'), ['uno', '', '']);
+  await p.fill('#nota-2027', 'hola, yo'); await p.locator('#cap-nota [type=submit]').click(); assert.equal(await leer(p, 'notaCapsula'), 'hola, yo');
+  assert.match(fs.readFileSync(await (await baja('#nota-bajar')).path(), 'utf8'), /hola, yo/);
+  await p.locator('#cap-abrir').click(); await p.locator('#cap-abrir').click(); assert.equal(await p.locator('#cap-abierta').isVisible(), true);
+  await p.locator('#abrir-indice').click(); assert.match(await texto(p, '#cosas-txt'), /nota en la cápsula/); const copia = await (await baja('#copia-bajar')).path();
+  const q = await dentro(t); await q.locator('#abrir-indice').click(); await Promise.all([q.waitForEvent('load'), q.setInputFiles('#copia-subir', copia)]); await q.waitForFunction(() => document.getElementById('nota-2027').value === 'hola, yo');
+  await q.locator('#abrir-indice').click(); await q.setInputFiles('#copia-subir', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{}') }); await q.waitForFunction(() => /no es una copia/.test(document.getElementById('copia-nota').textContent));
   assert.deepEqual(p.fallos, []);
 });
 
 test('lo guardado con la página anterior sigue ahí', async (t) => {
   const p = await dentro(t, { guardado: { deseos2027: '["a","b","c"]', deseo: 'reírnos', notaCapsula: 'nota vieja', logros: '["logro-inicio","logro-quiz"]', cajasAbiertas: '[0,2]', promesasGuardadas: '["1"]', pistasTesoro: '[1,2]', contadorAbrazos: '7', capsulaAbierta: 'true', copo: '{"brazos":8,"color":"#ff0000","detalles":2}', recuerdosVistos: '["no-existe"]' } });
   assert.equal(await p.inputValue('#d-1'), 'b'); assert.equal(await p.inputValue('#nota-2027'), 'nota vieja'); assert.equal(await p.locator('.vale.abierto').count(), 2); assert.equal(await p.locator('#cap-abierta').isVisible(), true);
-  assert.equal(await p.inputValue('#copo-brazos'), '8'); await p.locator('#abrir-indice').click(); assert.equal(await p.locator('#indice-pistas .si').count(), 2); assert.match(await texto(p, '#luces-num'), /encontrado \d+ de 11/);
+  await p.locator('#abrir-indice').click(); assert.equal(await p.locator('#copo-lienzo').isVisible(), true); assert.match(await texto(p, '#cosas-txt'), /7 abrazos/); assert.equal(await p.locator('#fichas .abierta').count(), 2);
+  assert.equal(await leer(p, 'logros'), '["logro-inicio","logro-quiz"]', 'no se borra nada antiguo');
   assert.deepEqual(p.fallos, []);
 });
 
 test('datos guardados ilegibles no rompen la página', async (t) => {
-  const p = await dentro(t, { guardado: { deseos2027: '{mal', logros: '5', cajasAbiertas: 'null', copo: 'x', contadorAbrazos: 'abc', abrazo: 'ayer', ultimo: 'no-existe' } });
+  const p = await dentro(t, { guardado: { deseos2027: '{mal', logros: '5', cajasAbiertas: 'null', copo: 'x', contadorAbrazos: 'abc', abrazo: 'ayer', maleta: '{}', partidas: '7', diccionario: 'null', pistasTesoro: '9', ultimo: 'no-existe' } });
   assert.equal(await p.locator('.vale').count(), 6); assert.deepEqual(p.fallos, []);
 });
 
@@ -206,23 +217,21 @@ test('la carta se abre entera y se puede imprimir', async (t) => {
   await p.locator('#imprimir').click(); assert.match(await p.evaluate(() => window.impreso), /imprimir-carta/);
 });
 
-test('final: 35 luces, la que falta y el día del abrazo', async (t) => {
-  const p = await dentro(t); await p.locator('#falta').scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelectorAll('.colgada.si').length === 35);
-  await p.locator('#bombilla-final').click(); assert.match(await texto(p, '#falta-frase'), /primer abrazo/);
+test('final: 31 luces, la que falta y el día del abrazo', async (t) => {
+  const p = await dentro(t); await p.locator('#falta').scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelectorAll('.colgada.si').length === 31);
+  await p.locator('#bombilla-final').click(); assert.match(await texto(p, '#falta-frase'), /el día que nos veamos/);
   await p.locator('#ya-dia').click(); await p.fill('#fecha-abrazo', await p.locator('#fecha-abrazo').getAttribute('max')); await p.locator('#form-abrazo [type=submit]').click();
   assert.match(await texto(p, '#bf-txt'), /Ya no falta ninguna/); await p.reload(); assert.match(await p.locator('#bf-txt').textContent(), /Ya no falta/);
   await p.locator('#abrazo-deshacer').click(); assert.equal(await leer(p, 'abrazo'), null);
-  await p.locator('#momento').click(); assert.equal(await leer(p, 'momentoGuardado'), 'true');
-  for (let i = 0; i < 3; i++) await p.locator('#copo-secreto').click(); await p.locator('#secreto').waitFor();
   assert.deepEqual(p.fallos, []);
 });
 
 test('índice con teclado y foco visible', async (t) => {
   const p = await dentro(t); await p.locator('#abrir-indice').focus(); await p.keyboard.press('Enter'); await p.locator('#indice[open]').waitFor();
-  assert.equal(await p.locator('#indice-caps a').count(), 10); await p.keyboard.press('Tab');
+  assert.equal(await p.locator('#indice-caps a').count(), 7); await p.keyboard.press('Tab');
   const foco = await p.evaluate(() => { const e = document.activeElement; const c = getComputedStyle(e); return { dentro: Boolean(e.closest('#indice')), visible: c.outlineStyle !== 'none' && c.outlineWidth !== '0px' }; }); assert.deepEqual(foco, { dentro: true, visible: true });
   await p.keyboard.press('Escape'); assert.equal(await p.evaluate(() => document.activeElement.id), 'abrir-indice');
-  await p.locator('#abrir-indice').click(); await p.locator('#indice-caps a[href="#carta"]').click(); await p.waitForFunction(() => Math.abs(document.getElementById('carta').getBoundingClientRect().top) < 120);
+  await p.locator('#abrir-indice').click(); await p.locator('#indice-caps a[href="#cartas"]').click(); await p.waitForFunction(() => Math.abs(document.getElementById('cartas').getBoundingClientRect().top) < 120);
 });
 
 test('nada se sale de la pantalla y todo control tiene nombre', async (t) => {
@@ -241,7 +250,15 @@ test('nada se sale de la pantalla y todo control tiene nombre', async (t) => {
 test('también funciona abriendo el archivo directamente', async (t) => {
   const ctx = await navegador.newContext({ reducedMotion: 'reduce' }); t.after(() => ctx.close()); const p = await ctx.newPage(); const fallos = [];
   p.on('pageerror', (e) => fallos.push(e.message)); await p.goto(`file://${path.join(RAIZ, 'index.html')}#recuerdos`);
-  assert.equal(await p.locator('#al-img').evaluate((i) => i.decode().then(() => i.naturalWidth > 0)), true); assert.deepEqual(fallos, []);
+  assert.equal(await p.locator('#momentos img').first().evaluate((i) => i.decode().then(() => i.naturalWidth > 0)), true); assert.deepEqual(fallos, []);
+});
+
+test('nada privado: ni teléfonos, ni direcciones, ni la exportación, ni terceros que rastreen', () => {
+  const todos = fs.readdirSync(RAIZ, { recursive: true }).map(String).filter((f) => !/^(\.git|node_modules)(\/|$)/.test(f));
+  assert.deepEqual(todos.filter((f) => /\.(zip|opus|vcf|mp4)$|WhatsApp|_chat/i.test(f)), []);
+  for (const f of todos.filter((x) => /^(index\.html|js\/|css\/|assets\/fotos\/.*\.js)/.test(x) && /\.(html|js|css|json)$/.test(x))) {
+    const s = fs.readFileSync(path.join(RAIZ, f), 'utf8'); assert.doesNotMatch(s, /\+34|(?<![\d.\w])[67]\d{2}[ .]?\d{3}[ .]?\d{3}(?![\d.\w])/, `teléfono en ${f}`); assert.doesNotMatch(s, /google-analytics|gtag\(|sendBeacon|fetch\(|XMLHttpRequest/, f);
+  }
 });
 
 test('sin JavaScript queda la carta', async (t) => {

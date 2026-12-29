@@ -1,84 +1,41 @@
 'use strict';
-/* Capítulo 3: álbum, caja sin orden, mensajes con estrella y el mensaje del 13 de octubre. */
+/* Los años, el álbum por momentos, el mensaje del 13 de octubre y la caja de los días. */
 (() => {
-  const { $, $$, el, quieto, memoria, descubrir, FOTOS, porArchivo, fecha, fechas, quien, alt, verFoto, deslizar, alVer } = R;
+  const { $, $$, el, quieto, memoria, FOTOS, porArchivo, fechas, quien, alt, verFoto, suelta, deFoto, alVer } = R;
 
-  /* ── Álbum ── */
-  const GRUPOS = [['todas', 'Todas'], ['2024', '2024'], ['2025', '2025'], ['2026', '2026'], ['sin', 'Sin fecha'], ['imaginada', 'Imaginadas']];
-  const delGrupo = (g) => FOTOS.map((f, i) => i).filter((i) => { const a = FOTOS[i].anio; return g === 'todas' || (g === 'sin' ? a == null : String(a) === g); });
-  let orden = delGrupo('todas'); let pos = 0;
-  const mini = (n, extra = {}) => el('img', { src: FOTOS[n].mini, alt: '', loading: 'lazy', decoding: 'async', width: 360, height: Math.round(360 * FOTOS[n].alto / FOTOS[n].ancho), ...extra });
+  /* ── Años ── */
+  [['instagram', 'Nos presentó y nos seguimos en Instagram.'], ['discord', 'Hablando y hablando, nos pasamos a Discord.'], ['fortnite', 'Cayeron las primeras partidas de Fortnite…'], ['rocket', '…y las de Rocket League. Sin comentarios sobre el marcador.']]
+    .forEach(([k, t]) => $('pasos').append(el('li', {}, el('span', { html: ARTE.piezas[k], 'aria-hidden': 'true' }), el('p', {}, t))));
+  $$('.anio').forEach((li) => alVer(li.querySelector('.bombilla'), () => li.classList.add('encendido'), { margen: '0px 0px -38% 0px' }));
+  $('bombilla-rota').onclick = () => { $('rota-txt').textContent = document.body.classList.contains('abrazo-dado') ? 'Esta era la del día que nos vimos. Mira qué bien le sienta estar encendida.' : TEXTOS.bombillaRota; $('bombilla-rota').classList.add('tocada'); };
 
-  function mostrar(p, llevar = true) {
-    pos = (p + orden.length) % orden.length; const f = FOTOS[orden[pos]];
-    const img = $('al-img');
-    img.width = f.ancho; img.height = f.alto; img.src = f.web; img.alt = alt(f);
-    $('escenario').style.setProperty('--fondo', f.color);
-    $('al-foto').classList.toggle('larga', f.alto / f.ancho > 1.7);
-    $('al-foto').classList.toggle('polaroid', f.tipo === 'imaginada');
-    if (!quieto) img.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 260 });
-    $('al-cita').textContent = f.tipo === 'imaginada' ? f.cita : `«${f.cita}»`;
-    $('al-meta').textContent = `${quien(f)}. ${fechas(f)}.`;
-    $('al-num').textContent = `${pos + 1} de ${orden.length}`;
-    $$('#tira button').forEach((b, i) => { if (i === pos) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    const activo = $('tira').children[pos];
-    if (activo && llevar) $('tira').scrollTo({ left: activo.offsetLeft - $('tira').clientWidth / 2 + activo.offsetWidth / 2, behavior: quieto ? 'auto' : 'smooth' });
-    [1, -1].forEach((d) => { new Image().src = FOTOS[orden[(pos + d + orden.length) % orden.length]].web; });
-  }
-  function elegir(g) {
-    orden = delGrupo(g);
-    $$('#filtros button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.g === g)));
-    $('tira').replaceChildren(...orden.map((n, i) => el('button', { type: 'button', 'aria-label': alt(FOTOS[n]), onclick: () => mostrar(i) }, mini(n))));
-    $('mesa').replaceChildren(...orden.map((n, i) => el('button', { type: 'button', 'aria-label': `Ver en grande. ${alt(FOTOS[n])}`, class: FOTOS[n].tipo === 'imaginada' ? 'polaroid' : null, onclick: () => verFoto(orden, i) }, mini(n))));
-    mostrar(0);
-  }
-  $('filtros').append(...GRUPOS.map(([g, t]) => el('button', { type: 'button', 'data-g': g, onclick: () => elegir(g) }, t, el('small', {}, ` ${delGrupo(g).length}`))));
-  // Las imágenes grandes no se piden hasta que se acerca al álbum
-  alVer($('album'), () => elegir('todas'), { margen: '900px' });
-  $('al-ant').onclick = () => mostrar(pos - 1);
-  $('al-sig').onclick = () => mostrar(pos + 1);
-  $('al-foto').onclick = $('al-ver').onclick = () => verFoto(orden, pos);
-  $('album').addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault(); mostrar(pos + (e.key === 'ArrowRight' ? 1 : -1));
-    if (e.target.closest('#tira')) $('tira').children[pos].focus({ preventScroll: true });
+  /* ── Álbum: nada se recorta. Todas las capturas, por momentos y en orden ── */
+  const todas = []; // lo que recorre el visor: índice de FOTOS o imagen suelta
+  TEXTOS.momentos.forEach((m) => { m.fotos.forEach((a) => todas.push(porArchivo(a))); (m.sueltas || []).forEach((s) => todas.push(suelta(...s))); });
+  // Si algún día se añade una foto y no se le asigna momento, sale igualmente al final
+  const huerfanas = FOTOS.map((_, i) => i).filter((i) => !todas.includes(i));
+  if (huerfanas.length) { TEXTOS.momentos.push({ id: 'mas', anio: 'Más', titulo: 'Y estas', cuando: '', nota: '', fotos: huerfanas.map((i) => FOTOS[i].archivo) }); todas.push(...huerfanas); }
+  let n = 0;
+  TEXTOS.momentos.forEach((m, k) => {
+    const primero = k === 0 || TEXTOS.momentos[k - 1].anio !== m.anio;
+    const copias = [...m.fotos.map((a) => { const f = FOTOS[porArchivo(a)]; return { ...deFoto(f), mini: f.web, pie: fechas(f), de: f.autor }; }), ...(m.sueltas || []).map((s) => ({ ...suelta(...s), mini: s[0], pie: 'Otra copia' }))];
+    const tira = el('div', { class: `copias c-${Math.min(copias.length, 6)}`, role: 'group', 'aria-label': `Capturas: ${m.cuando}` }, ...copias.map((f, i) => {
+      const cual = n++; const prop = f.h / f.w;
+      return el('figure', { class: prop > 1.6 ? 'alta' : prop < 0.75 ? 'ancha' : 'media', style: `--r:${[-0.8, 0.6, -0.4, 0.9, -0.6, 0.4][i % 6]}deg` },
+        el('button', { type: 'button', 'data-n': cual, 'aria-label': `Ver en grande. ${f.alt}`, onclick: () => verFoto(todas, cual) }, el('img', { src: f.mini, width: f.w, height: f.h, alt: '', loading: 'lazy', decoding: 'async' })),
+        el('figcaption', {}, f.pie, f.de === 'Lex' ? ' (estos son míos)' : null));
+    }));
+    $('momentos').append(el('article', { class: 'momento', id: primero ? `album-${m.anio}` : null, 'data-momento': m.id },
+      el('header', {}, el('p', { class: 'mo-cuando' }, m.cuando), el('h3', {}, m.titulo), m.nota ? el('p', { class: 'mo-nota' }, m.nota) : null), tira));
+    if (primero) $('al-nav').append(el('a', { href: `#album-${m.anio}` }, String(m.anio)));
   });
-  deslizar($('escenario'), (d) => mostrar(pos + d));
-  $('mesa-btn').onclick = () => {
-    const abre = $('mesa').hidden; $('mesa').hidden = !abre;
-    $('mesa-btn').setAttribute('aria-expanded', String(abre)); $('mesa-btn').textContent = abre ? 'Recoger la mesa' : 'Ponerlas todas sobre la mesa';
-  };
-
-  /* ── Caja sin orden: ninguna se repite hasta que han salido todas ── */
-  let vistas = memoria.lista('recuerdosVistos').filter((id) => FOTOS.some((f) => f.id === id)); let ahora = -1;
-  const cuenta = () => { $('azar-num').textContent = vistas.length ? `Han salido ${vistas.length} de ${FOTOS.length}.` : ''; };
-  let frase = R.baraja(TEXTOS.alAzar.length);
-  function sacar() {
-    if (vistas.length >= FOTOS.length) vistas = [];
-    const quedan = FOTOS.map((f, i) => i).filter((i) => !vistas.includes(FOTOS[i].id) && i !== ahora);
-    ahora = quedan[Math.floor(Math.random() * quedan.length)]; const f = FOTOS[ahora];
-    vistas.push(f.id); memoria.guardarLista('recuerdosVistos', vistas);
-    const marco = $('azar-foto'); marco.classList.add('fuera'); marco.setAttribute('aria-label', `Ver en grande. ${alt(f)}`);
-    const im = el('img', { src: f.web, alt: '', width: f.ancho, height: f.alto });
-    marco.replaceChildren(el('span', { class: 'azar-marco' }, im), el('span', { class: 'azar-pie' }, f.tipo === 'imaginada' ? 'Esto no pasó, pero me gusta imaginarlo.' : TEXTOS.alAzar[frase()], el('small', {}, fechas(f))));
-    if (!quieto) marco.firstChild.animate([{ transform: 'translateY(60px) rotate(-7deg)', opacity: 0 }, { transform: 'translateY(0) rotate(-1.5deg)', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.2,.9,.3,1.1)' });
-    cuenta(); $('sacar').textContent = vistas.length === FOTOS.length ? 'Volver a mezclarlos' : 'Sacar otro';
-    if (vistas.length === FOTOS.length) { $('azar-num').textContent = `Ya han salido los ${FOTOS.length}. No queda ninguno en la caja.`; descubrir('logro-album'); }
+  $('ver-todas').onclick = () => verFoto(todas, 0);
+  $('ver-solas').onclick = () => verFoto(todas, 0, true);
+  $('ver-todas').textContent = `Ver las ${todas.length} en grande`;
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const anio = TEXTOS.momentos.find((m) => m.id === e.target.dataset.momento).anio; $$('#al-nav a').forEach((a) => { if (a.textContent === String(anio)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); } }), { rootMargin: '-45% 0px -50% 0px' });
+    $$('.momento').forEach((x) => io.observe(x));
   }
-  R.sacarFoto = sacar;
-  $('sacar').onclick = sacar;
-  $('azar-foto').onclick = () => { if (ahora < 0) sacar(); else verFoto([ahora]); };
-  cuenta();
-
-  /* ── Mensajes con estrella ── */
-  $('mensajes').append(...TEXTOS.mensajes.map(([dia, de, textos, archivo, respuesta, nota]) => {
-    const n = porArchivo(archivo);
-    return el('li', { class: `m-${de.toLowerCase()}` },
-      el('p', { class: 'm-cab' }, el('b', {}, de), ` ${fecha(dia)}`),
-      el('div', { class: 'globo' }, respuesta ? el('p', { class: 'm-resp' }, el('span', { class: 'solo-lector' }, 'En respuesta a Lex: '), respuesta) : null, ...textos.map((t) => el('p', {}, t))),
-      nota ? el('p', { class: 'nota' }, nota) : null,
-      n >= 0 ? el('button', { type: 'button', class: 'enlace', 'aria-label': `Ver la captura del ${fecha(dia)}`, onclick: () => verFoto([n]) }, 'Ver la captura') : null);
-  }));
 
   /* ── «Lo transmites así»: las palabras se encienden al bajar ── */
   const zona = $('transmites'); const caja = $('trans-txt');
@@ -93,7 +50,7 @@
     partir(caja); zona.classList.add('por-palabras');
     const mover = () => {
       const r = zona.getBoundingClientRect(); const recorrido = r.height - innerHeight;
-      const t = Math.min(1, Math.max(0, (-r.top + innerHeight * 0.15) / (recorrido * 0.86)));
+      const t = Math.min(1, Math.max(0, (-r.top + innerHeight * 0.3) / (recorrido * 0.86 + innerHeight * 0.3)));
       const hasta = Math.round(t * palabras.length);
       palabras.forEach((p, i) => p.classList.toggle('luz', i < hasta));
       zona.classList.toggle('entera', t >= 1);
@@ -102,4 +59,29 @@
     alVer(zona, (v) => { activa = v; if (v) mover(); }, { siempre: true });
     addEventListener('scroll', () => { if (activa && !pend) { pend = true; requestAnimationFrame(() => { pend = false; mover(); }); } }, { passive: true });
   } else zona.classList.add('entera');
+
+  /* ── La caja de los días: capturas y papelitos, sin repetir hasta que se vacía ── */
+  const cosas = [...FOTOS.map((f, i) => ({ id: f.id, foto: i })), ...TEXTOS.caja.map((t, i) => ({ id: `papel-${i}`, texto: t }))];
+  let vistas = memoria.lista('recuerdosVistos').filter((id) => cosas.some((c) => c.id === id)); let ahora = null;
+  const frase = R.baraja(TEXTOS.cajaPie.length);
+  const cuenta = () => { $('azar-num').textContent = vistas.length ? (vistas.length === cosas.length ? 'Caja vacía. La próxima vez lo mezclo todo otra vez.' : `Quedan ${cosas.length - vistas.length} dentro.`) : ''; };
+  function sacar() {
+    if (vistas.length >= cosas.length) vistas = [];
+    const quedan = cosas.filter((c) => !vistas.includes(c.id) && c !== ahora);
+    ahora = quedan[Math.floor(Math.random() * quedan.length)]; vistas.push(ahora.id); memoria.guardarLista('recuerdosVistos', vistas);
+    const marco = $('azar-foto'); marco.classList.add('fuera');
+    if (ahora.texto) {
+      marco.setAttribute('aria-label', `${ahora.texto} Sacar otra cosa.`);
+      marco.replaceChildren(el('span', { class: 'azar-papel' }, ahora.texto));
+    } else {
+      const f = FOTOS[ahora.foto]; marco.setAttribute('aria-label', `Ver en grande. ${alt(f)}`);
+      marco.replaceChildren(el('span', { class: 'azar-marco' }, el('img', { src: f.web, alt: '', width: f.ancho, height: f.alto })), el('span', { class: 'azar-pie' }, TEXTOS.cajaPie[frase()], el('small', {}, `${quien(f)}. ${fechas(f)}.`)));
+    }
+    if (!quieto) marco.firstChild.animate([{ transform: 'translateY(60px) rotate(-7deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.2,.9,.3,1.1)' });
+    cuenta(); $('sacar').textContent = 'Sacar otra cosa';
+  }
+  R.sacar = () => { $('sacar').scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' }); sacar(); $('sacar').focus({ preventScroll: true }); };
+  $('sacar').onclick = sacar;
+  $('azar-foto').onclick = () => { if (!ahora || ahora.texto) sacar(); else verFoto([ahora.foto]); };
+  cuenta();
 })();

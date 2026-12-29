@@ -1,72 +1,72 @@
 'use strict';
 /* Todos los textos que salen al pulsar cosas. Si quieres cambiar una frase, es aquí.
-   Las citas de Ale están copiadas tal cual de las capturas: no se corrigen. */
+   Las citas (entre «» o en las listas de chat, A = Ale, L = Lex) están copiadas tal cual,
+   con sus faltas y todo: no se corrigen. Las fechas son las del mensaje. */
 window.TEXTOS = {
 
-  /* ── Historia ── */
-  anios: {
-    2020: ['El principio de todo.', 'Los primeros pasos de algo que ninguno de los dos sabía lo importante que iba a ser. Fue más o menos así:'],
-    2021: ['Seguimos construyendo.', 'Mensaje a mensaje y partida a partida.'],
-    2022: ['Otro año formando parte de la vida del otro.', 'De los primeros años no guardé ninguna captura, así que estos te los cuento con palabras.'],
-    2023: ['Nuestra historia continúa.', 'Sin fotos de este tampoco. Pero estuvo, y sin él no existiría nada de lo que viene después.'],
-    2024: ['Las primeras capturas que guardamos.', 'Nuevos momentos, y cada vez más cerca. Las más antiguas de toda la caja son del 19 de noviembre.'],
-    2025: ['Un año más, de la manita.', 'Lo de la manita lo dijiste tú, el 14 de junio. Yo solo lo guardé.'],
-    2026: ['El año de los seis inviernos.', 'El que más hemos guardado con diferencia. Y una Navidad que quiero convertir en un recuerdo especial.'],
-  },
+  /* ── Portada ── */
+  mensajitos: [
+    'Si hoy ha sido un día de esos, no hace falta que me lo cuentes perfecto. Escríbeme como te salga.',
+    'No tienes que poder con todo a la vez, neni.',
+    'Tenemos una playlist entera para poner cualquier cosa y desconectar un rato.',
+    'Si hoy estás contenta, disfrútalo mucho, que te lo mereces.',
+    'Vengo a recordarte que eres muy graciosa y que nuestras tonterías tienen bastante mérito.',
+    'Ve paso a paso, que no tienes que llegar a todo hoy.',
+    'He dejado la luz encendida.',
+  ],
+
+  /* ── Seis inviernos ── */
   bombillaRota: 'Esta no se enciende todavía. No está rota, es que le falta algo. Luego te lo cuento.',
 
-  /* ── Distancia: cada luz que se manda trae un texto ── */
+  /* ── Álbum: cada momento es [clave, título, fecha, archivos, nota, chat previo] ── */
+  momentos: [
+    { id: 'noviembre', anio: 2024, titulo: '«por mucho que pase el tiempo si vuelvo aquí, contigo nada cambia»', cuando: '19 de noviembre de 2024', fotos: ['IMG_5429.JPG', 'IMG_5428.JPG', 'IMG_5427.JPG', 'IMG_5400.JPG'], nota: 'Casi todo esto cabe en una sola noche, entre las doce menos veinticinco y las doce menos ocho. Tú soltando cosas bonitas y yo guardándolas una detrás de otra. Lo de «la miniale» es mío, de esa misma noche, y lo guardaste tú.' },
+    { id: 'collage', anio: 2025, titulo: '«Gracias por seguir año tras año conmigo de la manita»', cuando: 'De abril a junio de 2025', fotos: ['IMG_5426.JPG', 'IMG_5425.JPG', '06395A66-F246-43C4-B471-4D5CBAA7102C.JPG'], nota: 'De aquí salió lo de «la manita». Lo dijiste el 14 de junio y desde entonces lo uso como si fuera mío.' },
+    { id: 'otono', anio: 2025, titulo: '«Y CLARO QUE ERES EL MEJOR»', cuando: 'Octubre y noviembre de 2025', fotos: ['IMG_5424.JPG', 'IMG_5423.JPG', 'IMG_5420.JPG'], nota: 'En mayúsculas. Yo lo dejo aquí por si alguien tiene dudas.' },
+    { id: 'diciembre', anio: 2025, titulo: '«por seguir ahí como si nada hubiera cambiado, como si fuese el primer día»', cuando: 'Diciembre de 2025', fotos: ['IMG_5421.JPG', 'IMG_5422.JPG'], nota: 'Uno llegó un miércoles cualquiera de diciembre y el otro por mi cumpleaños. El de «MAD», mejor amigo a distancia, me sigue haciendo muchísima gracia.' },
+    { id: 'invierno', anio: 2026, titulo: '«es que para mí eres eso, mi día a día, te lo cuento todo»', cuando: 'De enero a mayo de 2026', fotos: ['IMG_5419.JPG', 'IMG_5418.JPG', 'IMG_5417.JPG', 'IMG_5416.JPG'], nota: 'El de enero me lo he leído más veces de las que voy a reconocer.' },
+    { id: 'junio', anio: 2026, titulo: '«Eres de lo mejor que me he podido cruzar nunca»', cuando: '14 y 16 de junio de 2026', fotos: ['IMG_5411.JPG', 'IMG_5414.JPG', 'IMG_5415.JPG', 'IMG_5412.JPG', 'IMG_5413.JPG', 'IMG_5410.JPG'], nota: 'Te escribí una carta por tu cumple y me contestaste esto. Ganas tú, como siempre.' },
+    { id: 'madri', anio: 2026, titulo: '«Que eres mi cable a tierra de la España que pronuncia letras sabes»', cuando: '24 de junio de 2026', fotos: ['IMG_5409.JPG'], nota: 'Esto parece muy profundo, pero estábamos discutiendo si se dice «madriT» o «Madri». Seis años de amistad para acabar aquí. El asunto se resuelve más abajo, en el examen.' },
+    { id: 'agosto', anio: 2026, titulo: '«estás siempre… en las buenas, en las malas, en las peores, en las mejores…»', cuando: 'Julio y agosto de 2026', fotos: ['IMG_5408.JPG', 'IMG_5405.JPG', 'IMG_5406.JPG', 'IMG_5407.JPG', 'IMG_5404.JPG'], nota: 'Un verano entero en cinco capturas.' },
+    { id: 'septiembre', anio: 2026, titulo: '«LEX ERES DE LO MEJOR QUE TENGO EN MI VIDA»', cuando: 'Septiembre de 2026', fotos: ['IMG_5403.JPG', 'IMG_5402.JPG'], nota: 'Este no necesita que yo diga nada.' },
+    { id: 'octubre', anio: 2026, titulo: 'El que más he releído', cuando: '13 de octubre de 2026', fotos: ['IMG_5401.JPG'], sueltas: [['assets/images/mensaje-ale.jpg', 1169, 1200, 'Captura del mensaje de Ale del 13 de octubre de 2026.'], ['assets/images/mensajes-lex.jpg', 1143, 2048, 'Captura con cinco mensajes de Lex que Ale guardó.']], nota: 'Lo tengo por duplicado, y también los míos que guardaste tú. No pienso tirar ninguna copia.' },
+  ],
+
+  /* ── Caja de los días: se mezcla con las capturas y no repite hasta vaciarse ── */
+  caja: [
+    'Me haces sentir que puedo ser yo mismo, sin filtros.',
+    'Te acuerdas de detalles que ni yo recuerdo haberte contado.',
+    'Cuando me pasa algo bueno, eres de las primeras personas a las que quiero contárselo.',
+    'Me escuchas de verdad y nunca por compromiso.',
+    'Cuando me notas callado me escribes tú, sin que yo tenga que pedir auxilio.',
+    'Tu acento me alegra hasta los días más grises. Y no lo digo por hacer la pelota.',
+    'Eres tú, Ale. Y con eso ya está.',
+    'A veces pienso en lo distinto que sería mi día a día si no te hubiera conocido. Y no me gusta nada esa versión.',
+    'Cuando me cuentas algo bueno que te ha pasado me alegro tanto como si me hubiera pasado a mí. No sé si eso es normal, pero me da igual.',
+    'Me acuerdo de más cosas de las que te crees. Detalles pequeños, fechas, conversaciones de hace años. Los guardo sin querer.',
+    'Estoy orgulloso de ti más veces de las que te lo digo.',
+    'Dato inútil: en nuestro WhatsApp has escrito «te lo juro» 173 veces. Te creo todas.',
+    'Dato inútil: «valu» lo has escrito unas doscientas veces. A mí ya se me ha pegado.',
+    'Dato inútil: yo he escrito «ale siendo ale» 21 veces. Y en las 21 tenía razón.',
+    'Dato inútil: te he llamado «neni» 269 veces por escrito. Hoy, 270.',
+    'Vale por no hacer nada productivo en lo que queda de día. Firmado y sellado.',
+  ],
+  cajaPie: ['Este también lo guardé con estrella.', 'Mira lo que ha salido.', 'Uno de los que releo cuando me hace falta.', 'Otro trocito de lo nuestro.', 'Este me sigue sacando una sonrisa.'],
+
+  /* ── Dos cuartos ── */
+  polaroids: [
+    ['polaroid-imaginada-1.jpg', 'Si nos hubiéramos conocido de pequeños…'],
+    ['polaroid-imaginada-2.jpg', '…ya te habría dado el abrazo que todavía nos debemos.'],
+    ['polaroid-imaginada-3.jpg', 'La hermana pequeña que nunca tuve.'],
+    ['polaroid-imaginada-4.jpg', 'Nos conocimos más tarde, pero llegamos a tiempo.'],
+  ],
   distancia: [
     'No sé exactamente cuándo dejaste de ser una amiga de internet para convertirte en familia, pero pasó y me alegro de que pasara.',
     'A veces me olvido de que no te he visto nunca en persona, porque contigo todo se siente tan natural que los kilómetros no cuentan.',
     'Hay días que me pillas en un momento raro y tu mensaje es justo lo que necesitaba. Ni siquiera tienes que esforzarte, neni. Te sale solo.',
     'Ojalá pudiera explicarle a la gente lo que es tener una mejor amiga tan lejos y que todo funcione igual o mejor que con quien tienes al lado.',
-    'No me importa cuánto tardemos en vernos. Lo que tenemos ya es real.',
+    'No me importa cuánto tardemos en vernos. Esto ya es de verdad.',
   ],
-
-  /* ── Mensajes guardados con estrella: [fecha, quién, textos, archivo de la captura, en respuesta a] ── */
-  mensajes: [
-    ['19/11/2024', 'Lex', ['siempre estará esa miniale conmigo'], 'IMG_5400.JPG'],
-    ['20/11/2024', 'Lex', ['serías mi trocito de cora fav'], 'IMG_5400.JPG'],
-    ['02/02/2025', 'Lex', ['tienes tantas emociones y energías en ese cuerpito'], 'IMG_5400.JPG'],
-    ['23/04/2025', 'Lex', ['Para ti bb', 'mi rosa para ute’'], 'IMG_5400.JPG', null, 'Con un dibujo de unas rosas'],
-    ['21/10/2025', 'Ale', ['Y CLARO QUE ERES EL MEJOR', 'No te menos precies tu', 'Y ojalá lo viera todo el mundo'], 'IMG_5424.JPG'],
-    ['07/01/2026', 'Ale', ['Ni tú tampoco te haces a la idea de lo que significas para mí… hemos creado algo tan real y tan bonito cuando realmente es imposible, porque a distancia las cosas son más complicadas, que a día de hoy me conoces mejor que alguien que está irl'], 'IMG_5419.JPG', 'es que tu no te puedes hacer a la idea de lo importante que eres para mi'],
-    ['28/02/2026', 'Ale', ['Y me alegro que más gente se de cuenta de la suerte que tengo yo, de tenerte a mi lado'], 'IMG_5418.JPG'],
-    ['14/03/2026', 'Ale', ['es que para mí eres eso, mi día a día, te lo cuento todo'], 'IMG_5417.JPG'],
-    ['03/05/2026', 'Ale', ['o sea yo acudía (aún lo hago eh) a ti para cualquier mierda, cualquier cosas ahí estaba yo para preguntarte'], 'IMG_5416.JPG'],
-    ['14/06/2026', 'Ale', ['MÁS DE LO QIE PIENSAS', 'TE QUIERO UN MONTÓN', 'MUCHÍSIMAS GRACIAS'], 'IMG_5415.JPG'],
-    ['24/06/2026', 'Ale', ['Que eres mi cable a tierra de la España que pronuncia letras sabes'], 'IMG_5409.JPG'],
-    ['01/09/2026', 'Ale', ['LEX ERES DE LO MEJOR QUE TENGO EN MI VIDA'], 'IMG_5403.JPG'],
-  ],
-
-  alAzar: ['Este también lo guardé con estrella.', 'Mira lo que me he encontrado entre nuestros mensajes.', 'Uno de esos que releo cuando me hace falta.', 'Para que veas que me acuerdo de más cosas de las que crees.', 'Otro trocito de lo nuestro.', 'Este me sigue sacando una sonrisa.', 'Palabras tuyas que se quedaron conmigo.'],
-
-  /* ── Museo: [ilustración, título, texto] ── */
-  museo: [
-    ['instagram', 'Instagram', 'Por aquí empezamos a hablar después de conocernos a través de un amigo tuyo. No sé en qué momento dejó de ser una conversación cualquiera, pero me alegro de que siguiéramos hablando.'],
-    ['discord', 'Discord', 'Más adelante nos pasamos a Discord y empezamos a compartir todavía más ratos. También forma parte de cómo fue creciendo lo nuestro.'],
-    ['fortnite', 'Fortnite', 'Una de esas partidas que se convirtieron en parte de nuestra historia. No hace falta que cada recuerdo sea enorme para que me guste tenerlo aquí.'],
-    ['rocket', 'Rocket League', 'Otro juego que nos dio un montón de buenos ratos. Lo pongo en esta sala porque también habla de todo ese tiempo juntos.'],
-    ['llamadas', 'Las llamadas', 'Las que empiezan con un «solo cinco minutos». Han sido nuestra forma de acompañarnos y contarnos cosas.'],
-    ['mapa', 'El mapa', 'Cáceres y Cataluña quedan lejos en el papel. El papel no sabe todo lo que hemos construido hablando.'],
-    ['maleta', 'La maleta', 'No tiene destino ni fecha. Representa esos planes que algún día podremos hacer, como viajar juntos. Berlín ha salido más de una vez.'],
-    ['estrella', 'La estrella', 'La de guardar mensajes. Un toque de nada, y mira la de cosas que hemos salvado con ella.'],
-  ],
-
-  /* ── Habitación: id → [nombre, texto, acción] ── */
-  cuarto: {
-    ventana: ['La ventana', 'Desde aquí no se ve Cáceres, pero el cielo que hay encima es el mismo para los dos.'],
-    mapa: ['El mapa', 'Dos chinchetas y un hilo que no se ha roto en seis años.', ['Ver la distancia', '#distancia']],
-    calendario: ['El calendario', 'De 2020 a 2026, seis años tachados a distancia. El próximo que tachemos, ojalá sea en persona.'],
-    fotos: ['Las fotos', 'Un montón de capturas guardadas con estrella. Si quieres, te saco una al azar.', ['Sacar una', 'foto']],
-    lampara: ['La lámpara', 'Luz encendida otra vez. Lo que había en la pared sigue ahí, aunque no se vea.'],
-    carta: ['La carta', 'Hay una carta escrita para ti, sin prisas y con seis años de cosas dentro.', ['Leer la carta', '#carta']],
-    tocadiscos: ['El tocadiscos', 'Pone la música de fondo, o la para si te apetece silencio.', ['Tocar la aguja', 'musica']],
-    movil: ['El móvil', 'Tiene un mensaje fijado del 13/10/2026. Son tres palabras y me las sé de memoria.', ['Leerlo entero', '#transmites']],
-    mando: ['El mando', 'Fortnite, Rocket League y todas las partidas que nos han ido juntando desde Discord. Aunque me ganes siempre.'],
-    maleta: ['La maleta', 'Berlín, unos días en Alemania o donde sea. Y una invitación que va en serio: cuando quieras venir a casa, aquí tienes sitio.'],
-  },
   estrellas: [
     ['Instagram', 12, 22, 'Por aquí empezó todo entre nosotros.'],
     ['Discord', 27, 12, 'Ahí empezamos a hablar cada vez más.'],
@@ -80,7 +80,66 @@ window.TEXTOS = {
     ['Nuestra música', 13, 57, 'Dos gustos distintos y un montón de canciones en común.'],
   ],
 
-  /* ── Música: [canción, artista, texto] ── */
+  gato: {
+    dice: ['miau', 'miau miau', 'miauuuuuu', 'meau', '…', 'miau'],
+    dato: 'En nuestro WhatsApp, «miau» va ganando: lo has escrito 247 veces. Yo tengo mi propia versión, «meau», con 31. El gato entiende las dos.',
+  },
+  llamada: {
+    chat: [
+      ['16/08/2024', 'A', 'solo si te apetece y puedes vente a echar unos rockets esta noche'],
+      ['21/06/2025', 'A', 'Te vienes a disc un rato?'],
+      ['21/06/2025', 'A', 'Unos fortnites y tal'],
+      ['08/08/2025', 'A', 'Un fortnite?'],
+      ['08/08/2025', 'A', 'Disc?'],
+      ['09/08/2025', 'A', 'No te metes ni a llamada aunque sea????'],
+    ],
+    colgar: ['¿Ya? Si acabamos de empezar.', 'Cinco minutos más.', 'Cuelga tú.', 'No, tú.', 'Bueno, espera, que me falta contarte una cosa.'],
+    silencio: ['Vale, silenciada. Yo sigo hablando igual.', 'Ya te oigo otra vez. Te has perdido lo mejor.'],
+    pantalla: ['Estás compartiendo pantalla. Tranquila, que solo se ve el Fortnite.', 'Ya no se ve nada.'],
+  },
+  partida: {
+    gol: ['Gol. Estaba atándome la bota.', 'Otro. El mando, que va mal.', 'Por la escuadra. Muy bien. Me alegro mucho. De verdad.', 'Esa la he dejado entrar.', 'Lag. Eso ha sido lag.', 'Vale, ya. Que es Navidad.'],
+    parada: ['La he parado. Captura de pantalla, por favor.', 'Mía. Que quede constancia.', 'Parada. Hoy ceno contento.'],
+    fuera: ['Fuera. No digo nada.', 'A las nubes. Eso en Cáceres será gol.'],
+    fin: { gana: 'Has ganado. No sé ni para qué lo anuncio.', empate: 'Empate técnico. En los libros pondrá que gané yo.', pierde: 'He ganado. Imprime esto, que no se va a repetir.' },
+  },
+  examen: {
+    preguntas: [
+      ['Empezamos fácil. ¿Qué es una «maduixa»?', ['Una fresa', 'Una mochila', 'Una prima lejana'], 0, 'Fresa. Tu palabra favorita, y como dijiste tú: «Nadie me baja de ahí».'],
+      ['¿Para qué sirven los «escuradents»?', ['Para escurrir la pasta', 'Para pinchar aceitunas', 'Para pasar frío'], 1, 'Son los palillos. Los de las olivas, te dije yo aquel día.'],
+      ['¿Y un «barret»?', ['Una escoba', 'Un sombrero', 'Un barrio pequeño'], 1, 'Es un sombrero. Te lo pregunté en 2024 y contestaste «A escoba». Se te perdona.'],
+      ['Mesa puesta. ¿Cuál es la «forquilla»?', ['El tenedor', 'La cuchara', 'La silla coja'], 0, 'El tenedor. Esta te la sabías.'],
+      ['Pues entonces la «cullera» es…', ['Un pueblo con playa', 'La cuchara', 'Las dos son verdad'], 2, 'La cuchara. Y también un pueblo con playa. Punto extra por mala idea mía.'],
+      ['¿Qué te pido si digo «passa’m el comandament»?', ['El mando', 'Que mandes tú', 'Los diez mandamientos'], 0, 'El mando. Tu crítica en su día: «Demasiado lento».'],
+      ['Si la maduixa se pasa de grande, es un…', ['Maduixàs', 'Maduixot', 'Melón'], 1, 'Maduixot, fresón. Con la equis como «shot».'],
+      ['Y la de nota. En catalán, «bona nit» se escribe con…', ['Una T normal', 'Una T al final, muy grande: bona niT', 'Sin T, que total'], 1, 'Oficialmente es minúscula. En esta casa es «bona niT» y no hay más que hablar.'],
+    ],
+    chat: [['24/06/2026', 'L', 'o de madriT'], ['24/06/2026', 'L', 'como decimos aquí'], ['24/06/2026', 'A', 'O como digo yo'], ['24/06/2026', 'A', 'Madri'], ['24/06/2026', 'A', 'Llevo mucho tiempo sin hablar contigo'], ['24/06/2026', 'A', 'Que eres mi cable a tierra de la España que pronuncia letras sabes']],
+    palabras: ['jalamío', 'jincar', 'tupío', 'pejiguera'],
+  },
+  /* Cada uno: [título, fecha, chat, coletilla, dónde está la maduixa, a qué capítulo lleva] */
+  archivo: [
+    ['Nuestro primer mensaje guardado', '25/07/2024', [['A', 'wi'], ['L', 'wiwi']], 'Así empieza todo el WhatsApp que conservamos. Ni Cervantes.', 'Entre los años, a la altura de 2024', 'historia'],
+    ['Consejo médico', '19/11/2024', [['A', 'me has soltado una frikada que flipas JAJJAJAJAJA'], ['A', 'LEX TIRA A PUTO DORMIR'], ['A', 'Bona niT']], 'Y luego dicen que no me cuidas.', 'En el álbum, al lado de junio de 2026', 'recuerdos'],
+    ['El primer abrazo, versión beta', '10/07/2025', [['L', 'darte un abrazo virtual?'], ['A', 'zi'], ['L', '🤗🤗🤗🤗'], ['A', 'Eso es un abrazo?'], ['A', 'nunca lo había visto así']], 'El de verdad me saldrá mejor. Tampoco es difícil.', 'En el bol que hay junto a la tele', 'universo'],
+    ['Buenas noches con autor', '21/11/2024', [['A', 'Buenas noches buenas noches'], ['A', 'COMO QUEVEDO'], ['A', 'ay'], ['A', 'enamorada estoy']], 'Y mira quién sale en tu Wrapped dos años después.', 'En la música, cerca de los discos', 'musica'],
+    ['Yo no tengo acento', '02/11/2025', [['L', 'justo ayer estaba pensando, que a mí nunca me dicen de donde soy porqué no tengo acento de nada, soy muy neutro yo creo'], ['A', 'Tú tienes acento muy catalán']], 'Me duró la ilusión un minuto.', 'Al final del todo, junto a la firma', 'ultima'],
+  ],
+  maleta: [
+    ['El mando', 'Por si el plan B es quedarnos en casa. Que lo será.'],
+    ['Un kilo de maduixes', 'Bien. Lo primero es lo primero.'],
+    ['Los cascos', 'No van a hacer falta. Mételos igual, por costumbre.'],
+    ['El cartelito', 'Imprescindible. Mira el siguiente capítulo.'],
+    ['Diccionario cacereño', 'Para mí. Voy por la P de pejiguera.'],
+    ['Un cargador para los dos', 'Vamos a discutir por el enchufe, te aviso.'],
+    ['Crema del sol', 'Por si al final no es Berlín.'],
+    ['Un paraguas', 'Por si al final sí es Berlín.'],
+    ['La playlist', 'Turnos de una canción cada uno. Sin saltar las del otro.'],
+    ['Ningún plan', 'Mi favorito. Casi no pesa.'],
+    ['Un abrazo', 'Este no se factura. Va en cabina.'],
+    ['El gato', 'No es de nadie, pero ha insistido.'],
+  ],
+
   canciones: [
     ['Por si quieres volver', 'Marina Reche', 'Sé lo mucho que te gusta Marina Reche. Cada vez que suena este tema me acuerdo de nosotros y de las ganas que tengo de que llegue ese día en que nos veamos.'],
     ['Medusa', 'Alba Reche', 'Me hiciste escucharla tú y me encanta cómo te emocionas cuando me hablas de su música. Me gusta que me acerques a lo que a ti te llena.'],
@@ -91,136 +150,22 @@ window.TEXTOS = {
     ['La que todavía no hemos descubierto', 'Por estrenar', 'Esta canción todavía no la hemos puesto en bucle. Será la que suene de fondo el día que nos abracemos por primera vez.'],
   ],
 
-  /* ── El pueblo ── */
-  ventanas: [
-    ['Un deseo de Navidad', 'Ojalá estas fiestas te dejen descansar, reírte mucho y estar con gente que te haga sentir bien.'],
-    ['Desde 2020', 'Me sigue haciendo gracia pensar que todo empezó porque un amigo tuyo nos presentó y que, sin buscarlo, acabaste siendo alguien tan importante para mí.'],
-    ['Nuestra música', 'Tú con Marina y Alba Reche, yo con YSY A y Duki, y una playlist compartida en medio. Me gusta mucho esa mezcla tan nuestra.'],
-    ['Una cosa que valoro', 'Me gusta que contigo puedo hablar con confianza y ser yo, incluso cuando no tengo nada especialmente interesante que contar.'],
-    ['Una pequeña verdad', 'Seis años después seguimos encontrando cosas de las que hablar. No está nada mal para dos personas que empezaron hablando por Instagram.'],
-    ['Un plan pendiente', 'Algún día nos tocará cambiar las llamadas por una conversación en persona. Sin prisa, pero con muchas ganas.'],
-    ['Por si se te olvida', 'Eres una parte muy importante de mi vida, Ale. No hace falta que hagas nada especial para que sea así.'],
-    ['Un abrazo desde aquí', 'Te mando uno de esos abrazos que no llegan por la pantalla, pero que van con todo el cariño igualmente.'],
-    ['Para escuchar', 'Te dejo nuestra playlist a mano por si hoy te apetece poner algo de música y dejar que suene.'],
-    ['Para el año que viene', 'Ojalá tengas un año con ratos tranquilos, cosas que te ilusionen y más motivos para reírte de los que puedas contar.'],
-    ['Un secreto pequeño', 'Aunque estemos lejos, muchas veces formas parte de mi día a día más de lo que probablemente imaginas.'],
-    ['El regalo de verdad', 'Lo mejor de todo esto no es la página: es tener una amistad que empezó en 2020 y que todavía sigue sumando capítulos.'],
-  ],
+  /* ── Cartas. El número es el que ya usaba la página anterior: así no se pierden las favoritas ── */
   cartas: [
-    ['Para un día triste', 'Si hoy se te está haciendo cuesta arriba, no hace falta que encuentres las palabras perfectas. Me puedes escribir tal cual, aunque solo sea para soltar un poco lo que llevas encima.'],
-    ['Para desconectar un rato', 'Deja lo que tengas entre manos un momento, ponte algo que te apetezca y respira. No tienes que resolverlo todo ahora mismo, neni.'],
-    ['Para cuando necesites reírte', 'No tengo un chiste preparado que vaya a cambiarte la vida, así que te recuerdo algo más fiable: todavía nos debemos muchas tonterías y partidas.'],
-    ['Para cuando me eches de menos', 'Yo también tengo ganas de que algún día podamos compartir un rato sin una pantalla. Mientras tanto, aquí sigo, a un mensaje de distancia.'],
-    ['Para acordarte de lo nuestro', 'Empezamos a hablar en 2020 y, sin planearlo, acabaste siendo alguien muy importante para mí. Me gusta que sigamos sumando años a nuestra manera.'],
-    ['Para leer algo bonito, porque sí', 'No necesitas una razón especial para abrir esta: me alegro de tenerte en mi vida, Ale. Eso era todo; puedes seguir con lo tuyo.'],
-    ['Para cuando estés orgullosa de ti', 'Cuéntamelo, y con detalles. Cuando te pasa algo bueno me alegro tanto como si me hubiera pasado a mí, así que no te lo guardes por si suena a presumir. Presume un rato, peque, que te lo has ganado.'],
+    [0, 'Cuando estés triste', ['Vale. Lo primero, no tienes que contármelo bien. Me sirve un «estoy mal» y ya tiramos de ahí.', 'Lo segundo: que hoy sea una mierda de día no significa nada de ti, ni de cómo te van las cosas. Es un día. Has tenido otros y se fueron.', 'Y lo tercero, escríbeme. Aunque sea tarde, aunque creas que me vas a molestar. No molestas, neni. No has molestado nunca.'], 'Escríbeme, en serio'],
+    [2, 'Cuando necesites reírte', ['Te recuerdo que una vez te ofrecí un abrazo virtual, estabas malita, me lo puse todo muy tierno y te mandé cuatro 🤗. Tu respuesta fue «Eso es un abrazo?». Y luego, «nunca lo había visto así».', 'También te recuerdo que hay alguien en este país convencida de tener un C7 en catalán, un nivel que no existe.', 'Si con esto no basta, llámame y te cuento lo último que me ha pasado, que seguro que da vergüenza ajena.']],
+    [3, 'Cuando eches de menos nuestras llamadas', ['Yo también las echo de menos cuando pasan unos días. No por nada en concreto, si la mitad del tiempo no hablamos de nada. Es más por saber que estás ahí al lado haciendo tus cosas mientras yo hago las mías.', 'Así que no esperes a tener algo que contar. Pon «disc?» y ya está. Siempre ha funcionado así.'], 'Mientras tanto', 'llamada'],
+    [4, 'Cuando quieras recordar algún momento', ['No te voy a elegir yo cuál. Hay treinta y una capturas guardadas y cada una me gusta por algo distinto, hasta la que solo pone «NENE».', 'Mete la mano y quédate con la que salga. Las buenas tienen esa cosa, que da igual por dónde empieces.'], 'Sacar uno sin mirar', 'foto'],
+    [5, 'Cuando simplemente quieras leer algo bonito', ['Me caes muy bien, Ale. Suena a poco, pero piénsalo: después de seis años, de saber lo mejor y lo peor del otro, me sigues cayendo igual de bien que al principio. Mejor, incluso.', 'Hay gente a la que se quiere por costumbre. A ti te quiero porque eres tú. Ya está, era solo eso. Sigue con lo tuyo.']],
+    [6, 'Cuando estés orgullosa de ti', ['Cuéntamelo, y con detalles. No te lo guardes por si suena a presumir.', 'Presume un rato, peque, que te lo has ganado. Y si no te sale presumir a ti, ya lo hago yo, que se me da bien.']],
   ],
-  mensajitos: [
-    'Si hoy ha sido un día de esos, no hace falta que me lo cuentes perfecto. Escríbeme como te salga.',
-    'No tienes que poder con todo a la vez, neni. Si te apetece hablar, aquí estoy.',
-    'Te mando una distracción en forma de recordatorio: tenemos una playlist para poner cualquier cosa y desconectar un rato.',
-    'Si hoy estás contenta, disfrútalo mucho, que te lo mereces.',
-    'Si te entran dudas, acuérdate de que no tienes que resolverlo todo ahora mismo. Podemos hablarlo cuando quieras.',
-    'No estás sola con lo que te pase, peque. Aunque estemos lejos, puedes escribirme.',
-    'Vengo a recordarte que eres muy graciosa y que nuestras tonterías tienen bastante mérito.',
-    'Si echas de menos tenerme cerca, yo también tengo ganas de que algún día podamos compartir tiempo sin una pantalla.',
-    'Un empujoncito pequeño: ve paso a paso, que no tienes que llegar a todo hoy.',
-    'Por aquí sigue tu bestie, a un mensaje de distancia.',
+  /* Mensajes con fecha: se abren ese día y ya se quedan abiertos */
+  fechas: [
+    ['ano-nuevo', '2027-01-01', 'Año Nuevo', ['Feliz año, miniña. Si estás leyendo esto el día 1, son horas de estar durmiendo o de no haberse acostado, no hay término medio.', 'No te voy a pedir propósitos. Con que este año nos riamos lo mismo que el pasado, yo firmo.']],
+    ['junio', '2027-06-14', 'El 14 de junio', ['Felicidades, neni. Esto lo escribí en Navidad, seis meses antes, y aun así estoy segurísimo de que hoy te he escrito yo el primero.', 'Que hoy no hagas nada que no te apetezca. Y come tarta, que para eso está.']],
+    ['wi', '2027-07-25', 'El aniversario del «wi»', ['Hoy hace tres años del primer mensaje que conservamos en WhatsApp. Pusiste «wi». Yo contesté «wiwi». Y de ahí salieron más de cien mil mensajes.', 'Hazme un favor: abre el chat y mándame un «wi», sin explicación ninguna. A ver cuánto tardo en pillarlo.']],
+    ['miniale', '2027-11-19', 'El día de la miniale', ['Un 19 de noviembre, el de 2024, nos dio a los dos por decirnos cosas bonitas la misma noche, que ya es raro. De ahí es la mitad del principio del álbum.', 'Hoy no tienes que decirme nada bonito. Pero si te sale, ya sabes que lo guardo.']],
   ],
-  arbol: [
-    'Desde Instagram hasta aquí, me alegro mucho de que empezáramos a hablar.',
-    'Discord guarda una parte muy nuestra de estos años.',
-    'Las partidas de Fortnite también forman parte de nuestra historia.',
-    'Rocket League: otra excusa estupenda para compartir un rato.',
-    'Me gusta que nuestras llamadas puedan convertir un día normal en uno mejor.',
-    'Seis años después, aquí seguimos, y eso me hace mucha ilusión.',
-  ],
-  arbolFinal: 'Y si junto todas estas luces, lo que queda es esto: me alegro muchísimo de que seas parte de mi vida, Ale.',
-  bola: [
-    'Seis inviernos, y cada Navidad estoy más agradecido de que aparecieras en mi vida.',
-    'Que nunca te falten motivos para sonreír, neni.',
-    'Tu hueco en mi vida es único y no lo va a ocupar nadie más.',
-    'No necesitas estar bien para hablar conmigo. Puedes escribirme siempre.',
-    'Ese abrazo pendiente va a llevar seis años de cariño dentro.',
-  ],
-  abrazos: [
-    'Aunque estemos lejos, no estás sola. Aquí tienes a alguien que te quiere un montón.',
-    'Este cuenta como adelanto.',
-    'Este va sin motivo, que también valen.',
-    'Otro. No se gastan.',
-    'Hoy te lo mando fuerte, por si acaso.',
-  ],
-
-  peliculas: {
-    diciembre: { titulo: 'Una noche de diciembre', ms: 6500, escenas: [
-      { arte: 'ciudad', texto: 'La ciudad está tranquila, las ventanas empiezan a encenderse y por aquí también guardo una sorpresa para ti.' },
-      { arte: 'dos', texto: 'Tú en Cáceres y yo en Cataluña. Cada uno en su sitio.' },
-      { arte: 'cable', texto: 'Con el tiempo, entre mensajes, llamadas y partidas, fuimos haciendo un hueco para el otro en el día a día.' },
-      { arte: 'cosas', texto: 'Instagram, Discord, Fortnite, Rocket League y todas esas conversaciones que fueron haciendo camino.' },
-      { arte: 'cielo', texto: 'No sé qué será lo próximo que compartamos, pero me hace ilusión que todavía queden historias por estrenar. Feliz Navidad, Ale.' },
-    ] },
-    sesion: { titulo: 'Lo que me dijiste, en grande', ms: 9000, escenas: [
-      { foto: 'polaroid-imaginada-2.jpg', texto: 'No nos conocimos de pequeños. Pero si hubiera sido así, seguro que habría sido algo así.' },
-      { foto: 'IMG_5427.JPG', texto: 'Éramos unos críos. Y mira todo lo que ha salido de ahí.' },
-      { foto: 'IMG_5428.JPG', texto: 'Tú me ves como tu hermano mayor. Yo te veo como la hermana que nunca tuve.' },
-      { foto: 'IMG_5426.JPG', texto: 'No hace falta hablar cada día. Pero me encanta que lo hagamos casi siempre.' },
-      { foto: 'IMG_5425.JPG', texto: 'Año tras año, de la manita. Ojalá sigamos sumando.' },
-      { foto: 'IMG_5424.JPG', texto: 'Lo dijiste en mayúsculas. Yo lo guardo en mayúsculas también.' },
-      { foto: 'IMG_5419.JPG', texto: 'Algo tan real y tan bonito, aunque a distancia todo cueste más.' },
-      { foto: 'IMG_5409.JPG', texto: 'Tu cable a tierra. Y tú, el mío, que lo sepas.' },
-      { foto: 'IMG_5403.JPG', texto: 'Este no necesita que yo diga nada.' },
-      { foto: 'IMG_5401.JPG', texto: 'Tres palabras que me sé de memoria.' },
-    ] },
-  },
-
-  quiz: [
-    ['¿Cómo empezó todo entre nosotros?', ['Por un torneo de un juego online', 'Un amigo tuyo nos presentó y nos seguimos en Instagram', 'En un hilo de Twitter por pura casualidad'], 1, 'Un amigo tuyo, Instagram, y quién nos iba a decir todo lo que vendría después.'],
-    ['¿En qué año fue?', ['2019', '2021', '2020'], 2, '2020. Seis inviernos ya.'],
-    ['¿Cuál se convirtió en nuestra casa para hablar?', ['Discord', 'Skype', 'Telegram'], 0, 'Discord: partidas, charlas interminables y risas.'],
-    ['¿A qué dos juegos les dimos horas y horas al principio?', ['Minecraft y Among Us', 'Valorant y League of Legends', 'Fortnite y Rocket League'], 2, 'Fortnite y Rocket League. Y no pienso hablar del marcador.'],
-    ['¿Desde dónde te escribe tu bestie?', ['Madrid', 'Cataluña', 'Valencia'], 1, 'Desde Cataluña, siempre al otro lado de la pantalla.'],
-    ['¿Y desde qué rincón bonito me hablas tú?', ['Cáceres', 'Badajoz', 'Mérida'], 0, 'Cáceres. Con acento incluido.'],
-    ['¿Cuántos kilómetros hay en medio?', ['Unos 450', 'Unos 600', 'Más de 800'], 2, 'Más de 800, y nunca han podido con nosotros.'],
-    ['¿Qué ciudad ha salido cuando hemos hablado de viajar juntos?', ['Berlín', 'Lisboa', 'París'], 0, 'Berlín. Aunque la verdad es que me da igual el destino.'],
-    ['El 24 de junio me dijiste que soy tu…', ['wifi de emergencia', 'cable a tierra', 'brújula'], 1, 'Tu cable a tierra «de la España que pronuncia letras».'],
-    ['¿Qué tres palabras me escribiste el 13/10/2026 y me sé de memoria?', ['«Siempre estaré ahí»', '«Lo transmites así»', '«Eres el mejor»'], 1, 'Pues eso. Lo transmites así.'],
-  ],
-
-  ruleta: [
-    ['Regalo', 'Vale por una llamada nocturna sin límite de tiempo cuando tú quieras.'],
-    ['Cumplido', 'Eres de las personas más auténticas, leales y divertidas que tengo en mi vida.'],
-    ['Abrazo', 'Te mando un abrazo apretado desde Cataluña.'],
-    ['Vale', 'Tienes derecho a elegir la próxima película que veamos juntos online.'],
-    ['Secreto', 'A veces releo nuestros mensajes guardados cuando necesito recordar cosas bonitas.'],
-    ['Mimo', 'Estoy tremendamente orgulloso de ti y de cómo superas cada obstáculo.'],
-    ['Risas', 'Tu risa y tu acento extremeño son patrimonio de la humanidad.'],
-    ['Canción', 'Ponte un tema de Marina Reche sabiendo que tu bestie se acuerda de ti.'],
-  ],
-  maquina: [
-    'Nuestras primeras partidas a Fortnite, riéndonos por cualquier tontería.',
-    'Cuando me llamaste tu cable a tierra: una de las cosas más bonitas que me han dicho jamás.',
-    'Las llamadas en Discord que empezaban con un «solo 5 minutos» y duraban 4 horas.',
-    'El mensaje del 13 de octubre: «Lo transmites así».',
-    'Cuando me compartes tus canciones de Marina Reche con toda tu ilusión.',
-    'Los días en que con solo un mensaje me alegras el día por completo.',
-  ],
-  maquinaPremio: 'Tres iguales. Premio gordo: un abrazo de diez minutos el día que nos veamos.',
-
-  relato: {
-    inicio: { texto: 'Al salir a dar una vuelta, Ale ve que una hilera de luces navideñas dobla por una calle que no había mirado antes. ¿Qué hace?', opciones: [['Entrar en una tienda que sigue abierta', 'tienda'], ['Seguir las luces por la calle', 'luces'], ['Pararse a escuchar una canción que viene de una ventana', 'ventana']] },
-    tienda: { texto: 'Dentro hay adornos hechos a mano y una campanilla que suena cada vez que se abre la puerta. La dependienta le enseña una caja de piezas de colores.', opciones: [['Elegir una pieza dorada', 'creativo'], ['Preguntar por las luces de la calle', 'cruce']] },
-    luces: { texto: 'Las luces llevan hasta una placita pequeña. No hay nadie, solo nieve suave y varias ventanas encendidas.', opciones: [['Mirar qué hay al otro lado de la plaza', 'cruce'], ['Sentarse un minuto y disfrutar del silencio', 'calma']] },
-    ventana: { texto: 'La canción termina justo cuando una estrella cruza el cielo. Desde la ventana, alguien deja una lámpara encendida.', opciones: [['Seguir la dirección de la estrella', 'cruce'], ['Quedarse un poco más escuchando', 'musica']] },
-    cruce: { texto: 'Las tres calles vuelven a encontrarse en el mismo sitio. Parece que esta noche tenía ganas de que Ale llegara hasta aquí.', opciones: [['Seguir el camino iluminado', 'mirador'], ['Volver a casa con una historia nueva', 'casa']] },
-    creativo: { final: true, texto: 'La pieza dorada encaja en el adorno y refleja las luces de la tienda. Ale se lo lleva como recuerdo de una noche que empezó por pura curiosidad. Y yo me quedo con esta idea: algunas cosas bonitas empiezan así, sin planearlas.' },
-    calma: { final: true, texto: 'Ale se queda un rato mirando cómo cae la nieve. No pasa nada extraordinario, y justo por eso la noche se siente bien. A veces un momento tranquilo ya es un plan estupendo.' },
-    musica: { final: true, texto: 'La canción se queda un rato dando vueltas en la cabeza mientras Ale vuelve a casa. Hay noches que mejoran con una melodía y sin ninguna prisa.' },
-    mirador: { final: true, texto: 'El camino termina en un pequeño mirador desde el que se ven todas las ventanas encendidas. La ciudad parece menos grande cuando se mira con calma.' },
-    casa: { final: true, texto: 'De vuelta en casa, Ale guarda la historia de esa vuelta inesperada. No era una gran aventura, pero sí una de esas noches que dejan buen cuerpo.' },
-  },
-  relatoFin: 'Y colorín colorado no, que todavía nos quedan un montón de cosas por vivir. Esto solo era una excusa para regalarte un rato distinto.',
-
-  /* ── Para ti ── */
   vales: [
     ['Maratón de cine online', 'Tú eliges la película o serie, damos play a la vez y la comentamos de principio a fin.'],
     ['Llamada infinita', 'Válido para un desahogo de horas sin reloj, sin prisas y con escucha total.'],
@@ -229,53 +174,7 @@ window.TEXTOS = {
     ['Comida sorpresa a domicilio', 'Un día que no te apetezca cocinar, me avisas y te mando tu cena favorita a Cáceres.'],
     ['El comodín de oro', 'Válido para lo que tú quieras pedirme en cualquier momento, sin preguntas ni peros.'],
   ],
-  nuncaDicho: [
-    'A veces pienso en lo distinto que sería mi día a día si no te hubiera conocido en 2020. Y no me gusta nada esa versión.',
-    'Cuando me cuentas algo bueno que te ha pasado me alegro tanto como si me hubiera pasado a mí. No sé si eso es normal, pero me da igual.',
-    'Me acuerdo de más cosas de las que te crees. Detalles pequeños, fechas, conversaciones que tuvimos hace años. Los guardo sin querer.',
-    'Me da rabia no poder estar ahí cuando lo necesitas de verdad. Hago lo que puedo desde aquí, pero a veces siento que no es suficiente.',
-    'Estoy orgulloso de ti más veces de las que te digo. De cómo manejas las cosas, de lo fuerte que eres aunque no lo veas.',
-    'Nunca me he planteado que nuestra amistad tenga fecha de caducidad. Para mí esto es para siempre, y lo digo en serio.',
-  ],
-  razones: [
-    'Me haces sentir que puedo ser yo mismo al 100%, sin filtros ni máscaras.',
-    'Te acuerdas de detalles que ni yo mismo recuerdo haberte contado hace años.',
-    'Cuando me ocurre algo bueno, eres de las primeras personas a las que deseo contárselo.',
-    'Tu forma de ser y tu lealtad le dan sentido a lo que significa tener una mejor amiga.',
-    'Seis años después seguimos hablando como el primer día.',
-    'Me has enseñado que la distancia no es excusa cuando el cariño es real.',
-    'Me escuchas de verdad y nunca por compromiso.',
-    'Tu risa y tu acento extremeño me alegran incluso los días más grises.',
-    'Cuando me notas callado me mandas un mensaje sin que yo tenga que pedir auxilio.',
-    'Eres la prueba de que las personas más maravillosas aparecen cuando menos lo esperas.',
-    'Guardas mis palabras como yo guardo las tuyas.',
-    'Eres tú, Ale. Y con eso ya está.',
-  ],
-  promesas: [
-    'Seguir estando al otro lado del teléfono, pase lo que pase',
-    'Escucharte siempre, incluso cuando no sepa qué decir',
-    'Encontrar la forma de verte en persona algún día',
-    'Hacerte reír cuando menos te lo esperes',
-    'Seguir jugando contigo aunque me ganes siempre',
-    'Recordarte lo fuerte que eres cuando tú no lo veas',
-    'Contestar tus mensajes de madrugada sin quejarme jamás',
-    'No dejar que la distancia nos pueda nunca',
-  ],
 
-  /* ── Cosas por descubrir (los antiguos logros, con las mismas claves) ── */
-  luces: [
-    ['logro-inicio', 'El regalo', 'Encender la guirnalda'],
-    ['logro-museo', 'El museo', 'Pararte delante de una pieza'],
-    ['logro-universo', 'Nuestro pequeño universo', 'Apagar la lámpara y mirar la pared'],
-    ['logro-musica', 'La próxima canción', 'Preguntar cuál será'],
-    ['logro-album', 'La caja de recuerdos', 'Sacarlos todos, uno a uno'],
-    ['logro-quiz', 'El Café de las Tres Horas', 'Terminar el test de amistad'],
-    ['logro-tesoro', 'Las cinco estrellas', 'Encontrar las que he escondido'],
-    ['logro-cajas', 'El talonario', 'Arrancar los seis vales'],
-    ['logro-capsula', 'La cápsula', 'Romper el sello (o esperar a 2027)'],
-    ['logro-final', 'La última luz', 'Llegar hasta el final'],
-    ['logro-secreto', 'El copo', 'No es un adorno. Está muy abajo'],
-  ],
-  pistas: { 1: 'Entre los años de nuestra historia', 2: 'En el mar, cerca del mapa', 3: 'En nuestra música', 4: 'En el árbol de la plaza', 5: 'En la sala del cine' },
-  cofre: 'No sé si alguien más se habría tomado el tiempo de buscar cada estrella, pero tú lo has hecho. Tu verdadero premio no es digital: es saber que en Cataluña hay alguien que te apoya, te admira y está agradecidísimo de tenerte en su vida.',
+  /* ── Lo que nos queda ── */
+  cartel: ['LEX', 'EL DE LA T FINAL', 'SR. MADUIXOT', 'V.I.P.'],
 };

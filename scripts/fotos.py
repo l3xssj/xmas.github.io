@@ -69,8 +69,9 @@ def main():
         s = slug(nombre)
         web, mini = os.path.join(WEB, s + '.webp'), os.path.join(MINI, s + '.webp')
         if not solo_comprobar:
-            generar_version(ruta, web, ANCHO_WEB)
-            generar_version(ruta, mini, ANCHO_MINI)
+            for destino, ancho_max in ((web, ANCHO_WEB), (mini, ANCHO_MINI)):
+                if not os.path.exists(destino):
+                    generar_version(ruta, destino, ancho_max)
         info = datos.get(nombre, {})
         fechas = sorted(info.get('fechas', []), key=clave_fecha)
         fotos.append({
@@ -84,14 +85,15 @@ def main():
             'color': color,
             'autor': info.get('autor'),
             'fechas': fechas,
+            'fechaChat': info.get('fecha_chat'),
             'anio': info.get('anio'),
             'cita': info.get('cita'),
             'tipo': info.get('tipo', 'captura'),
             'md5': hashlib.md5(open(ruta, 'rb').read()).hexdigest(),
         })
 
-    # Orden cronológico por la primera fecha visible; sin fecha visible al final, y las polaroids imaginadas cerrando.
-    fotos.sort(key=lambda f: (f['tipo'] == 'imaginada', clave_fecha(f['fechas'][0]) if f['fechas'] else (9999, 0, 0), f['archivo']))
+    # Orden cronológico por la primera fecha visible; si no se ve, por la del chat; sin fecha al final, y las polaroids imaginadas cerrando.
+    fotos.sort(key=lambda f: (f['tipo'] == 'imaginada', clave_fecha((f['fechas'] or [f['fechaChat']])[0]) if f['fechas'] or f['fechaChat'] else (9999, 0, 0), f['archivo']))
 
     if not solo_comprobar:
         with open(SALIDA, 'w', encoding='utf-8') as f:

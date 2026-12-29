@@ -22,7 +22,7 @@
 .despues{display:none}.abierto .antes{display:none}.abierto h1 .despues{display:block}.abierto p.despues{display:block}.abierto .portada-pie.despues{display:flex}
 .abierto:not(.ya) h1 .despues{animation:aparece 1.2s var(--sale)}.abierto:not(.ya) p.despues,.abierto:not(.ya) .portada-pie{animation:aparece 1s .5s var(--sale) backwards}
 @keyframes aparece{from{opacity:0;filter:blur(8px);transform:translateY(10px)}}
-.abriendo h1,.abriendo .portada-texto p{text-wrap:balance;opacity:0;transition:opacity .9s 1.9s}
+.abriendo h1,.abriendo .portada-texto p{opacity:0;transition:opacity .5s}
 /* La etiqueta cuelga del cable, en el punto medio entre las dos orillas */
 .etiqueta{position:absolute;z-index:5;left:50%;top:50svh;transform-origin:50% 0;translate:-50% 0;animation:mece 5.5s ease-in-out infinite alternate}
 @keyframes mece{from{rotate:-1.6deg}to{rotate:1.6deg}}
@@ -45,3 +45,4 @@
 @media(max-height:640px) and (orientation:landscape){.portada{min-height:560px}.portada-texto{top:36px}.portada h1{font-size:2.8rem}.etiqueta{top:200px}}
 .etiqueta:hover,.etiqueta:focus-within{animation-play-state:paused}.abriendo .etiqueta{animation-play-state:running!important}
 @media(max-height:830px) and (min-width:761px){.etiqueta-papel{padding:46px 22px 10px;width:246px}.etiqueta .para{font-size:2.3rem}.etiqueta .de{margin:4px 0 12px}}
+.toma{position:absolute;inset:0;transform-origin:50% 50%;will-change:auto}.abriendo .toma{will-change:transform}

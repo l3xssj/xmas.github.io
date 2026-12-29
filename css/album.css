@@ -1,0 +1,28 @@
+/* El álbum: por momentos, en orden y sin recortar ninguna captura. */
+.cap-recuerdos{background:linear-gradient(var(--noche),var(--muro) 9%,#1b3a45);padding-bottom:40px}
+.al-nav{position:sticky;bottom:max(16px,env(safe-area-inset-bottom));z-index:6;display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto;background:#0d222b;border-radius:4px;box-shadow:0 8px 26px rgb(0 0 0/.45)}.al-nav a{padding:9px 20px;min-height:46px;color:#c9d8de;font:500 1.35rem/1.35 var(--serif);text-decoration:none;font-variant-numeric:lining-nums;border-bottom:3px solid transparent}.al-nav a:hover{color:#fff}.al-nav [aria-current]{color:#fff;border-color:var(--luz)}
+.momento{position:relative;padding-bottom:clamp(100px,13vw,190px);scroll-margin-top:110px}
+.momento header{position:relative;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:12px clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.mo-cuando{grid-column:1/-1;margin:0;color:var(--luz-p);font-size:1.05rem}.momento h3{font-size:clamp(2rem,4.3vw,4rem);line-height:1.06;max-width:17em;hanging-punctuation:first;overflow-wrap:break-word}.mo-nota{margin:0;padding-bottom:.4em;color:#dbe6ea;max-width:32em}
+.copias{display:flex;flex-wrap:wrap;gap:clamp(26px,3.4vw,54px) clamp(18px,2.4vw,38px);align-items:flex-start}
+.copias figure{rotate:var(--r);transition:rotate .3s}.copias figure:hover{rotate:0deg}
+.copias button{display:block;padding:0;border:0;background:none;cursor:zoom-in;box-shadow:0 0 0 7px #f7f1e4,0 18px 40px rgb(0 0 0/.42)}.copias img{width:auto;height:auto;max-width:100%}
+.copias .alta img{height:min(78vh,640px)}.copias .media img{height:min(56vh,440px)}.copias .ancha img{width:min(560px,86vw)}
+.copias figcaption{margin-top:17px;font-size:.95rem;color:#c5d5dc;max-width:19em}
+.c-1 .alta img{height:min(88vh,800px)}.c-1 .ancha img{width:min(860px,88vw)}.c-1 .media img{height:auto;max-height:88vh;width:min(640px,86vw);object-fit:contain}
+.m-2{right:0;top:-34px}
+@media(max-width:760px){
+  .momento header{display:block}.momento h3{margin:8px 0 14px}.al-nav{gap:0}.al-nav a{padding:9px 17px}
+  .copias{flex-wrap:nowrap;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:28px;margin-inline:calc(var(--lado)*-1);padding:10px calc(var(--lado) + 7px) 18px;scrollbar-width:none}.copias::-webkit-scrollbar{display:none}
+  .copias figure{flex:none;scroll-snap-align:center;rotate:0deg!important}.copias .alta img,.copias .media img,.copias .ancha img{height:auto;max-height:none;width:74vw;object-fit:initial}.copias .ancha img{width:82vw}.momento .c-1 figure{margin:0 auto}.momento .c-1 .alta img,.momento .c-1 .media img{width:80vw}
+}
+
+/* La caja de los días */
+.cap-caja{background:linear-gradient(var(--teja-o),#2b1518);padding-block:clamp(70px,9vw,130px)}.cap-caja .caja-azar{margin-top:0}
+.azar-papel{display:block;max-width:390px;padding:44px 34px;background:#fbf4e6;color:var(--tinta);font:400 clamp(1.4rem,2.1vw,1.75rem)/1.35 var(--serif);text-align:left;rotate:1.4deg;box-shadow:0 18px 40px rgb(0 0 0/.4)}
+.caja-azar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,120px);align-items:center;margin:clamp(90px,12vw,170px) auto 0;max-width:1080px}.caja-azar p{max-width:30em;margin:14px 0 24px}.caja-azar .nota{margin-top:14px;min-height:1.6em}
+.azar-foto{min-height:430px;display:grid;place-content:center;justify-items:center;border:0;background:none;padding:0;position:relative}
+.caja-dibujo{position:relative;display:block;width:270px;height:170px;background:linear-gradient(90deg,#8f5e3d 0 50%,#7d5033 50%);box-shadow:0 26px 40px rgb(0 0 0/.35);transition:transform .25s}.caja-dibujo::before{content:"";position:absolute;inset:-40px -14px auto;height:52px;background:#a57049;box-shadow:0 7px 0 rgb(0 0 0/.14)}.caja-dibujo::after{content:"No abrir con prisa";position:absolute;left:50%;top:66px;width:180px;margin-left:-90px;padding:9px 0;background:var(--papel);color:var(--tinta);font:600 1.35rem/1 var(--mano);rotate:-3deg}.azar-foto:hover .caja-dibujo{transform:translateY(-8px) rotate(1deg)}
+.azar-marco{display:block;padding:10px;background:var(--papel);rotate:-1.5deg;box-shadow:0 20px 50px rgb(0 0 0/.45);cursor:zoom-in}.azar-marco img{width:auto;max-width:min(100%,400px);max-height:520px;height:auto}.azar-pie{display:block;margin-top:22px;font:400 1.3rem/1.3 var(--serif);max-width:20em}.azar-pie small{display:block;font:400 .92rem var(--sans);color:#c4d3da;margin-top:5px}
+@media(max-width:760px){.caja-azar{grid-template-columns:1fr}.azar-foto{min-height:330px}}
+

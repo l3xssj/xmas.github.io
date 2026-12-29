@@ -1,5 +1,5 @@
 'use strict';
-/* Piezas comunes: utilidades, memoria del navegador, diálogos, visor de fotos y descubrimientos. */
+/* Piezas comunes: utilidades, memoria del navegador, diálogos, visor de fotos y nieve. */
 window.R = (() => {
   const $ = (id) => document.getElementById(id);
   const $$ = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
@@ -38,17 +38,19 @@ window.R = (() => {
     setTimeout(() => n.remove(), 5200);
   }
 
-  /* ── Luces por encontrar (los antiguos logros) ── */
-  const luces = new Set(memoria.lista('logros'));
-  const alCambiar = [];
-  function descubrir(id) {
-    if (luces.has(id)) return;
-    luces.add(id);
-    memoria.guardarLista('logros', [...luces]);
-    const l = TEXTOS.luces.find((x) => x[0] === id);
-    if (l && id !== 'logro-inicio' && id !== 'logro-final') aviso('Luz encontrada.', l[1]);
-    alCambiar.forEach((f) => f());
+  /* ── Lo que ya hubiera guardado con la versión anterior sigue valiendo ── */
+  const ANTES = { distancia: 'universo', cosas: 'universo', pueblo: 'universo', transmites: 'recuerdos', 'para-ti': 'cartas', carta: 'cartas' };
+  const mudar = (id) => ANTES[id] || id;
+
+  /** Descarga un texto o una imagen como archivo */
+  function bajar(contenido, nombre, tipo = 'text/plain;charset=utf-8') {
+    const u = URL.createObjectURL(contenido instanceof Blob ? contenido : new Blob([contenido], { type: tipo }));
+    const a = el('a', { href: u, download: nombre }); document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 4000);
   }
+
+  /** Trocito de chat: [['A', 'texto'], …] */
+  const chat = (ls) => el('div', { class: 'chat' }, ...ls.map(([q, t]) => el('p', { class: `ch-${q.toLowerCase()}` }, el('span', { class: 'solo-lector' }, q === 'A' ? 'Ale: ' : 'Lex: '), t)));
 
   /* ── Diálogos ── */
   let origen = null;
@@ -80,7 +82,8 @@ window.R = (() => {
   }
 
   /* ── Fotos ── */
-  const FOTOS = window.FOTOS || [];
+  const FOTOS = (window.FOTOS || []).filter((f) => f.tipo !== 'imaginada'); // las imaginadas no son recuerdos: van aparte, en el corcho
+  const IMAGINADAS = (window.FOTOS || []).filter((f) => f.tipo === 'imaginada');
   const porArchivo = (a) => FOTOS.findIndex((f) => f.archivo === a);
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   function fecha(f) {
@@ -88,13 +91,13 @@ window.R = (() => {
     return `${d} de ${MESES[m - 1]} de ${a < 100 ? 2000 + a : a}`;
   }
   function fechas(foto) {
-    if (foto.tipo === 'imaginada') return 'Imagen imaginada, no es una foto real';
-    if (!foto.fechas.length) return 'La captura no muestra la fecha';
+    if (foto.tipo === 'imaginada') return 'Ilustración imaginada, no es una foto real';
+    if (!foto.fechas.length) return foto.fechaChat ? fecha(foto.fechaChat) : 'La captura no muestra la fecha';
     if (foto.fechas.length === 1) return fecha(foto.fechas[0]);
     return `Del ${fecha(foto.fechas[0])} al ${fecha(foto.fechas[foto.fechas.length - 1])}`;
   }
   const quien = (f) => (f.tipo === 'imaginada' ? 'Texto de Lex' : f.autor === 'Lex' ? 'Mensajes de Lex, guardados por Ale' : 'Mensajes de Ale, guardados por Lex');
-  const alt = (f) => (f.tipo === 'imaginada' ? `Polaroid imaginada: ${f.cita}` : `Captura guardada de mensajes de ${f.autor}: «${f.cita}»`);
+  const alt = (f) => (f.tipo === 'imaginada' ? `Ilustración imaginada, no es una foto real: ${f.cita}` : `Captura guardada de mensajes de ${f.autor}: «${f.cita}»`);
 
   /* ── Visor: en las capturas largas se lee a lo ancho; «Ver entera» la encaja en pantalla ── */
   const visor = $('visor'); const lienzo = $('vi-lienzo'); const img = $('vi-img');
@@ -107,22 +110,35 @@ window.R = (() => {
     $('vi-num').textContent = lista.length > 1 ? `${i + 1} de ${lista.length}` : '';
     $('vi-ant').hidden = $('vi-sig').hidden = lista.length < 2;
     lienzo.scrollTop = 0;
-    const larga = f.h / f.w > 1.3;
+    const larga = f.h / f.w > 1.3; $('vi-solo').hidden = lista.length < 3;
     $('vi-zoom').hidden = !larga;
     const sig = lista[(i + 1) % lista.length];
     if (sig !== f) new Image().src = sig.src;
   }
   function modo(entera) { visor.classList.toggle('entera', entera); $('vi-zoom').textContent = entera ? 'Leer de cerca' : 'Ver entera'; }
   function mover(d) { if (lista.length < 2) return; i = (i + d + lista.length) % lista.length; pintar(); }
-  function ver(nueva, inicio = 0) { lista = nueva; i = inicio; modo(false); pintar(); abrir(visor); lienzo.focus({ preventScroll: true }); }
-  const verFoto = (indices, inicio = 0) => ver(indices.map((n) => deFoto(FOTOS[n])), inicio);
+  /* Pasarlas solas: cada una dura según lo que haya que leer */
+  let reloj = 0;
+  function solas(si) {
+    clearTimeout(reloj); reloj = 0; $('vi-solo').textContent = si ? 'Parar' : 'Pasarlas solas'; $('vi-solo').setAttribute('aria-pressed', String(si));
+    if (si) { modo(true); reloj = setTimeout(() => { mover(1); solas(true); }, 5000 + Math.min(6000, lista[i].h / lista[i].w * 2200)); }
+  }
+  $('vi-solo').onclick = () => solas(!reloj);
+  function ver(nueva, inicio = 0, sinTocar = false) { lista = nueva; i = inicio; modo(false); pintar(); abrir(visor); lienzo.focus({ preventScroll: true }); if (sinTocar) solas(true); }
+  if (document.fullscreenEnabled) {
+    $('vi-pant').hidden = false;
+    $('vi-pant').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : visor.requestFullscreen().catch(() => {}));
+    document.addEventListener('fullscreenchange', () => { $('vi-pant').textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa'; });
+  }
+  visor.addEventListener('close', () => { solas(false); if (document.fullscreenElement) document.exitFullscreen(); });
+  const verFoto = (indices, inicio = 0, sinTocar = false) => ver(indices.map((n) => (typeof n === 'number' ? deFoto(FOTOS[n]) : n)), inicio, sinTocar);
   $('vi-zoom').onclick = () => modo(!visor.classList.contains('entera'));
-  $('vi-ant').onclick = () => mover(-1);
-  $('vi-sig').onclick = () => mover(1);
+  $('vi-ant').onclick = () => { solas(false); mover(-1); };
+  $('vi-sig').onclick = () => { solas(false); mover(1); };
   visor.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') mover(-1); else if (e.key === 'ArrowRight') mover(1);
+    if (e.key === 'ArrowLeft') { solas(false); mover(-1); } else if (e.key === 'ArrowRight') { solas(false); mover(1); } else if (e.key === 'Home') { i = 0; pintar(); } else if (e.key === 'End') { i = lista.length - 1; pintar(); }
   });
-  deslizar(lienzo, mover);
+  deslizar(lienzo, (d) => { solas(false); mover(d); });
   /** Gesto horizontal en pantallas táctiles */
   function deslizar(nodo, fn) {
     let x = 0; let y = 0;
@@ -133,13 +149,12 @@ window.R = (() => {
     }, { passive: true });
   }
 
-  /* Imágenes que no están en el álbum */
+  /* Imágenes sueltas que no pasan por el álbum */
+  const suelta = (src, w, h, texto, id) => ({ src, original: src, w, h, alt: texto, pie: texto, id: id || src });
   $$('[data-suelta]').forEach((b) => {
-    b.onclick = () => {
-      const m = b.querySelector('img');
-      ver([{ src: b.dataset.suelta, original: b.dataset.suelta, w: +m.getAttribute('width'), h: +m.getAttribute('height'), alt: m.alt, pie: m.alt }]);
-    };
-    b.setAttribute('aria-label', `Ver en grande. ${b.querySelector('img').alt}`);
+    const m = b.querySelector('img');
+    b.onclick = () => ver([suelta(b.dataset.suelta, +m.getAttribute('width'), +m.getAttribute('height'), m.alt)]);
+    b.setAttribute('aria-label', `Ver en grande. ${m.alt}`);
   });
 
   /** Reparte una lista sin repetir hasta que se acaba */
@@ -189,5 +204,5 @@ window.R = (() => {
     };
   }
 
-  return { $, $$, el, quieto, memoria, aviso, descubrir, luces, alCambiar, abrir, alVer, FOTOS, porArchivo, fecha, fechas, quien, alt, verFoto, deslizar, baraja, nieve };
+  return { $, $$, el, quieto, memoria, aviso, mudar, bajar, chat, abrir, alVer, FOTOS, IMAGINADAS, porArchivo, fecha, fechas, quien, alt, ver, verFoto, deFoto, suelta, deslizar, baraja, nieve };
 })();
