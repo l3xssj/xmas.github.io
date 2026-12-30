@@ -122,7 +122,7 @@
   porEnlace(); addEventListener('hashchange', porEnlace);
 
   /* ── Música de fondo: YouTube, y solo si ella la pone ── */
-  const VIDEO = 'YTRupZm8Zjg'; let yt = null; let pedida = false;
+  const VIDEO = 'PsVZ4atk9D4'; /* «Como Hermanos», FUNZO y Baby Loud */ let yt = null; let pedida = false;
   const nota = (t) => { $('rep-nota').textContent = t; };
   function crear() {
     if (yt || !window.YT || !window.YT.Player) return;
@@ -139,7 +139,7 @@
   }
   const musica = {
     poner() {
-      $('reproductor').hidden = false;
+      $('reproductor').hidden = false; cuerpo.classList.add('con-rep');
       if (yt && yt.playVideo) { yt.playVideo(); return; }
       if (pedida) return;
       pedida = true; nota('Un segundo…');
@@ -157,7 +157,7 @@
   $('rep-play').onclick = musica.alternar;
   $('ind-musica').onclick = musica.alternar;
   $('rep-vol').oninput = (e) => { if (yt && yt.setVolume) yt.setVolume(+e.target.value); };
-  $('rep-cerrar').onclick = () => { if (yt && yt.pauseVideo) yt.pauseVideo(); $('reproductor').hidden = true; cuerpo.classList.remove('suena'); };
+  $('rep-cerrar').onclick = () => { if (yt && yt.pauseVideo) yt.pauseVideo(); $('reproductor').hidden = true; cuerpo.classList.remove('suena', 'con-rep'); };
 
   /* ── Cable de capítulos ── */
   const caps = $$('[data-cap]'); const enlaces = $$('#hilo ol a'); const vistos = new Set(memoria.lista('capitulos').map(mudar));

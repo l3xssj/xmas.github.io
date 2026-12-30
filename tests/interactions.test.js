@@ -66,6 +66,20 @@ test('la portada se abre también sin reducir movimiento', async (t) => {
   assert.deepEqual(p.fallos, []);
 });
 
+test('la música de fondo es «Como Hermanos», en bucle, y no tapa el botón de empezar', async (t) => {
+  const p = await abrir(t, { viewport: { width: 390, height: 844 } });
+  await p.context().route('https://www.youtube.com/iframe_api', (r) => r.fulfill({ contentType: 'text/javascript', body: `window.YT={Player:function(id,o){window.pedido=o;this.getPlayerState=()=>1;this.setVolume=this.pauseVideo=this.playVideo=()=>{};setTimeout(()=>{o.events.onReady({target:this});o.events.onStateChange({data:1});});}};onYouTubeIframeAPIReady();` }));
+  assert.equal(await p.evaluate(() => Boolean(window.pedido)), false, 'nada se pide antes de abrir');
+  await p.locator('#abrir').click(); await p.waitForFunction(() => document.body.classList.contains('suena'));
+  assert.deepEqual(await p.evaluate(() => [pedido.videoId, pedido.playerVars.playlist, pedido.playerVars.loop]), ['PsVZ4atk9D4', 'PsVZ4atk9D4', 1]);
+  for (const [width, height] of [[320, 568], [360, 740], [390, 844], [430, 932], [600, 900]]) {
+    await p.setViewportSize({ width, height }); await p.waitForTimeout(60);
+    assert.ok(await p.evaluate(() => { const r = document.getElementById('reproductor').getBoundingClientRect(); const b = document.getElementById('empezar').getBoundingClientRect(); return (b.left >= r.right || b.bottom <= r.top) && b.right <= innerWidth && b.left >= 0; }), `a ${width}`);
+  }
+  await p.locator('#rep-cerrar').click(); assert.equal(await p.locator('#reproductor').isVisible(), false); assert.equal(await p.evaluate(() => document.body.classList.contains('con-rep')), false);
+  assert.deepEqual(p.fallos, []);
+});
+
 test('un enlace a un capítulo abre el regalo por ese capítulo', async (t) => {
   const p = await abrir(t); await p.evaluate(() => { location.hash = '#musica'; });
   await p.waitForFunction(() => !document.body.classList.contains('cerrado') && Math.abs(document.getElementById('musica').getBoundingClientRect().top) < 200);
