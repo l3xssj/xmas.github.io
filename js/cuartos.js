@@ -3,7 +3,32 @@
 (() => {
   const { $, $$, el, quieto, memoria, abrir, bajar, chat, aviso, IMAGINADAS, ver, deFoto, baraja } = R;
   const cuarto = $('cuarto'); const cielo = $('constelacion'); const txt = $('cuarto-txt');
-  const decir = (t) => { txt.textContent = t; };
+  /** Lo que dice el cuarto; si hace falta, con un sitio al que ir: decir(texto, ['Leerlo', '#destino' o función]) */
+  function decir(t, ir) {
+    txt.textContent = t; const b = $('cuarto-ir'); b.hidden = !ir; if (!ir) return; b.textContent = ir[0];
+    b.onclick = () => { if (typeof ir[1] === 'function') ir[1](); else document.querySelector(ir[1]).scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' }); };
+  }
+  const dib = (k) => cuarto.querySelector(`.${k}`);
+  /** Pone una clase un rato: la animación de cada objeto está en el CSS */
+  function gesto(k, clase, ms, luego) { const n = dib(k); if (n) { n.classList.remove(clase); void n.getBoundingClientRect(); n.classList.add(clase); setTimeout(() => n.classList.remove(clase), ms); } setTimeout(luego || (() => {}), quieto || !n ? 0 : Math.min(ms, 620)); }
+
+  /* ── El dibujo, por capas: se monta poco antes de llegar ── */
+  let montado = false;
+  function montar() {
+    if (montado) return; montado = true; const C = window.CUARTO.capas;
+    $$('.cu-capa', cuarto).forEach((n) => { n.innerHTML = C[n.dataset.capa](); });
+    // Al pasar por encima (o enfocar) se ilumina el dibujo, no un recuadro
+    const DIB = { ventana: 'o-ventana', mapa: 'o-mapa', calendario: 'o-calendario', fotos: 'o-fotos', movil: 'o-movil', tele: 'o-tele', mando: 'o-mando', gato: 'o-gato', llamada: 'o-llamada', carta: 'o-carta', dicc: 'o-dicc', lampara: 'o-lamp', cajon: 'o-cajon', toca: 'o-toca', maleta: 'o-maleta', pared: 'pared' };
+    $$('.punto', cuarto).forEach((b) => { const g = dib(DIB[b.dataset.cosa] + (b.dataset.lado === 'lex' ? '2' : '')); if (!g) return; ['mouseenter', 'focus'].forEach((e) => b.addEventListener(e, () => g.classList.add('aqui'))); ['mouseleave', 'blur'].forEach((e) => b.addEventListener(e, () => g.classList.remove('aqui'))); });
+  }
+  R.alVer($('paneo'), montar, { margen: '1400px 0px' });
+  R.alVer($('paneo'), (v) => cuarto.classList.toggle('en-vista', v), { siempre: true });
+  // La profundidad: lo de delante se mueve más que lo de detrás, con el ratón o al desplazar la escena
+  const mover = (v) => cuarto.style.setProperty('--px', Math.max(-1, Math.min(1, v)).toFixed(3));
+  if (!quieto) {
+    $('paneo').addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { const q = $('paneo').getBoundingClientRect(); mover((e.clientX - q.left) / q.width * 2 - 1); } }, { passive: true });
+    $('paneo').addEventListener('scroll', () => { const p = $('paneo'); const m = p.scrollWidth - p.clientWidth; if (m > 8) mover(p.scrollLeft / m * 2 - 1); }, { passive: true });
+  }
   /** Avisa cuando un diálogo se abre o se cierra */
   const alAbrir = (d, fn) => new MutationObserver(() => fn(d.open)).observe(d, { attributes: true, attributeFilter: ['open'] });
 
@@ -12,7 +37,7 @@
   function pared(quitada) {
     cuarto.classList.toggle('sin-pared', quitada); $('pared-btn').setAttribute('aria-pressed', String(quitada));
     $('pared-btn').textContent = quitada ? 'Volver a ponerla' : 'Quitar la pared'; $$('.punto-pared').forEach((p) => { p.hidden = quitada; });
-    decir(quitada ? 'Mucho mejor. Un sofá, dos tazas y ninguna excusa para no echar otra partida.' : intro);
+    decir(quitada ? TEXTOS.cuarto.sinPared : intro);
     if (quitada) { const p = $('paneo'); p.scrollTo({ left: (p.scrollWidth - p.clientWidth) / 2, behavior: quieto ? 'auto' : 'smooth' }); }
   }
   $('pared-btn').onclick = () => { luz(true); pared(!cuarto.classList.contains('sin-pared')); };
@@ -30,20 +55,46 @@
   /* ── Lo que hace cada cosa ── */
   let maullido = 0;
   const cosas = {
-    ventana: () => abrir($('s-mapa')), fotos: () => abrir($('s-fotos')), tele: () => abrir($('s-partida')), llamada: () => abrir($('s-llamada')),
-    dicc: () => abrir($('s-examen')), cajon: () => abrir($('s-archivo')), maleta: () => abrir($('s-maleta')), pared: () => pared(true),
+    ventana: (b) => { const l = b.dataset.lado || 'ale'; const n = dib(l === 'lex' ? 'o-ventana2' : 'o-ventana'); const abierta = n.classList.toggle('abierta'); cuarto.classList.toggle('ventisca', abierta); clearTimeout(cosas.t); cosas.t = setTimeout(() => cuarto.classList.remove('ventisca'), 7000); decir(TEXTOS.cuarto.ventana[l]); },
+    mapa: () => gesto('o-mapa', 'toque', 700, () => abrir($('s-mapa'))), calendario: () => gesto('o-calendario', 'toque', 620, () => abrir($('s-calendario'))), fotos: () => gesto('o-fotos', 'toque', 420, () => abrir($('s-fotos'))),
+    movil: () => { gesto('o-movil', 'toque', 1300); decir(TEXTOS.cuarto.movil, ['Leerlo entero', '#transmites']); },
+    carta: () => { gesto('o-carta', 'toque', 1100); decir(TEXTOS.cuarto.carta, ['Leer la carta', '#carta']); },
+    tele: () => gesto('o-tele', 'toque', 700, () => abrir($('s-partida'))), llamada: () => gesto('o-llamada', 'toque', 500, () => abrir($('s-llamada'))),
+    mando: () => { gesto('o-mando', 'toque', 900); gesto('o-tele', 'toque', 700); decir(TEXTOS.cuarto.mando, ['Echar una partida', () => abrir($('s-partida'))]); },
+    dicc: () => gesto('o-dicc', 'toque', 620, () => abrir($('s-examen'))), cajon: () => gesto('o-cajon', 'toque', 1200, () => abrir($('s-archivo'))), maleta: () => gesto('o-maleta', 'toque', 1300, () => abrir($('s-maleta'))), pared: () => pared(true),
     toca: () => decir(R.musica.alternar()),
-    gato: () => { const G = TEXTOS.gato; const n = maullido++; decir(n > 0 && n % 4 === 3 ? G.dato : `${G.dice[n % G.dice.length]}.`.replace('….', '…')); if (!quieto) cuarto.querySelector('.o-gato').animate([{ transform: 'none' }, { transform: 'translateY(-7px)' }, { transform: 'none' }], { duration: 260 }); },
-    lampara: () => { const apagar = !cuarto.classList.contains('a-oscuras'); luz(!apagar); decir(apagar ? 'Aunque se apague la luz, aquí sigo. Cada estrella es algo nuestro.' : 'Luz. Ya puedes volver a cotillear.'); },
+    gato: () => { const G = TEXTOS.gato; const n = maullido++; decir(n > 0 && n % 4 === 3 ? G.dato : `${G.dice[n % G.dice.length]}.`.replace('….', '…')); gesto('o-gato', 'toque', 1500); if (n === 6) R.descubrir('gato'); },
+    lampara: () => { const apagar = !cuarto.classList.contains('a-oscuras'); luz(!apagar); if (apagar) R.descubrir('oscuras'); decir(apagar ? 'Aunque se apague la luz, aquí sigo. Cada estrella es algo nuestro.' : 'Luz. Ya puedes volver a cotillear.'); },
   };
-  $$('[data-cosa]').forEach((b) => { b.onclick = () => { if (b.closest('#objetos') && b.dataset.cosa !== 'lampara') luz(true); cosas[b.dataset.cosa](); if (b.closest('#objetos') && ['gato', 'lampara', 'toca'].includes(b.dataset.cosa)) $('paneo').scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' }); }; });
-  // Al pasar por encima (o enfocar) se ilumina el dibujo, no un recuadro
-  const DIB = { ventana: 'o-ventana', fotos: 'o-fotos', tele: 'o-tele', gato: 'o-gato', llamada: 'o-llamada', dicc: 'o-dicc', lampara: 'o-lamp', cajon: 'o-cajon', toca: 'o-toca', maleta: 'o-maleta', pared: 'pared' };
-  $$('.punto', cuarto).forEach((b) => { const g = cuarto.querySelector(`svg .${DIB[b.dataset.cosa]}`); if (!g) return; ['mouseenter', 'focus'].forEach((e) => b.addEventListener(e, () => g.classList.add('aqui'))); ['mouseleave', 'blur'].forEach((e) => b.addEventListener(e, () => g.classList.remove('aqui'))); });
+  $$('[data-cosa]').forEach((b) => { b.onclick = () => { montar(); if (b.closest('#objetos') && b.dataset.cosa !== 'lampara') luz(true); cosas[b.dataset.cosa](b); if (b.closest('#objetos') && ['gato', 'lampara', 'toca', 'ventana', 'movil', 'carta', 'mando'].includes(b.dataset.cosa)) $('paneo').scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' }); }; });
   // En el móvil la escena se arrastra: se empieza enseñando la pared, que es la gracia
   R.alVer($('paneo'), () => { const p = $('paneo'); p.scrollLeft = (p.scrollWidth - p.clientWidth) / 2; });
 
-  /* ── La ventana: el mapa ── */
+  /* ── El calendario: los días de las capturas y los que quedan por delante ── */
+  const DIAS = {}; const clave = (f) => { const [d, m, a] = f.split('/').map(Number); return `${a < 100 ? 2000 + a : a}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`; };
+  const apuntar = (k, x) => { (DIAS[k] = DIAS[k] || []).push(x); };
+  TEXTOS.dias.forEach(([f, t]) => apuntar(clave(f), { t }));
+  R.FOTOS.forEach((f, i) => (f.fechaChat ? [...f.fechas, f.fechaChat] : f.fechas).forEach((d) => apuntar(clave(d), { i })));
+  TEXTOS.fechas.forEach(([, d, t]) => apuntar(d, { t: `${t}. Ese día se abre una carta que ya está escrita.`, ir: ['Ver las cartas con fecha', '#fechas'] }));
+  const dado = memoria.leer('abrazo'); if (/^\d{4}-\d{2}-\d{2}$/.test(dado || '')) apuntar(dado, { t: 'El primer abrazo. Este no lo puse yo.' });
+  const meses = [...new Set(Object.keys(DIAS).map((k) => k.slice(0, 7)))].sort(); const hoyK = clave(new Date().toLocaleDateString('es-ES')).slice(0, 7);
+  let mes = Math.max(0, meses.findIndex((m) => m >= hoyK)); if (meses.every((m) => m < hoyK)) mes = meses.length - 1;
+  function dia(k, b) {
+    $$('#calen-dias button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); const [a, m, d] = k.split('-'); const fotos = DIAS[k].filter((x) => x.i != null).map((x) => x.i);
+    $('calen-dice').replaceChildren(el('h4', {}, R.fecha(`${+d}/${+m}/${a}`)), ...DIAS[k].filter((x) => x.t).map((x) => el('div', {}, el('p', {}, x.t), x.ir ? el('button', { type: 'button', class: 'enlace', onclick: () => { $('s-calendario').close(); document.querySelector(x.ir[1]).scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' }); } }, x.ir[0]) : null)),
+      fotos.length ? el('div', { class: 'calen-fotos' }, ...fotos.map((i, n) => el('button', { type: 'button', 'aria-label': `Ver en grande. ${R.alt(R.FOTOS[i])}`, onclick: () => R.verFoto(fotos, n) }, el('img', { src: R.FOTOS[i].mini, alt: '', loading: 'lazy', width: 120, height: 150 })))) : null);
+  }
+  function pagina(giro) {
+    const [a, m] = meses[mes].split('-').map(Number); const nombre = R.fecha(`1/${m}/${a}`).split(' de '); $('calen-mes').textContent = `${nombre[1][0].toUpperCase()}${nombre[1].slice(1)} de ${a}`;
+    const primero = (new Date(a, m - 1, 1).getDay() + 6) % 7; const n = new Date(a, m, 0).getDate(); const caja = $('calen-dias'); let uno = null;
+    caja.replaceChildren(...['l', 'm', 'x', 'j', 'v', 's', 'd'].map((x) => el('b', { 'aria-hidden': 'true' }, x)), ...Array.from({ length: primero }, () => el('i')), ...Array.from({ length: n }, (_, i) => { const k = `${meses[mes]}-${String(i + 1).padStart(2, '0')}`; if (!DIAS[k]) return el('span', { 'aria-hidden': 'true' }, String(i + 1)); const b = el('button', { type: 'button', 'aria-label': R.fecha(`${i + 1}/${m}/${a}`), onclick: () => dia(k, b) }, String(i + 1)); if (!uno) uno = [k, b]; return b; }));
+    $('calen-ant').disabled = mes === 0; $('calen-sig').disabled = mes === meses.length - 1; dia(...uno);
+    if (giro && !quieto) $('calen-hoja').animate([{ transform: `perspective(900px) rotateX(${giro > 0 ? 62 : -40}deg)`, opacity: 0.3 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  }
+  $('calen-ant').onclick = () => { if (mes) { mes--; pagina(-1); } }; $('calen-sig').onclick = () => { if (mes < meses.length - 1) { mes++; pagina(1); } };
+  $('s-calendario').addEventListener('abierto', () => pagina());
+
+  /* ── El mapa ── */
   const M = MAPA; const [ax, ay] = M.caceres; const [lx, ly] = M.catC; const cx = (ax + lx) / 2; const cy = Math.min(ay, ly) - 120;
   const en = (t) => [(1 - t) ** 2 * lx + 2 * t * (1 - t) * cx + t * t * ax, (1 - t) ** 2 * ly + 2 * t * (1 - t) * cy + t * t * ay];
   const D = TEXTOS.distancia;
@@ -87,7 +138,7 @@
     const fuera = j.a.x < PAL.izq + 14 || j.a.x > PAL.der - 14; const para = !fuera && Math.abs(j.a.x - j.portero) < 70;
     j.tiro++; let t;
     if (fuera) t = P.fuera[(j.tiro) % 2]; else if (para) { j.lex++; t = elegir(P.parada); } else { t = P.gol[Math.min(j.ale, P.gol.length - 1)]; j.ale++; }
-    j.ultimo = fuera ? 'fuera' : para ? 'para' : 'gol'; j.espera = 0.75; $('juego-txt').textContent = t; $('chutar').disabled = false; j.fase = 'pausa'; marcador();
+    j.ultimo = fuera ? 'fuera' : para ? 'para' : 'gol'; j.espera = 0.75; $('juego-txt').textContent = t; $('chutar').disabled = j.tiro < 5; j.fase = 'pausa'; marcador(); // hasta que el balón no vuelve a su sitio no se chuta
   }
   function dibuja() {
     c.clearRect(0, 0, 900, 520); c.fillStyle = '#0f2138'; c.fillRect(0, 0, 900, 340); c.fillStyle = '#1d4a3c'; c.fillRect(0, 330, 900, 190);
@@ -110,10 +161,10 @@
     const dt = Math.min(0.05, (ahora - (paso.antes || ahora)) / 1000); paso.antes = ahora;
     if (j.fase === 'apunta' || j.fase === 'fin') { j.t += dt; if (j.fase === 'apunta') j.portero = 450 + Math.sin(j.t * 1.1) * 60; }
     if (j.fase === 'vuela') { j.v += dt * 1.75; const v = Math.min(1, j.v); const s = 1 - (1 - v) ** 2; j.x = j.de.x + (j.a.x - j.de.x) * s; j.y = j.de.y + (j.a.y - j.de.y) * s - Math.sin(v * Math.PI) * 40; j.r = 40 - 17 * s; j.giro += dt * 9; j.portero = j.salida + (j.va - j.salida) * s; if (v === 1) llega(); }
-    if (j.fase === 'pausa') { j.espera -= dt; if (j.ultimo === 'para') j.x += (j.portero - j.x) * 0.2; if (j.espera <= 0) { if (j.tiro < 5) { j.fase = 'apunta'; j.x = 450; j.y = 440; j.r = 40; } else j.fase = 'espera'; marcador(); } }
+    if (j.fase === 'pausa') { j.espera -= dt; if (j.ultimo === 'para') j.x += (j.portero - j.x) * 0.2; if (j.espera <= 0) { if (j.tiro < 5) { j.fase = 'apunta'; j.x = 450; j.y = 440; j.r = 40; } else j.fase = 'espera'; $('chutar').disabled = false; marcador(); } }
     dibuja(); bucle = requestAnimationFrame(paso);
   }
-  $('chutar').onclick = () => { if (j.fase === 'pausa') { j.espera = 0; if (j.tiro < 5) return; } chutar(); };
+  $('chutar').onclick = () => { if (j.fase === 'pausa') j.espera = 0; chutar(); };
   lienzo.onclick = () => $('chutar').disabled || $('chutar').click();
   lienzo.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat && !$('chutar').disabled) $('chutar').click(); } };
   nueva(); pintarHist();

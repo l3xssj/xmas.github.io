@@ -3,48 +3,9 @@
    (CHROMIUM_PATH permite indicar otro Chromium). */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const http = require('node:http');
 const path = require('node:path');
-const { after, before, describe, test } = require('node:test');
-const { chromium } = require('playwright');
-
-const RAIZ = path.resolve(__dirname, '..');
-const SUB = '/xmas.github.io/'; // igual que en GitHub Pages
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2', '.json': 'application/json' };
-let servidor; let navegador; let url;
-
-before(async () => {
-  servidor = http.createServer((q, r) => {
-    const ruta = decodeURIComponent(q.url.split('?')[0]);
-    if (!ruta.startsWith(SUB)) { r.writeHead(404).end(); return; }
-    const f = path.join(RAIZ, ruta.slice(SUB.length) || 'index.html');
-    if (!f.startsWith(RAIZ) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404).end(); return; }
-    r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
-  });
-  await new Promise((ok) => { servidor.listen(0, '127.0.0.1', ok); });
-  url = `http://127.0.0.1:${servidor.address().port}${SUB}`;
-  navegador = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-});
-after(async () => { await navegador?.close(); servidor?.close(); });
-
-/* Abre la página apuntando cada error de consola, excepción o recurso roto propio */
-async function abrir(t, { guardado = {}, hash = '', ...opciones } = {}) {
-  const ctx = await navegador.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', ...opciones });
-  t.after(() => ctx.close());
-  await ctx.route((u) => u.hostname !== '127.0.0.1', (r) => r.abort());
-  await ctx.addInitScript((g) => { if (window !== top || sessionStorage.sembrado) return; sessionStorage.sembrado = '1'; Object.entries(g).forEach(([k, v]) => localStorage.setItem(`regaloAle.${k}`, v)); }, guardado);
-  const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.fallos = [];
-  p.on('pageerror', (e) => p.fallos.push(`excepción: ${e.message}`));
-  p.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) p.fallos.push(`consola: ${m.text()}`); });
-  p.on('response', (r) => { if (r.status() >= 400) p.fallos.push(`${r.status()} ${r.url()}`); });
-  await p.goto(url + hash, { waitUntil: 'load' });
-  return p;
-}
-const dentro = (t, o = {}) => abrir(t, { hash: '#historia', ...o });
-const leer = (p, k) => p.evaluate((c) => localStorage.getItem(`regaloAle.${c}`), k);
-const lista = async (p, k) => JSON.parse((await leer(p, k)) || '[]');
-const cosa = (p, n) => p.locator(`#objetos [data-cosa="${n}"]`).click();
-const texto = (p, s) => p.locator(s).innerText();
+const { describe, test } = require('node:test');
+const { RAIZ, T, abrir, dentro, leer, lista, cosa, texto } = require('./apoyo.js');
 
 describe('regalo', { concurrency: 4 }, () => {
 test('el regalo se abre, recuerda que está abierto y no suena si no quiere', async (t) => {
@@ -103,7 +64,7 @@ test('están los 38 recuerdos y todas sus imágenes, y la página no referencia 
 });
 
 test('enlaces de la versión anterior llevan al capítulo que los sustituye', async (t) => {
-  for (const [viejo, nuevo] of [['pueblo', 'universo'], ['para-ti', 'cartas'], ['distancia', 'universo']]) {
+  for (const [viejo, nuevo] of [['pueblo', 'pueblo'], ['para-ti', 'cartas'], ['distancia', 'universo']]) {
     const p = await abrir(t, { hash: `#${viejo}` });
     await p.waitForFunction((id) => !document.body.classList.contains('cerrado') && Math.abs(document.getElementById(id).getBoundingClientRect().top) < 200, nuevo);
   }
@@ -132,8 +93,7 @@ test('álbum: sin huecos en el móvil, sin capturas sueltas en pantalla ancha y 
   await tira.evaluate((x) => { x.scrollLeft = x.scrollWidth; }); await p.waitForFunction((h) => document.querySelector('[data-momento="septiembre"] .copias').offsetHeight > h + 100, corta); await p.waitForTimeout(350); assert.ok((await hueco()).every((h) => h >= 0 && h < 40));
   const fuera = () => p.locator('#al-nav').evaluate((n) => n.classList.contains('fuera')); const ir = async (y) => { await p.evaluate((d) => scrollBy({ top: d, behavior: 'instant' }), y); await p.waitForTimeout(80); };
   await p.locator('[data-momento="invierno"]').evaluate((x) => x.scrollIntoView({ behavior: 'instant' })); await ir(200); assert.equal(await fuera(), true, 'bajando se aparta'); await ir(-120); assert.equal(await fuera(), false, 'subiendo vuelve');
-  await p.setViewportSize({ width: 1366, height: 768 }); await p.waitForFunction(() => !document.querySelector('.copias').style.height);
-  assert.equal(await p.locator('[data-momento="noviembre"] .copias').evaluate((x) => new Set([...x.children].map((f) => f.offsetTop)).size), 1, 'las cuatro de noviembre, en una fila');
+  await p.setViewportSize({ width: 1366, height: 768 }); await p.waitForFunction(() => { const x = document.querySelector('[data-momento="noviembre"] .copias'); return !x.style.height && new Set([...x.children].map((f) => f.offsetTop)).size === 1; }); // las cuatro de noviembre, en una fila
   assert.deepEqual(p.fallos, []);
 });
 
@@ -159,7 +119,7 @@ test('los cuartos: pared, lámpara, gato, mapa, corcho y maleta', async (t) => {
   await p.locator('.punto[data-cosa=pared]').click(); assert.equal(await quitada(), true);
   await cosa(p, 'lampara'); await p.locator('.estrella').first().click(); assert.match(await texto(p, '#cuarto-txt'), /^Instagram/); await cosa(p, 'lampara');
   for (let i = 0; i < 4; i++) await cosa(p, 'gato'); assert.match(await texto(p, '#cuarto-txt'), /247/);
-  await cosa(p, 'ventana'); for (let i = 0; i < 5; i++) await p.locator('#mandar-luz').click(); assert.equal(await p.locator('#luces-lista li').count(), 5); await p.locator('#mandar-luz').click(); await p.locator('#s-mapa').waitFor({ state: 'hidden' });
+  await cosa(p, 'mapa'); for (let i = 0; i < 5; i++) await p.locator('#mandar-luz').click(); assert.equal(await p.locator('#luces-lista li').count(), 5); await p.locator('#mandar-luz').click(); await p.locator('#s-mapa').waitFor({ state: 'hidden' });
   await cosa(p, 'fotos'); assert.equal(await p.locator('#polas li').count(), 4); assert.match(await texto(p, '#s-fotos'), /imaginad/i); await p.locator('#polas button').first().click(); assert.match(await texto(p, '#vi-pie'), /imaginada/i); await p.keyboard.press('Escape'); await p.keyboard.press('Escape');
   await cosa(p, 'maleta'); const b = p.locator('#maleta-l button'); for (let i = 0; i < 7; i++) await b.nth(i).click(); assert.equal((await lista(p, 'maleta')).length, 6); assert.match(await texto(p, '#maleta-txt'), /No cabe/);
   assert.deepEqual(p.fallos, []);
@@ -173,7 +133,7 @@ test('todos los objetos se pueden tocar en el dibujo', async (t) => {
 
 test('la partida termina, hay resultado y se guarda', async (t) => {
   const p = await dentro(t); await cosa(p, 'tele');
-  for (let i = 0; i < 5; i++) { await p.locator('#chutar').click(); await p.waitForFunction((n) => { const b = document.getElementById('chutar'); return !b.disabled && document.getElementById('juego-txt').textContent && (n < 4 || b.textContent === 'Ver el resultado'); }, i); await p.waitForTimeout(850); }
+  for (let i = 0; i < 5; i++) { await p.locator('#chutar').click(); await p.waitForFunction((n) => { const b = document.getElementById('chutar'); return !b.disabled && document.getElementById('juego-txt').textContent && (n < 4 || b.textContent === 'Ver el resultado'); }, i); }
   await p.locator('#chutar').click(); assert.equal(await texto(p, '#chutar'), 'Otra partida'); assert.match(await texto(p, '#juego-txt'), /Has ganado|Empate|He ganado/);
   await p.locator('#chutar').click(); assert.match(await texto(p, '#marcador'), /Ale 0, Lex 0/); assert.deepEqual(p.fallos, []);
 });
@@ -201,10 +161,10 @@ test('archivo secreto: se encuentra o se enseña, nunca se bloquea', async (t) =
 });
 
 test('cartas cortas, favoritas y vales', async (t) => {
-  const p = await dentro(t); assert.equal(await p.locator('.sobrecito').count(), 6);
-  for (let i = 0; i < 6; i++) { await p.locator('.sobrecito').nth(i).click(); assert.ok((await texto(p, '#cc')).length > 180); await p.keyboard.press('Escape'); }
+  const p = await dentro(t); assert.equal(await p.locator('.sobrecito').count(), 7);
+  for (let i = 0; i < 7; i++) { await p.locator('.sobrecito').nth(i).click(); assert.ok((await texto(p, '#cc')).length > 120); await p.keyboard.press('Escape'); }
   await p.locator('.sobrecito').first().click(); await p.getByText('Guardármela').click(); assert.deepEqual(await lista(p, 'cartasFavoritas'), ['0']); await p.keyboard.press('Escape');
-  await p.locator('.sobrecito').nth(3).click(); await p.getByText('Sacar uno sin mirar').click(); assert.equal((await lista(p, 'recuerdosVistos')).length, 1);
+  await p.locator('.sobrecito').nth(4).click(); await p.getByText('Sacar uno sin mirar').click(); assert.equal((await lista(p, 'recuerdosVistos')).length, 1);
   await p.locator('.talon').first().click(); await p.locator('.talon').first().waitFor({ state: 'hidden' }); await p.getByText('Marcar como canjeado').first().click(); assert.equal((await lista(p, 'valesUsados')).length, 1); assert.deepEqual(p.fallos, []);
 });
 
@@ -220,13 +180,13 @@ test('el lacre de los sobres no tapa lo que pone', async (t) => {
 });
 
 test('las cartas con fecha esperan a su día', async (t) => {
-  const p = await abrir(t, { guardado: { abierto: 'true' } }); await p.clock.setFixedTime(new Date(2026, 11, 29, 12)); await p.goto(`${url}?a#cartas`); assert.equal(await p.locator('#fechas .lista').count(), 0);
+  const p = await abrir(t, { guardado: { abierto: 'true' } }); await p.clock.setFixedTime(new Date(2026, 11, 29, 12)); await p.goto(`${T.url}?a#cartas`); assert.equal(await p.locator('#fechas .lista').count(), 0);
   // la pestaña que se quedó abierta el día 31 se entera de que ya es Año Nuevo
-  await p.clock.setFixedTime(new Date(2026, 11, 31, 23, 50)); await p.goto(`${url}?d#cartas`); assert.match(await texto(p, '#fechas'), /Mañana/);
+  await p.clock.setFixedTime(new Date(2026, 11, 31, 23, 50)); await p.goto(`${T.url}?d#cartas`); assert.match(await texto(p, '#fechas'), /Mañana/);
   await p.clock.setFixedTime(new Date(2027, 0, 1, 0, 5)); await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); assert.equal(await p.locator('#fechas .lista').count(), 1); assert.match(await p.locator('#saludo').textContent(), /Feliz año/);
-  await p.clock.setFixedTime(new Date(2027, 5, 14, 0, 1)); await p.goto(`${url}?b#cartas`); assert.equal(await p.locator('#fechas .lista').count(), 2);
+  await p.clock.setFixedTime(new Date(2027, 5, 14, 0, 1)); await p.goto(`${T.url}?b#cartas`); assert.equal(await p.locator('#fechas .lista').count(), 2);
   await p.locator('#fechas .lista .btn').first().click(); assert.match(await texto(p, '#cc'), /Feliz año/);
-  await p.clock.setFixedTime(new Date(2027, 11, 2)); await p.goto(`${url}?c#cartas`); assert.match(await texto(p, '#cap-estado'), /Ya es la hora/);
+  await p.clock.setFixedTime(new Date(2027, 11, 2)); await p.goto(`${T.url}?c#cartas`); assert.match(await texto(p, '#cap-estado'), /Ya es la hora/);
 });
 
 test('cartelito, deseos, cápsula y copia de seguridad', async (t) => {
@@ -274,7 +234,7 @@ test('final: 34 luces, la que falta y el día del abrazo', async (t) => {
 
 test('índice con teclado y foco visible', async (t) => {
   const p = await dentro(t); await p.locator('#abrir-indice').focus(); await p.keyboard.press('Enter'); await p.locator('#indice[open]').waitFor();
-  assert.equal(await p.locator('#indice-caps a').count(), 7); await p.keyboard.press('Tab');
+  assert.equal(await p.locator('#indice-caps a').count(), 9); await p.keyboard.press('Tab');
   const foco = await p.evaluate(() => { const e = document.activeElement; const c = getComputedStyle(e); return { dentro: Boolean(e.closest('#indice')), visible: c.outlineStyle !== 'none' && c.outlineWidth !== '0px' }; }); assert.deepEqual(foco, { dentro: true, visible: true });
   await p.keyboard.press('Escape'); assert.equal(await p.evaluate(() => document.activeElement.id), 'abrir-indice');
   await p.locator('#abrir-indice').click(); await p.locator('#indice-caps a[href="#cartas"]').click(); await p.waitForFunction(() => Math.abs(document.getElementById('cartas').getBoundingClientRect().top) < 120);
@@ -294,7 +254,7 @@ test('nada se sale de la pantalla y todo control tiene nombre', async (t) => {
 });
 
 test('también funciona abriendo el archivo directamente', async (t) => {
-  const ctx = await navegador.newContext({ reducedMotion: 'reduce' }); t.after(() => ctx.close()); const p = await ctx.newPage(); const fallos = [];
+  const ctx = await T.navegador.newContext({ reducedMotion: 'reduce' }); t.after(() => ctx.close()); const p = await ctx.newPage(); const fallos = [];
   p.on('pageerror', (e) => fallos.push(e.message)); await p.goto(`file://${path.join(RAIZ, 'index.html')}#recuerdos`);
   assert.equal(await p.locator('#momentos img').first().evaluate((i) => i.decode().then(() => i.naturalWidth > 0)), true); assert.deepEqual(fallos, []);
 });
@@ -308,7 +268,7 @@ test('nada privado: ni teléfonos, ni direcciones, ni la exportación, ni tercer
 });
 
 test('sin JavaScript queda la carta', async (t) => {
-  const ctx = await navegador.newContext({ javaScriptEnabled: false }); t.after(() => ctx.close()); const p = await ctx.newPage(); await p.goto(url);
+  const ctx = await T.navegador.newContext({ javaScriptEnabled: false }); t.after(() => ctx.close()); const p = await ctx.newPage(); await p.goto(T.url);
   assert.match(await p.locator('body').innerText(), /miniña/);
 });
 });

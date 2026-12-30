@@ -77,7 +77,7 @@ dialog[open]{animation:entra .28s var(--sale)}@keyframes entra{from{transform:tr
 
 /* Visor */
 .visor{width:100vw;height:100dvh;background:#070e18;overflow:hidden}
-.visor[open]{display:grid;grid-template:auto 1fr auto/1fr}
+.visor[open]{display:grid;grid-template:auto 1fr auto/1fr}.visor[open]{animation:velar .35s}@keyframes velar{from{background-color:rgb(7 14 24/0)}}.visor-lienzo img{touch-action:pan-x pan-y pinch-zoom}@media(hover:hover){.visor-lienzo img{cursor:zoom-in}.visor.cerca .visor-lienzo img{cursor:zoom-out}}.visor.cerca .visor-lienzo img{max-width:none!important}
 .visor-barra{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px 8px 20px}.visor-barra p{margin:0;font-variant-numeric:tabular-nums}
 .visor-barra>div{display:flex;align-items:center;gap:4px}.visor-barra div>button:not(.cerrar),.visor-barra a{min-height:44px;display:flex;align-items:center;padding:0 12px;background:none;border:0;color:var(--luz-p);font-weight:600;font-size:.95rem;text-decoration:none}
 .visor-lienzo{overflow:auto;overscroll-behavior:contain;display:flex;-webkit-overflow-scrolling:touch}.visor-lienzo:focus-visible{outline-offset:-3px}
@@ -89,7 +89,7 @@ dialog[open]{animation:entra .28s var(--sale)}@keyframes entra{from{transform:tr
 
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
-@media print{body.imprimir-carta>*:not(main),body.imprimir-carta main>*:not(#cartas),body.imprimir-carta #cartas>*:not(#carta),body.imprimir-carta .sobre,body.imprimir-carta .papel-pie{display:none!important}body.imprimir-carta{background:#fff}body.imprimir-carta #cartas,body.imprimir-carta #carta,body.imprimir-carta .papel{padding:0;margin:0;background:#fff;color:#111;box-shadow:none;max-width:none;transform:none;display:block}}
+@media print{*,*::before,*::after{transition:none!important;animation:none!important}html:has(body.imprimir-carta){background:#fff}body.imprimir-carta>*:not(main),body.imprimir-carta main>*:not(#carta),body.imprimir-carta #carta>*:not(.lectura),body.imprimir-carta .vela,body.imprimir-carta .papel-pie{display:none!important}body.imprimir-carta{background:#fff}body.imprimir-carta #carta,body.imprimir-carta .lectura,body.imprimir-carta .papel{padding:0;margin:0;background:#fff;color:#111;box-shadow:none;max-width:none;transform:none;display:block}}
 
 html:has(body.cerrado){scrollbar-gutter:auto}
 @media(max-width:560px){.visor-barra{padding:6px 6px 6px 14px;gap:4px}.visor-barra>div{gap:0}.visor-barra div>button:not(.cerrar),.visor-barra a{padding:0 7px;font-size:.86rem;line-height:1.15}.visor-barra #vi-pant{display:none}}
